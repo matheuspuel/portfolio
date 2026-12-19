@@ -276,7 +276,7 @@ export const profile = {
       name: "React",
       url: "https://react.dev",
       icon: "react",
-      why: "Composable, declarative UI with the largest ecosystem, shared between web and mobile.",
+      why: "Composable, declarative UI with TypeScript functions.",
     },
     {
       name: "Vite",
