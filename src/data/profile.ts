@@ -20,6 +20,8 @@ export interface Experience {
   end?: string; // omit for "Present"
   summary?: string;
   highlights: string[];
+  /** Résumé PDF only: replaces `highlights` when the page limit bites. */
+  resumeHighlights?: string[];
   stack: string[];
 }
 
@@ -66,10 +68,21 @@ export interface Education {
   end: string;
 }
 
+/** Résumé-only overrides. Anything left out falls back to the site's content. */
+export interface ResumeOverrides {
+  /** Summary paragraph; defaults to `tagline`. */
+  summary?: string;
+  /** Project names to include, in order; defaults to all projects. */
+  projects?: string[];
+}
+
 export interface SpokenLanguage {
   language: string;
   level: string;
 }
+
+/** Where the build writes the résumé PDF generated from the /resume page. */
+export const RESUME_PATH = "/matheus-puel-resume.pdf";
 
 export const profile = {
   name: "Matheus Puel",
@@ -88,7 +101,9 @@ export const profile = {
   ],
   availability: "Open to new opportunities",
   email: "matheuspuel@gmail.com",
-  resumeUrl: undefined as string | undefined, // e.g. "/resume.pdf" once added to /public
+  // Generated from this file on every build (see src/integrations/resume-pdf.ts).
+  resumeUrl: RESUME_PATH as string | undefined,
+  resume: {} satisfies ResumeOverrides as ResumeOverrides,
 
   about: [
     "I'm a full stack software engineer who has been shipping production TypeScript since 2020 — React Native apps used every day in warehouses, sales teams and public transport fleets, and large backends built with Effect, Postgres and Rust microservices.",
