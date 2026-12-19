@@ -1,5 +1,6 @@
 ---
 import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
 
 const nav = [
   { href: "#about", label: "About" },
@@ -19,10 +20,61 @@ const initials = profile.name
     <a href="/" class="logo" aria-label={`${profile.name} — home`}>
       <span class="logo-mark">{initials}</span>
     </a>
-    <nav aria-label="Primary">
-      <ul>
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ul>
-    </nav>
+    <div class="header-actions">
+      <nav aria-label="Primary">
+        <ul>
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
+        <span class="icon-moon"><Icon name="moon" size={18} /></span>
+        <span class="icon-sun"><Icon name="sun" size={18} /></span>
+      </button>
+    </div>
   </div>
 </header>
+
+<script>
+  const KEY = "theme";
+  const root = document.documentElement;
+  const darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
+  const colors = { light: "#fafaf9", dark: "#0b0d12" };
+
+  const current = (): "light" | "dark" =>
+    (root.dataset.theme as "light" | "dark" | undefined) ?? (darkQuery.matches ? "dark" : "light");
+
+  const sync = () => {
+    const theme = current();
+    const next = theme === "dark" ? "light" : "dark";
+    for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")) {
+      btn.setAttribute("aria-label", `Switch to ${next} theme`);
+      btn.title = `Switch to ${next} theme`;
+    }
+    // Browser UI color: pin both media variants to the chosen theme once one is picked.
+    if (root.dataset.theme) {
+      for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+        meta.content = colors[theme];
+      }
+    }
+  };
+
+  for (const btn of document.querySelectorAll<HTMLButtonElement>("[data-theme-toggle]")) {
+    btn.addEventListener("click", () => {
+      const next = current() === "dark" ? "light" : "dark";
+      // Picking the system's own theme clears the override, so the page follows the system again.
+      if (next === (darkQuery.matches ? "dark" : "light")) {
+        delete root.dataset.theme;
+        try { localStorage.removeItem(KEY); } catch {}
+      } else {
+        root.dataset.theme = next;
+        try { localStorage.setItem(KEY, next); } catch {}
+      }
+      for (const meta of document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')) {
+        meta.content = meta.media.includes("dark") ? colors.dark : colors.light;
+      }
+      sync();
+    });
+  }
+  darkQuery.addEventListener("change", sync);
+  sync();
+</script>

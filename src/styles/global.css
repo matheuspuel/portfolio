@@ -15,8 +15,10 @@
   color-scheme: light dark;
 }
 
+/* Dark palette: follows the system unless the user picked a theme
+   (data-theme on <html>, set by the toggle in the header). */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --bg: #0b0d12;
     --bg-elev: #12151c;
     --fg: #e7e9ee;
@@ -26,7 +28,23 @@
     --accent-fg: #0b0d12;
     --accent-soft: #1b1d33;
     --success: #4ade80;
+    color-scheme: dark;
   }
+}
+:root[data-theme="dark"] {
+  --bg: #0b0d12;
+  --bg-elev: #12151c;
+  --fg: #e7e9ee;
+  --muted: #9aa1ad;
+  --border: #232733;
+  --accent: #8b8cf8;
+  --accent-fg: #0b0d12;
+  --accent-soft: #1b1d33;
+  --success: #4ade80;
+  color-scheme: dark;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 *,
@@ -167,20 +185,100 @@ ol {
 .site-header nav a:hover {
   color: var(--fg);
 }
-@media (max-width: 34rem) {
-  .site-header nav ul {
-    gap: 0.65rem;
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 2.5vw, 1.5rem);
+  min-width: 0;
+}
+.site-header nav {
+  min-width: 0;
+  /* Fallback for very narrow screens: scroll the links rather than push the toggle off-screen. */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.site-header nav::-webkit-scrollbar {
+  display: none;
+}
+.theme-toggle {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--bg-elev);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s;
+}
+.theme-toggle:hover {
+  color: var(--fg);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--border));
+}
+/* Show the icon of the theme a click switches to. */
+.theme-toggle .icon-sun {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle .icon-sun {
+    display: block;
   }
-  .site-header nav a {
-    font-size: 0.85rem;
+  :root:not([data-theme="light"]) .theme-toggle .icon-moon {
+    display: none;
   }
 }
-@media (max-width: 22rem) {
-  .site-header nav ul {
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+  display: block;
+}
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+  display: none;
+}
+@media (max-width: 34rem) {
+  .header-actions {
     gap: 0.5rem;
+  }
+  .site-header nav ul {
+    gap: 0.55rem;
   }
   .site-header nav a {
     font-size: 0.8rem;
+  }
+  .theme-toggle {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 8px;
+  }
+}
+@media (max-width: 25rem) {
+  .header-inner {
+    gap: 0.5rem;
+    padding-inline: 0.9rem;
+  }
+  .logo-mark {
+    width: 2rem;
+    height: 2rem;
+    font-size: 0.8rem;
+  }
+  .site-header nav ul {
+    gap: 0.45rem;
+  }
+  .site-header nav a {
+    font-size: 0.75rem;
+    white-space: nowrap;
+  }
+  .theme-toggle {
+    border-color: transparent;
+    background: transparent;
+    width: 1.75rem;
+  }
+}
+@media (max-width: 23rem) {
+  /* Too narrow for logo, all links and the toggle: the logo only links to the top of the page. */
+  .logo {
+    display: none;
   }
 }
 
