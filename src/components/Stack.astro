@@ -1,0 +1,46 @@
+---
+import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+import StackIcon from "./StackIcon.astro";
+---
+
+<Section id="stack" eyebrow="02" title="Tech stack">
+  <h3 class="label">Preferred stack</h3>
+  <ul class="stack-grid">
+    {
+      profile.preferredStack.map((item) => (
+        <li>
+          <a class="stack-item" href={item.url} target="_blank" rel="noopener">
+            <span class="stack-icon">
+              <StackIcon name={item.icon} />
+            </span>
+            <span class="stack-text">
+              <span class="stack-name">
+                {item.name}
+                <Icon name="external" size={13} />
+              </span>
+              <span class="stack-why">{item.why}</span>
+            </span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <h3 class="label">Also experience with</h3>
+  <div class="other-skills">
+    {
+      profile.otherSkills.map((group) => (
+        <div>
+          <h4>{group.name}</h4>
+          <ul class="tags small">
+            {group.items.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </div>
+</Section>

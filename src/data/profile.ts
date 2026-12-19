@@ -31,8 +31,21 @@ export interface Project {
   links: { label: string; href: string }[];
 }
 
+export type StackIconName =
+  | "typescript"
+  | "effect"
+  | "alchemy"
+  | "cloudflare"
+  | "bun"
+  | "react"
+  | "vite"
+  | "tailwind"
+  | "expo";
+
 export interface StackItem {
   name: string;
+  url: string;
+  icon: StackIconName;
   why: string;
 }
 
@@ -161,16 +174,66 @@ export const profile = {
 
   // What I reach for first on a new project, with the reason for each.
   preferredStack: [
-    { name: "TypeScript", why: "One type system from database to UI, so most bugs fail at compile time instead of in production." },
-    { name: "Effect", why: "Typed errors, dependency injection, concurrency and tracing built in — large systems stay explicit and testable." },
-    { name: "Alchemy", why: "Infrastructure as plain TypeScript code, deployed from the same repo with type-checked resources." },
-    { name: "Cloudflare", why: "Global edge runtime with storage, queues and databases, cheap to run and nothing to manage." },
-    { name: "Bun", why: "Fast runtime, package manager and test runner in one tool, with TypeScript out of the box." },
-    { name: "React", why: "Composable, declarative UI with the largest ecosystem, shared between web and mobile." },
-    { name: "Vite", why: "Instant dev server and hot reload, with lean production builds and minimal config." },
-    { name: "Tailwind CSS", why: "Consistent design tokens and fast styling right in the markup, with no unused CSS shipped." },
-    { name: "React Native", why: "Truly native Android and iOS apps from one TypeScript codebase that shares logic with the web." },
-    { name: "Expo", why: "Managed builds, over-the-air updates and native modules that take the pain out of mobile releases." },
+    {
+      name: "TypeScript",
+      url: "https://www.typescriptlang.org",
+      icon: "typescript",
+      why: "One type system from database to UI, so most bugs fail at compile time instead of in production.",
+    },
+    {
+      name: "Effect",
+      url: "https://effect.website",
+      icon: "effect",
+      why: "Typed errors, dependency injection, concurrency and tracing built in — large systems stay explicit and testable.",
+    },
+    {
+      name: "Alchemy",
+      url: "https://alchemy.run",
+      icon: "alchemy",
+      why: "Infrastructure as plain TypeScript code, deployed from the same repo with type-checked resources.",
+    },
+    {
+      name: "Cloudflare",
+      url: "https://www.cloudflare.com",
+      icon: "cloudflare",
+      why: "Global edge runtime with storage, queues and databases, cheap to run and nothing to manage.",
+    },
+    {
+      name: "Bun",
+      url: "https://bun.sh",
+      icon: "bun",
+      why: "Fast runtime, package manager and test runner in one tool, with TypeScript out of the box.",
+    },
+    {
+      name: "React",
+      url: "https://react.dev",
+      icon: "react",
+      why: "Composable, declarative UI with the largest ecosystem, shared between web and mobile.",
+    },
+    {
+      name: "Vite",
+      url: "https://vite.dev",
+      icon: "vite",
+      why: "Instant dev server and hot reload, with lean production builds and minimal config.",
+    },
+    {
+      name: "Tailwind CSS",
+      url: "https://tailwindcss.com",
+      icon: "tailwind",
+      why: "Consistent design tokens and fast styling right in the markup, with no unused CSS shipped.",
+    },
+    {
+      name: "React Native",
+      url: "https://reactnative.dev",
+      icon: "react",
+      why: "Truly native Android and iOS apps from one TypeScript codebase that shares logic with the web.",
+    },
+    {
+      name: "Expo",
+      url: "https://expo.dev",
+      icon: "expo",
+      why: "Managed builds, over-the-air updates and native modules that take the pain out of mobile releases.",
+    },
   ] satisfies StackItem[] as StackItem[],
 
   // Everything else I have used in production, shown under "Also experience with".
