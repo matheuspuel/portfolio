@@ -1,15 +1,14 @@
 /**
  * Single source of truth for the homepage content.
  * Components only render what is here — edit this file to update the site.
- *
- * TODO(matheus): every value marked `TODO` is placeholder copy. Replace it
- * with your real details (or send them over and they'll be filled in).
  */
+
+export type IconName = "github" | "linkedin" | "mail" | "file" | "x" | "globe" | "whatsapp";
 
 export interface Link {
   label: string;
   href: string;
-  icon: "github" | "linkedin" | "mail" | "file" | "x" | "globe";
+  icon: IconName;
 }
 
 export interface Experience {
@@ -17,7 +16,7 @@ export interface Experience {
   companyUrl?: string;
   role: string;
   location?: string;
-  start: string; // e.g. "2022"
+  start: string;
   end?: string; // omit for "Present"
   summary?: string;
   highlights: string[];
@@ -26,10 +25,10 @@ export interface Experience {
 
 export interface Project {
   name: string;
+  tagline?: string;
   description: string;
   stack: string[];
-  href?: string;
-  repo?: string;
+  links: { label: string; href: string }[];
 }
 
 export interface SkillGroup {
@@ -37,64 +36,134 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface Education {
+  degree: string;
+  school: string;
+  start: string;
+  end: string;
+}
+
 export const profile = {
   name: "Matheus Puel",
-  // TODO: adjust title/seniority.
-  role: "Software Engineer",
-  // TODO: one-sentence value proposition shown under your name.
+  fullName: "Matheus Michalski Puel",
+  role: "TypeScript Full Stack Software Engineer",
+  shortRole: "Full Stack Software Engineer",
   tagline:
-    "I build reliable, type-safe web applications and the cloud infrastructure that runs them.",
-  // TODO
-  location: "Brazil · Open to remote",
+    "I build type-safe, full stack products with TypeScript, Effect and React Native — from offline-first mobile apps to observable, production-grade backends.",
+  location: "Santa Catarina, Brazil · Open to remote",
   availability: "Open to new opportunities",
-  email: "TODO@example.com", // TODO: public contact email
+  email: "matheuspuel@gmail.com",
   resumeUrl: undefined as string | undefined, // e.g. "/resume.pdf" once added to /public
 
-  // TODO: 2–3 short paragraphs about you.
   about: [
-    "I'm a software engineer who cares about building products that are correct, fast and pleasant to use. I enjoy working across the stack — from typed domain models and APIs to polished interfaces and infrastructure as code.",
-    "Lately I've been focused on functional, type-driven TypeScript with Effect, and on deploying to the edge with Cloudflare. I like small teams, clear ownership, and shipping often.",
+    "I'm a full stack software engineer who has been shipping production TypeScript since 2020 — React Native apps used every day in warehouses, sales teams and public transport fleets, and large backends built with Effect, Postgres and Rust microservices.",
+    "I care about correctness and maintainability. I lean on functional programming, strong types and Domain-Driven Design to keep complex systems understandable, and I contribute to the Effect ecosystem. I like working close to domain experts and releasing small, frequent increments.",
+    "Outside work I build my own products: Teams Generator, a React Native app written with Effect, has 50K+ downloads on Google Play and the App Store. I'm fluent in English and Portuguese.",
   ],
 
   links: [
     { label: "GitHub", href: "https://github.com/matheuspuel", icon: "github" },
-    // TODO: your LinkedIn URL
-    { label: "LinkedIn", href: "https://www.linkedin.com/in/TODO", icon: "linkedin" },
+    { label: "LinkedIn", href: "https://www.linkedin.com/in/matheuspuel", icon: "linkedin" },
   ] satisfies Link[] as Link[],
 
-  // TODO: real experience, most recent first. Focus on impact & numbers.
+  whatsapp: { label: "WhatsApp", href: "https://wa.me/5548998353558", icon: "whatsapp" } as Link,
+
   experience: [
     {
-      company: "TODO Company",
-      role: "Software Engineer",
-      start: "2023",
+      company: "IKNOW 360",
+      role: "Full Stack Software Engineer (TypeScript + Rust)",
+      start: "Feb 2024",
       highlights: [
-        "TODO: Led X, which improved Y by Z%.",
-        "TODO: Built and shipped A used by B users.",
+        "Building Global SIM, a marketplace of virtual phone numbers: Next.js + Tailwind front end in English and Portuguese, light and dark modes, integrated with payment processors.",
+        "Designed the backend with Effect-TS, Prisma and PostgreSQL to keep a large system's complexity under control, alongside Rust microservices — all traced end to end with OpenTelemetry and shipped as Docker images.",
+        "Built a refund pipeline with AI analysis of refund requests, and an MCP server that lets the team query data and run operations straight from AI chat interfaces.",
+        "Built Automa Monitriip, a local-first React Native + Expo app for public transport fleets: ticket scanning and vehicle tracking that keep working offline and sync to government agencies for regulatory compliance, plus an admin dashboard sharing logic and UI through React Native Web.",
+        "Covered critical paths with Vitest unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
-      stack: ["TypeScript", "React", "Node.js"],
+      stack: ["TypeScript", "Effect", "Rust", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker"],
+    },
+    {
+      company: "SCL Engenharia de Software",
+      role: "TypeScript Full Stack Software Engineer (Node.js + React Native)",
+      start: "Jan 2020",
+      end: "Jan 2024",
+      highlights: [
+        "Built Toth WMS, a warehouse management app for freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
+        "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
+        "Built Broker Partner, a real estate app for realtors (React Native on Android and iOS, English and Portuguese) with a Node.js + Express backend in a shared-types monorepo, following DDD and Onion Architecture with pure domain logic.",
+        "Migrated a legacy backend's data from MySQL to a redesigned PostgreSQL schema for better organization and performance.",
+        "Maintained Toth Rep Maroma, the sales representatives' app for Maroma Sorvetes, and gradually migrated it from JavaScript to TypeScript.",
+      ],
+      stack: ["TypeScript", "React Native", "Node.js", "Express", "PostgreSQL", "MySQL", "Domain-Driven Design"],
     },
   ] satisfies Experience[] as Experience[],
 
-  // TODO: 2–4 projects you're proud of.
   projects: [
     {
-      name: "matheus.puel.dev",
+      name: "Teams Generator",
+      tagline: "50K+ downloads",
       description:
-        "This site: a static Astro portfolio deployed to Cloudflare Workers with Alchemy (infrastructure as Effects), with per-PR preview environments and CI credentials provisioned as code.",
-      stack: ["Astro", "TypeScript", "Effect", "Alchemy", "Cloudflare", "GitHub Actions"],
-      href: "https://matheus.puel.dev",
-      repo: "https://github.com/matheuspuel/portfolio",
+        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect and functional programming; light and dark modes, English and Portuguese.",
+      stack: ["React Native", "TypeScript", "Effect", "Functional Programming"],
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
+        { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
+      ],
+    },
+    {
+      name: "Global SIM",
+      tagline: "IKNOW 360",
+      description:
+        "Marketplace of virtual phone numbers for apps and websites, with payment integrations, an AI-assisted refund pipeline and an MCP server. Effect-TS backend with Rust microservices observed through OpenTelemetry.",
+      stack: ["Next.js", "Effect", "Prisma", "PostgreSQL", "Rust", "OpenTelemetry"],
+      links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
+    },
+    {
+      name: "Automa Monitriip",
+      tagline: "IKNOW 360",
+      description:
+        "Local-first fleet tracking app for public transport companies. Drivers scan tickets and track location even without internet; data syncs when the connection returns and is reported to government agencies.",
+      stack: ["React Native", "Expo", "React Native Web", "Vitest"],
+      links: [],
+    },
+    {
+      name: "Open source",
+      tagline: "Libraries & contributions",
+      description:
+        "Small TypeScript libraries for functional state management — query-state, optic and state-machine — plus contributions to the Effect ecosystem.",
+      stack: ["TypeScript", "Effect", "Functional Programming"],
+      links: [
+        { label: "query-state", href: "https://github.com/matheuspuel/query-state" },
+        { label: "optic", href: "https://github.com/matheuspuel/optic" },
+        { label: "state-machine", href: "https://github.com/matheuspuel/state-machine" },
+        { label: "Effect-TS", href: "https://github.com/Effect-TS" },
+      ],
     },
   ] satisfies Project[] as Project[],
 
-  // TODO: adjust to your real strengths.
   skills: [
-    { name: "Languages", items: ["TypeScript", "JavaScript", "SQL"] },
-    { name: "Frontend", items: ["React", "Astro", "HTML & CSS"] },
-    { name: "Backend", items: ["Node.js", "Bun", "Effect", "REST & RPC APIs"] },
-    { name: "Cloud & DevOps", items: ["Cloudflare Workers", "Infrastructure as Code", "GitHub Actions", "CI/CD"] },
+    { name: "Languages", items: ["TypeScript", "JavaScript", "Rust", "SQL"] },
+    {
+      name: "Frontend & mobile",
+      items: ["React", "React Native", "Expo", "React Native Web", "Next.js", "Tailwind CSS", "TanStack Query", "Zustand", "Redux"],
+    },
+    {
+      name: "Backend & data",
+      items: ["Node.js", "Effect", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MongoDB", "Zod"],
+    },
+    { name: "Testing & ops", items: ["Vitest", "Jest", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
+    {
+      name: "Practices",
+      items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first", "Agile"],
+    },
   ] satisfies SkillGroup[] as SkillGroup[],
+
+  education: [
+    { degree: "Systems Analysis and Development", school: "UniCesumar", start: "2018", end: "2020" },
+    { degree: "Civil Engineering", school: "UNIFEBE — Centro Universitário de Brusque", start: "2012", end: "2016" },
+  ] satisfies Education[] as Education[],
+
+  spokenLanguages: ["English (fluent)", "Portuguese (fluent)"],
 } as const;
 
 export const SITE_URL = "https://matheus.puel.dev";

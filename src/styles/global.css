@@ -397,7 +397,7 @@ ol {
 .projects {
   display: grid;
   gap: 1.25rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
 }
 .card {
   display: flex;
@@ -417,20 +417,6 @@ ol {
   color: var(--muted);
   margin: 0;
   flex: 1;
-}
-.card-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  text-decoration: none;
-}
-.repo-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-size: 0.9rem;
-  color: var(--muted);
-  text-decoration: none;
 }
 
 /* Contact */
@@ -461,4 +447,72 @@ ol {
 .not-found h1 {
   font-size: clamp(2rem, 6vw, 3.5rem);
   margin-top: 0.5rem;
+}
+
+/* Experience extras */
+.job-role {
+  color: var(--muted);
+  font-weight: 500;
+  margin: 0.15rem 0 0;
+}
+.sub-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem 3rem;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px dashed var(--border);
+}
+@media (max-width: 52rem) {
+  .sub-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.sub-title {
+  font-size: 0.8rem !important;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  font-weight: 600 !important;
+  margin-bottom: 1rem;
+}
+.edu {
+  display: grid;
+  gap: 0.75rem;
+}
+.edu li {
+  display: grid;
+  grid-template-columns: 10rem 1fr;
+  gap: 1.5rem;
+}
+@media (max-width: 40rem) {
+  .edu li {
+    grid-template-columns: 1fr;
+    gap: 0.1rem;
+  }
+}
+
+/* Project extras */
+.card-tagline {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin: 0 0 0.35rem !important;
+  flex: none !important;
+}
+.card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  font-size: 0.9rem;
+}
+.card-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--muted);
+  text-decoration: none;
+}
+.card-links a:hover {
+  color: var(--accent);
 }

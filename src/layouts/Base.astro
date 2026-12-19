@@ -21,10 +21,15 @@ const jsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: profile.name,
+  alternateName: profile.fullName,
+  email: `mailto:${profile.email}`,
   jobTitle: profile.role,
   url: SITE_URL,
   description: profile.tagline,
   sameAs: profile.links.map((l) => l.href),
+  knowsAbout: profile.skills.flatMap((g) => g.items),
+  knowsLanguage: ["en", "pt"],
+  address: { "@type": "PostalAddress", addressRegion: "Santa Catarina", addressCountry: "BR" },
 };
 ---
 
