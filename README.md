@@ -11,7 +11,7 @@ Personal portfolio (and soon, blog) of Matheus Puel — live at **https://matheu
 ## Structure
 
 ```
-alchemy.run.ts          App stack: Astro website, prod custom domain, PR preview comment
+alchemy.run.ts          App stack: Astro website, prod custom domain + puel.dev redirect, PR preview comment
 stacks/github.ts        Admin stack: CI token + GitHub Actions secrets/variables
 src/data/profile.ts     All homepage content (edit this to update the site)
 src/components/         Homepage sections
@@ -39,7 +39,7 @@ shared state. `bun run dev:cloud` runs `alchemy dev` against the shared Cloudfla
 
 | Stage   | Trigger            | URL                                   |
 | ------- | ------------------ | ------------------------------------- |
-| `prod`  | push to `main`     | https://matheus.puel.dev              |
+| `prod`  | push to `main`     | https://matheus.puel.dev (https://puel.dev 301s here) |
 | `pr-N`  | pull request #N    | `*.workers.dev` (posted on the PR)    |
 
 Non-production builds emit `<meta name="robots" content="noindex">`.
@@ -74,7 +74,7 @@ bun run deploy:github
 
 This creates:
 
-- Cloudflare account token `portfolio-github-actions` — Workers Scripts/KV write, Account Settings write, Secrets Store write (for the Alchemy state store), Workers Tail read; plus Zone read, DNS write and Workers Routes write on `puel.dev` only.
+- Cloudflare account token `portfolio-github-actions` — Workers Scripts/KV write, Account Settings write, Secrets Store write (for the Alchemy state store), Workers Tail read; plus Zone read, DNS write, Workers Routes write and Dynamic URL Redirects write on `puel.dev` only.
 - Actions secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
 - Actions variable `PROD_URL`.
 

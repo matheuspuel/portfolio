@@ -8,6 +8,8 @@ import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 export const PROD_DOMAIN = "matheus.puel.dev";
+/** Hostnames that 301 (path and query preserved) to {@link PROD_DOMAIN}. */
+export const REDIRECT_DOMAINS = ["puel.dev"];
 
 /**
  * `ALCHEMY_LOCAL_STATE=1` keeps stack state on disk in `.alchemy/` instead
@@ -50,7 +52,9 @@ export const Website = Cloudflare.Website.Astro(
         // layout emit `noindex` so preview URLs never get indexed.
         site: isProd ? `https://${PROD_DOMAIN}` : "https://preview.invalid",
       },
-      ...(isProd ? { domain: PROD_DOMAIN } : {}),
+      ...(isProd
+        ? { domain: { name: PROD_DOMAIN, redirects: REDIRECT_DOMAINS } }
+        : {}),
     };
   }),
 );

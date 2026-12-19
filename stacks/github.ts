@@ -34,7 +34,8 @@ export default Alchemy.Stack(
     const zone = Cloudflare.Zone.Zone.lookup({ name: zoneName });
 
     // A narrowly scoped token for CI: deploy Workers + the state store on
-    // the account, and attach the custom domain on the puel.dev zone only.
+    // the account, and attach the custom domain (plus the apex redirect) on
+    // the puel.dev zone only.
     const ciToken = yield* Cloudflare.ApiToken.AccountApiToken("CIToken", {
       name: "portfolio-github-actions",
       accountId,
@@ -52,7 +53,13 @@ export default Alchemy.Stack(
         },
         {
           effect: "allow",
-          permissionGroups: ["Zone Read", "DNS Write", "Workers Routes Write"],
+          permissionGroups: [
+            "Zone Read",
+            "DNS Write",
+            "Workers Routes Write",
+            // puel.dev → matheus.puel.dev redirect rule (alchemy.run.ts).
+            "Dynamic URL Redirects Write",
+          ],
           resources: zone.zoneId.pipe(
             Output.map((zoneId) => ({
               [`com.cloudflare.api.account.zone.${zoneId}`]: "*",
