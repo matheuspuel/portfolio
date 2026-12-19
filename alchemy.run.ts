@@ -28,12 +28,21 @@ if (useLocalState && process.env.CI) {
  * Worker static assets. Production is served on the custom domain;
  * every other stage (e.g. `pr-42`) gets its own `*.workers.dev` URL.
  */
+/** `portfolio` on prod, `portfolio-<stage>` elsewhere, as a valid DNS label. */
+const workerName = (stage: string) =>
+  stage === "prod"
+    ? "portfolio"
+    : `portfolio-${stage.toLowerCase().replace(/[^a-z0-9-]+/g, "-").replace(/^-+|-+$/g, "")}`.slice(0, 63);
+
 export const Website = Cloudflare.Website.Astro(
   "Website",
   Effect.gen(function* () {
     const { stage } = yield* Stack;
     const isProd = stage === "prod";
     return {
+      // Fixed Worker name, so preview URLs are predictable:
+      // https://portfolio-pr-42.<account-subdomain>.workers.dev
+      name: workerName(stage),
       assets: { notFoundHandling: "404-page" as const },
       astro: {
         output: "static" as const,
