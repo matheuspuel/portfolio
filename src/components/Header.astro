@@ -1,0 +1,27 @@
+---
+import { profile } from "../data/profile";
+
+const nav = [
+  { href: "#about", label: "About" },
+  { href: "#experience", label: "Experience" },
+  { href: "#projects", label: "Projects" },
+  { href: "#contact", label: "Contact" },
+];
+const initials = profile.name
+  .split(" ")
+  .map((p) => p[0])
+  .join("");
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="/" class="logo" aria-label={`${profile.name} — home`}>
+      <span class="logo-mark">{initials}</span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</header>

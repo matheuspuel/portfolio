@@ -1,0 +1,84 @@
+# matheus.puel.dev
+
+Personal portfolio (and soon, blog) of Matheus Puel — live at **https://matheus.puel.dev**.
+
+- **Site:** [Astro](https://astro.build), fully static, zero client JS.
+- **Hosting:** Cloudflare Workers static assets.
+- **Infrastructure as code:** [Alchemy v2](https://alchemy.run) (`alchemy.run.ts`).
+- **CI/CD:** GitHub Actions — production on push to `main`, an isolated preview per pull request (URL posted as a PR comment), preview destroyed when the PR closes.
+- **CI credentials as code:** `stacks/github.ts` mints a scoped Cloudflare API token and writes it to the repo's Actions secrets.
+
+## Structure
+
+```
+alchemy.run.ts          App stack: Astro website, prod custom domain, PR preview comment
+stacks/github.ts        Admin stack: CI token + GitHub Actions secrets/variables
+src/data/profile.ts     All homepage content (edit this to update the site)
+src/components/         Homepage sections
+src/layouts/Base.astro  SEO meta, Open Graph, JSON-LD
+.github/workflows/      Deploy / preview / cleanup workflow
+```
+
+## Local development
+
+```bash
+bun install
+bun run dev        # http://localhost:4321
+bun run build      # static build into dist/
+bun run check      # astro check + tsc
+```
+
+## Stages
+
+| Stage   | Trigger            | URL                                   |
+| ------- | ------------------ | ------------------------------------- |
+| `prod`  | push to `main`     | https://matheus.puel.dev              |
+| `pr-N`  | pull request #N    | `*.workers.dev` (posted on the PR)    |
+
+Non-production builds emit `<meta name="robots" content="noindex">`.
+
+## One-time setup
+
+### 1. Default profile (day-to-day deploys)
+
+```bash
+bun alchemy profile edit --add Cloudflare   # OAuth is fine here
+```
+
+### 2. `admin` profile (only for `stacks/github.ts`)
+
+```bash
+bun alchemy profile create admin
+bun alchemy profile edit --profile admin --add Cloudflare
+bun alchemy profile edit --profile admin --add GitHub
+```
+
+- **Cloudflare:** choose *API Token or API Key*, **not** OAuth (OAuth can't create API tokens). Use the Global API Key + email, or a token with `User → API Tokens → Write` **and** `Account → API Tokens → Write`.
+- **GitHub:** `gh` CLI, or a PAT with `repo` + `workflow` scopes.
+
+Treat the admin profile like root — use it only for the command below.
+
+### 3. Push CI credentials to GitHub
+
+```bash
+bun run deploy:github
+# = bun alchemy deploy --config stacks/github.ts --profile admin
+```
+
+This creates:
+
+- Cloudflare account token `portfolio-github-actions` — Workers Scripts/KV write, Account Settings write, Secrets Store write (for the Alchemy state store), Workers Tail read; plus Zone read, DNS write and Workers Routes write on `puel.dev` only.
+- Actions secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`.
+- Actions variable `PROD_URL`.
+
+Re-run it to rotate the token or change its permissions.
+
+### 4. Deploy
+
+Merge to `main` → production deploys to https://matheus.puel.dev. Or deploy manually:
+
+```bash
+bun alchemy deploy --stage prod
+```
+
+State is stored remotely in your Cloudflare account (`Cloudflare.state()`), shared by local and CI runs.

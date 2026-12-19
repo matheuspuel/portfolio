@@ -1,0 +1,15 @@
+---
+import { profile } from "../data/profile";
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>© {year} {profile.name}</p>
+    <p class="muted">
+      Built with Astro, deployed to Cloudflare with{" "}
+      <a href="https://alchemy.run" target="_blank" rel="noopener">Alchemy</a>.{" "}
+      <a href="https://github.com/matheuspuel/portfolio" target="_blank" rel="noopener">View source</a>
+    </p>
+  </div>
+</footer>

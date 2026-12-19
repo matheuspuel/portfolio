@@ -1,0 +1,46 @@
+---
+import { profile } from "../data/profile";
+import Section from "./Section.astro";
+---
+
+<Section id="experience" eyebrow="02" title="Experience">
+  <ol class="timeline">
+    {
+      profile.experience.map((job) => (
+        <li class="job">
+          <div class="job-period">
+            {job.start} — {job.end ?? "Present"}
+          </div>
+          <div class="job-body">
+            <h3>
+              {job.role}
+              <span class="at">
+                {" "}
+                ·{" "}
+                {job.companyUrl ? (
+                  <a href={job.companyUrl} target="_blank" rel="noopener">
+                    {job.company}
+                  </a>
+                ) : (
+                  job.company
+                )}
+              </span>
+            </h3>
+            {job.location && <p class="muted">{job.location}</p>}
+            {job.summary && <p>{job.summary}</p>}
+            <ul class="highlights">
+              {job.highlights.map((h) => (
+                <li>{h}</li>
+              ))}
+            </ul>
+            <ul class="tags small" aria-label="Technologies">
+              {job.stack.map((s) => (
+                <li>{s}</li>
+              ))}
+            </ul>
+          </div>
+        </li>
+      ))
+    }
+  </ol>
+</Section>
