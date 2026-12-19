@@ -19,4 +19,16 @@ import Section from "./Section.astro";
       ))
     }
   </ul>
+
+  <h3 class="sub-title">Languages</h3>
+  <ul class="edu">
+    {
+      profile.spokenLanguages.map((l) => (
+        <li>
+          <span class="job-period">{l.language}</span>
+          <span>{l.level}</span>
+        </li>
+      ))
+    }
+  </ul>
 </Section>

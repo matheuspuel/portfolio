@@ -43,6 +43,11 @@ export interface Education {
   end: string;
 }
 
+export interface SpokenLanguage {
+  language: string;
+  level: string;
+}
+
 export const profile = {
   name: "Matheus Puel",
   fullName: "Matheus Michalski Puel",
@@ -65,7 +70,7 @@ export const profile = {
   about: [
     "I'm a full stack software engineer who has been shipping production TypeScript since 2020 — React Native apps used every day in warehouses, sales teams and public transport fleets, and large backends built with Effect, Postgres and Rust microservices.",
     "I care about correctness and maintainability. I lean on functional programming, strong types and Domain-Driven Design to keep complex systems understandable, and I contribute to the Effect ecosystem. I like working close to domain experts and releasing small, frequent increments.",
-    "Outside work I build my own products: Teams Generator, a React Native app written with Effect, has 50K+ downloads on Google Play and the App Store. I'm fluent in English and Portuguese.",
+    "Outside work I build my own products: Teams Generator, a React Native app written with Effect, has 50K+ downloads on Google Play and the App Store.",
   ],
 
   links: [
@@ -170,6 +175,11 @@ export const profile = {
     { degree: "Systems Analysis and Development", school: "UniCesumar", start: "2018", end: "2020" },
     { degree: "Civil Engineering", school: "UNIFEBE — Centro Universitário de Brusque", start: "2012", end: "2016" },
   ] satisfies Education[] as Education[],
+
+  spokenLanguages: [
+    { language: "English", level: "Full professional proficiency (C1)" },
+    { language: "Portuguese", level: "Native" },
+  ] satisfies SpokenLanguage[] as SpokenLanguage[],
 } as const;
 
 export const SITE_URL = "https://matheus.puel.dev";
