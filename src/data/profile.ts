@@ -264,7 +264,7 @@ export const profile = {
       name: "Cloudflare",
       url: "https://www.cloudflare.com",
       icon: "cloudflare",
-      why: "Global edge runtime with storage, queues and databases, cheap to run and nothing to manage.",
+      why: "Global edge runtime, cheap to run and nothing to manage.",
     },
     {
       name: "Bun",
