@@ -752,6 +752,144 @@ ol {
   margin: 0 0 0.35rem !important;
   flex: none !important;
 }
+/* App screenshots: a row of small thumbnails that open a full-screen carousel. */
+.shots {
+  flex: none;
+}
+.card-shots {
+  display: flex;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0 0 0.35rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+.card-shots li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.card-shots a {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.card-shots a:hover,
+.card-shots a:focus-visible {
+  border-color: var(--accent);
+}
+/* Fixed height, width from the image's own aspect ratio (portrait or landscape). */
+.card-shots img {
+  display: block;
+  height: 4.5rem;
+  width: auto;
+}
+
+.carousel {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #ffffff;
+  overflow: hidden;
+}
+.carousel::backdrop {
+  background: rgb(0 0 0 / 0.92);
+}
+.carousel-track {
+  display: flex;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.carousel-slide {
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 1rem;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+.carousel-slide img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - 7rem);
+  width: auto;
+  height: auto;
+  border-radius: 12px;
+}
+.carousel-btn {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.12);
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.15s, opacity 0.15s;
+}
+.carousel-btn:hover {
+  background: rgb(255 255 255 / 0.24);
+}
+.carousel-btn:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+.carousel-close {
+  top: 0.75rem;
+  right: 0.75rem;
+}
+.carousel-prev,
+.carousel-next {
+  top: 50%;
+  transform: translateY(-50%);
+}
+.carousel-prev {
+  left: 0.75rem;
+}
+.carousel-next {
+  right: 0.75rem;
+}
+@media (hover: hover) {
+  .carousel-slide {
+    padding: 0 4.25rem;
+  }
+}
+.carousel-count {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: rgb(255 255 255 / 0.8);
+}
+@media (hover: none) {
+  .carousel-prev,
+  .carousel-next {
+    display: none;
+  }
+}
+
 .card-links {
   display: flex;
   flex-wrap: wrap;

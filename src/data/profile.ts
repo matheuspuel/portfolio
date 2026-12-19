@@ -36,6 +36,8 @@ export interface Project {
   description: string;
   stack: string[];
   links: { label: string; href: string }[];
+  /** App screenshots under public/, shown as a scrollable strip on the card. */
+  screenshots?: { src: string; alt: string; width: number; height: number }[];
 }
 
 export type StackIconName =
@@ -158,6 +160,15 @@ export const profile = {
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
         { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
       ],
+      screenshots: [
+        { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/parameters.webp", alt: "Team generation parameters: number of teams, positions and rating", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/result.webp", alt: "Generated teams with average and total ratings", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/player.webp", alt: "Player editor with rating slider and position", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/edit-group.webp", alt: "Group editor with modality selection", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/edit-modality.webp", alt: "Custom modality editor with positions", width: 648, height: 1304 },
+      ],
     },
     {
       name: "Global SIM",
@@ -167,6 +178,22 @@ export const profile = {
         "Marketplace of virtual phone numbers for apps and websites, with payment integrations, an AI-assisted refund pipeline and an MCP server. Effect-TS backend with Rust microservices observed through OpenTelemetry.",
       stack: ["Next.js", "Effect", "Prisma", "PostgreSQL", "Rust", "OpenTelemetry", "Playwright"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
+      screenshots: [
+        { src: "/projects/global-sim/landing-light.webp", alt: "Landing page in light mode", width: 1008, height: 596 },
+        { src: "/projects/global-sim/landing-dark.webp", alt: "Landing page in dark mode", width: 1008, height: 596 },
+        { src: "/projects/global-sim/sign-up.webp", alt: "Sign-up form", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/dashboard-light.webp", alt: "Customer dashboard in light mode", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/dashboard-dark.webp", alt: "Customer dashboard in dark mode", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/request-number.webp", alt: "Requesting a new virtual number, with pending activations", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/activations.webp", alt: "Activation history with daily digest and filters", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/device.webp", alt: "Seller device view with SIM card ports, sales and status", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/recharge.webp", alt: "Balance recharge via PIX or USDT", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/withdraw.webp", alt: "Withdrawal to a bank account via PIX", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/transactions.webp", alt: "Transaction history", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/operators.webp", alt: "Operator management", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/refund-requests.webp", alt: "Admin refund requests with analysis", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/services.webp", alt: "Admin service configuration with prices and regular expressions", width: 1600, height: 1000 },
+      ],
     },
     {
       name: "Automa Monitriip",
@@ -176,6 +203,17 @@ export const profile = {
         "Local-first fleet tracking app for public transport companies. Drivers scan tickets and track location even without internet; data syncs when the connection returns and is reported to government agencies.",
       stack: ["React Native", "Expo", "React Native Web", "Vitest", "Testing Library"],
       links: [],
+      screenshots: [
+        { src: "/projects/automa-monitriip/login.webp", alt: "Driver login", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/trip-search.webp", alt: "Trip search by vehicle and line, with sync progress to the server", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/boarding.webp", alt: "Boarding screen with ticket scanning and boarded passenger lists", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/scan.webp", alt: "Scanning a ticket barcode with the camera", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/en-route.webp", alt: "Trip in progress with live location and speed", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/events.webp", alt: "Trip events the driver can report, such as stops and incidents", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/end-trip.webp", alt: "Ending a trip with a rating and notes", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/admin-trips.webp", alt: "Admin dashboard listing trips with their status", width: 1112, height: 1250 },
+        { src: "/projects/automa-monitriip/admin-trip.webp", alt: "Admin trip details with boarding points and GPS track on a map", width: 1112, height: 1250 },
+      ],
     },
     {
       name: "Open source",
