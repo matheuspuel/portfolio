@@ -1,0 +1,38 @@
+---
+import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+---
+
+<Section id="projects" eyebrow="03" title="Selected projects">
+  <ul class="projects">
+    {
+      profile.projects.map((p) => (
+        <li class="card">
+          <div>
+            {p.tagline && <p class="card-tagline">{p.tagline}</p>}
+            <h3>{p.name}</h3>
+          </div>
+          <p>{p.description}</p>
+          <ul class="tags small" aria-label="Technologies">
+            {p.stack.map((s) => (
+              <li>{s}</li>
+            ))}
+          </ul>
+          {p.links.length > 0 && (
+            <ul class="card-links" aria-label={`${p.name} links`}>
+              {p.links.map((l) => (
+                <li>
+                  <a href={l.href} target="_blank" rel="noopener">
+                    {l.label}
+                    <Icon name="external" size={14} />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</Section>
