@@ -137,8 +137,8 @@ export const profile = {
       logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
       tagline: "50K+ downloads",
       description:
-        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect and functional programming; light and dark modes, English and Portuguese.",
-      stack: ["React Native", "TypeScript", "Effect", "Functional Programming"],
+        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect; light and dark modes, English and Portuguese.",
+      stack: ["React Native", "TypeScript", "Effect"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
         { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
@@ -167,8 +167,8 @@ export const profile = {
       logo: { icon: "github" },
       tagline: "Libraries & contributions",
       description:
-        "Small TypeScript libraries for functional state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
-      stack: ["TypeScript", "Effect", "Functional Programming"],
+        "Small TypeScript libraries for state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
+      stack: ["TypeScript", "Effect"],
       links: [
         { label: "query-state", href: "https://github.com/matheuspuel/query-state" },
         { label: "optic", href: "https://github.com/matheuspuel/optic" },
