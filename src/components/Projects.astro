@@ -10,7 +10,7 @@ import Section from "./Section.astro";
       profile.projects.map((p) => (
         <li class="card">
           <div class="card-head">
-            <div class="card-logo" aria-hidden="true">
+            <div class:list={["card-logo", { "card-logo-fill": "src" in p.logo && p.logo.fill }]} aria-hidden="true">
               {"src" in p.logo ? (
                 <img src={p.logo.src} width={p.logo.width} height={p.logo.height} alt="" loading="lazy" decoding="async" />
               ) : (

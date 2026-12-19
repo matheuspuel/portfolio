@@ -603,6 +603,16 @@ ol {
   max-width: 7.5rem;
   object-fit: contain;
 }
+.card-logo-fill {
+  padding: 0;
+  width: 3rem;
+  overflow: hidden;
+}
+.card-logo-fill img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .card-tagline {
   font-family: var(--font-mono);
   font-size: 0.78rem;

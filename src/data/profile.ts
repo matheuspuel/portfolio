@@ -25,8 +25,11 @@ export interface Experience {
 
 export interface Project {
   name: string;
-  /** Image under public/ (e.g. "/projects/foo.webp"), or one of the inline icons. */
-  logo: { src: string; width: number; height: number } | { icon: IconName };
+  /**
+   * Image under public/ (e.g. "/projects/foo.webp"), or one of the inline icons.
+   * `fill`: the image is a full-bleed square icon, shown edge to edge with no padding.
+   */
+  logo: { src: string; width: number; height: number; fill?: boolean } | { icon: IconName };
   tagline?: string;
   description: string;
   stack: string[];
@@ -152,7 +155,7 @@ export const profile = {
     },
     {
       name: "Automa Monitriip",
-      logo: { src: "/projects/automa-monitriip.webp", width: 685, height: 120 },
+      logo: { src: "/projects/automa-monitriip.webp", width: 160, height: 160, fill: true },
       tagline: "IKNOW 360",
       description:
         "Local-first fleet tracking app for public transport companies. Drivers scan tickets and track location even without internet; data syncs when the connection returns and is reported to government agencies.",
