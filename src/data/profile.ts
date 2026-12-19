@@ -179,8 +179,8 @@ export const profile = {
       stack: ["Next.js", "Effect", "Prisma", "PostgreSQL", "Rust", "OpenTelemetry", "Playwright"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
       screenshots: [
-        { src: "/projects/global-sim/landing-light.webp", alt: "Landing page in light mode", width: 1008, height: 2000 },
-        { src: "/projects/global-sim/landing-dark.webp", alt: "Landing page in dark mode", width: 1008, height: 2000 },
+        { src: "/projects/global-sim/landing-light.webp", alt: "Landing page in light mode", width: 1008, height: 596 },
+        { src: "/projects/global-sim/landing-dark.webp", alt: "Landing page in dark mode", width: 1008, height: 596 },
         { src: "/projects/global-sim/sign-up.webp", alt: "Sign-up form", width: 1600, height: 1000 },
         { src: "/projects/global-sim/dashboard-light.webp", alt: "Customer dashboard in light mode", width: 1600, height: 1000 },
         { src: "/projects/global-sim/dashboard-dark.webp", alt: "Customer dashboard in dark mode", width: 1600, height: 1000 },
