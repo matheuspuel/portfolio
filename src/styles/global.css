@@ -578,6 +578,31 @@ ol {
 }
 
 /* Project extras */
+.card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+.card-logo {
+  flex: none;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  height: 3rem;
+  min-width: 3rem;
+  padding: 0.4rem;
+  border: 1px solid var(--border);
+  border-radius: calc(var(--radius) * 0.75);
+  background: #ffffff;
+  color: #111111;
+}
+.card-logo img {
+  display: block;
+  height: 2.1rem;
+  width: auto;
+  max-width: 7.5rem;
+  object-fit: contain;
+}
 .card-tagline {
   font-family: var(--font-mono);
   font-size: 0.78rem;

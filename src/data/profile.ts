@@ -25,6 +25,8 @@ export interface Experience {
 
 export interface Project {
   name: string;
+  /** Image under public/ (e.g. "/projects/foo.webp"), or one of the inline icons. */
+  logo: { src: string; width: number; height: number } | { icon: IconName };
   tagline?: string;
   description: string;
   stack: string[];
@@ -129,6 +131,7 @@ export const profile = {
   projects: [
     {
       name: "Teams Generator",
+      logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
       tagline: "50K+ downloads",
       description:
         "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect and functional programming; light and dark modes, English and Portuguese.",
@@ -140,6 +143,7 @@ export const profile = {
     },
     {
       name: "Global SIM",
+      logo: { src: "/projects/global-sim.webp", width: 160, height: 160 },
       tagline: "IKNOW 360",
       description:
         "Marketplace of virtual phone numbers for apps and websites, with payment integrations, an AI-assisted refund pipeline and an MCP server. Effect-TS backend with Rust microservices observed through OpenTelemetry.",
@@ -148,6 +152,7 @@ export const profile = {
     },
     {
       name: "Automa Monitriip",
+      logo: { src: "/projects/automa-monitriip.webp", width: 685, height: 120 },
       tagline: "IKNOW 360",
       description:
         "Local-first fleet tracking app for public transport companies. Drivers scan tickets and track location even without internet; data syncs when the connection returns and is reported to government agencies.",
@@ -156,6 +161,7 @@ export const profile = {
     },
     {
       name: "Open source",
+      logo: { icon: "github" },
       tagline: "Libraries & contributions",
       description:
         "Small TypeScript libraries for functional state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
