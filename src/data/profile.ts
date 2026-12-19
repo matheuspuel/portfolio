@@ -113,7 +113,7 @@ export const profile = {
         "Built Automa Monitriip, a local-first React Native + Expo app for public transport fleets: ticket scanning and vehicle tracking that keep working offline and sync to government agencies for regulatory compliance, plus an admin dashboard sharing logic and UI through React Native Web.",
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
-      stack: ["TypeScript", "Effect", "Rust", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker"],
+      stack: ["TypeScript", "Effect", "Rust", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker", "Testing Library"],
     },
     {
       company: "SCL Engenharia de Software",
@@ -252,7 +252,7 @@ export const profile = {
       items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod"],
     },
     { name: "Frontend & mobile", items: ["Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux"] },
-    { name: "Testing & ops", items: ["Vitest", "Jest", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
+    { name: "Testing & ops", items: ["Vitest", "Jest", "Testing Library", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
     {
       name: "Practices",
       items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first", "Agile"],
