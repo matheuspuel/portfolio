@@ -1,0 +1,37 @@
+---
+import { siBun, siCloudflare, siEffect, siExpo, siReact, siTailwindcss, siTypescript, siVite } from "simple-icons";
+import type { StackIconName } from "../data/profile";
+
+interface Props {
+  name: StackIconName;
+  size?: number;
+}
+const { name, size = 28 } = Astro.props;
+
+// Brand marks from simple-icons, drawn in the current text color.
+// Alchemy (alchemy.run) isn't in simple-icons, so its mark is drawn by hand below.
+const paths: Record<Exclude<StackIconName, "alchemy">, string> = {
+  typescript: siTypescript.path,
+  effect: siEffect.path,
+  cloudflare: siCloudflare.path,
+  bun: siBun.path,
+  react: siReact.path,
+  vite: siVite.path,
+  tailwind: siTailwindcss.path,
+  expo: siExpo.path,
+};
+---
+
+<svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+  {
+    name === "alchemy" ? (
+      <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="10.2" />
+        <path d="M12 21.8 3.5 7.1h17Z" />
+        <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none" />
+      </g>
+    ) : (
+      <path fill="currentColor" d={paths[name]} />
+    )
+  }
+</svg>
