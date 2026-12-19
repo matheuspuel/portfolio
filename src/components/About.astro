@@ -22,7 +22,20 @@ import Section from "./Section.astro";
       </div>
       <div class="skill-group">
         <h3>Also experience with</h3>
-        <ul class="tags small">{profile.otherSkills.map((s) => <li>{s}</li>)}</ul>
+        <div class="subgroups">
+          {
+            profile.otherSkills.map((group) => (
+              <div>
+                <h4>{group.name}</h4>
+                <ul class="tags small">
+                  {group.items.map((s) => (
+                    <li>{s}</li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
       </div>
       <div class="skill-group">
         <h3>Practices</h3>

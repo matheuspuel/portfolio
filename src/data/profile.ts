@@ -36,6 +36,11 @@ export interface StackItem {
   why: string;
 }
 
+export interface SkillGroup {
+  name: string;
+  items: string[];
+}
+
 export interface Education {
   degree: string;
   school: string;
@@ -170,29 +175,14 @@ export const profile = {
 
   // Everything else I have used in production, shown under "Also experience with".
   otherSkills: [
-    "JavaScript",
-    "Rust",
-    "SQL",
-    "Node.js",
-    "Next.js",
-    "React Native Web",
-    "Express",
-    "Prisma",
-    "Drizzle ORM",
-    "PostgreSQL",
-    "MySQL",
-    "MongoDB",
-    "Zod",
-    "TanStack Query",
-    "Zustand",
-    "Redux",
-    "Vitest",
-    "Jest",
-    "Playwright",
-    "OpenTelemetry",
-    "Docker",
-    "GitHub Actions",
-  ],
+    { name: "Languages", items: ["JavaScript", "Rust", "SQL"] },
+    { name: "Frontend & mobile", items: ["Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux"] },
+    {
+      name: "Backend & data",
+      items: ["Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod"],
+    },
+    { name: "Testing & ops", items: ["Vitest", "Jest", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
+  ] satisfies SkillGroup[] as SkillGroup[],
 
   practices: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first", "Agile"],
 

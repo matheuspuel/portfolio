@@ -27,7 +27,7 @@ const jsonLd = {
   url: SITE_URL,
   description: profile.tagline,
   sameAs: profile.links.map((l) => l.href),
-  knowsAbout: [...profile.preferredStack.map((s) => s.name), ...profile.otherSkills, ...profile.practices],
+  knowsAbout: [...profile.preferredStack.map((s) => s.name), ...profile.otherSkills.flatMap((g) => g.items), ...profile.practices],
   knowsLanguage: ["en", "pt"],
   address: { "@type": "PostalAddress", addressRegion: "Santa Catarina", addressCountry: "BR" },
 };
