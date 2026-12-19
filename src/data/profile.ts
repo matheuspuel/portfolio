@@ -3,7 +3,7 @@
  * Components only render what is here — edit this file to update the site.
  */
 
-export type IconName = "github" | "linkedin" | "mail" | "file" | "x" | "globe" | "whatsapp";
+export type IconName = "github" | "linkedin" | "mail" | "file" | "x" | "globe";
 
 export interface Link {
   label: string;
@@ -65,8 +65,6 @@ export const profile = {
     { label: "GitHub", href: "https://github.com/matheuspuel", icon: "github" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/matheuspuel", icon: "linkedin" },
   ] satisfies Link[] as Link[],
-
-  whatsapp: { label: "WhatsApp", href: "https://wa.me/5548998353558", icon: "whatsapp" } as Link,
 
   experience: [
     {

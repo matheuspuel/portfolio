@@ -66,7 +66,7 @@ export default Alchemy.Stack(
 
 **URL:** ${site.url}
 
-Built from commit \`${github.sha.slice(0, 7)}\`.
+Built from commit \`${(process.env.PR_HEAD_SHA || github.sha).slice(0, 7)}\`.
 
 ---
 _This comment updates automatically on every push and the preview is destroyed when the PR is closed._`,

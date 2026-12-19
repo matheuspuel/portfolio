@@ -15,7 +15,7 @@ import Section from "./Section.astro";
         <Icon name="mail" size={18} /> {profile.email}
       </a>
       {
-        [...profile.links, profile.whatsapp].map((l) => (
+        profile.links.map((l) => (
           <a class="btn" href={l.href} target="_blank" rel="me noopener">
             <Icon name={l.icon} size={18} /> {l.label}
           </a>
