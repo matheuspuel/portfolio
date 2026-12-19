@@ -260,7 +260,7 @@ export const profile = {
     },
   ] satisfies StackItem[] as StackItem[],
 
-  // Everything else I have used in production, shown under "Also experience with".
+  // Everything else I have used in production, shown under "Also worked with".
   otherSkills: [
     {
       name: "Backend & data",
