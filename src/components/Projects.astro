@@ -9,9 +9,18 @@ import Section from "./Section.astro";
     {
       profile.projects.map((p) => (
         <li class="card">
-          <div>
-            {p.tagline && <p class="card-tagline">{p.tagline}</p>}
-            <h3>{p.name}</h3>
+          <div class="card-head">
+            <div class:list={["card-logo", { "card-logo-fill": "src" in p.logo && p.logo.fill }]} aria-hidden="true">
+              {"src" in p.logo ? (
+                <img src={p.logo.src} width={p.logo.width} height={p.logo.height} alt="" loading="lazy" decoding="async" />
+              ) : (
+                <Icon name={p.logo.icon} size={28} />
+              )}
+            </div>
+            <div>
+              {p.tagline && <p class="card-tagline">{p.tagline}</p>}
+              <h3>{p.name}</h3>
+            </div>
           </div>
           <p>{p.description}</p>
           <ul class="tags small" aria-label="Technologies">

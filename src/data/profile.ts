@@ -25,6 +25,11 @@ export interface Experience {
 
 export interface Project {
   name: string;
+  /**
+   * Image under public/ (e.g. "/projects/foo.webp"), or one of the inline icons.
+   * `fill`: the image is a full-bleed square icon, shown edge to edge with no padding.
+   */
+  logo: { src: string; width: number; height: number; fill?: boolean } | { icon: IconName };
   tagline?: string;
   description: string;
   stack: string[];
@@ -106,9 +111,9 @@ export const profile = {
         "Designed the backend with Effect-TS, Prisma and PostgreSQL to keep a large system's complexity under control, alongside Rust microservices — all traced end to end with OpenTelemetry and shipped as Docker images.",
         "Built a refund pipeline with AI analysis of refund requests, and an MCP server that lets the team query data and run operations straight from AI chat interfaces.",
         "Built Automa Monitriip, a local-first React Native + Expo app for public transport fleets: ticket scanning and vehicle tracking that keep working offline and sync to government agencies for regulatory compliance, plus an admin dashboard sharing logic and UI through React Native Web.",
-        "Covered critical paths with Vitest unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
+        "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
-      stack: ["TypeScript", "Effect", "Rust", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker"],
+      stack: ["TypeScript", "Effect", "Rust", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker", "Testing Library"],
     },
     {
       company: "SCL Engenharia de Software",
@@ -129,10 +134,11 @@ export const profile = {
   projects: [
     {
       name: "Teams Generator",
+      logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
       tagline: "50K+ downloads",
       description:
-        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect and functional programming; light and dark modes, English and Portuguese.",
-      stack: ["React Native", "TypeScript", "Effect", "Functional Programming"],
+        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect; light and dark modes, English and Portuguese.",
+      stack: ["React Native", "TypeScript", "Effect"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
         { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
@@ -140,26 +146,29 @@ export const profile = {
     },
     {
       name: "Global SIM",
+      logo: { src: "/projects/global-sim.webp", width: 160, height: 160 },
       tagline: "IKNOW 360",
       description:
         "Marketplace of virtual phone numbers for apps and websites, with payment integrations, an AI-assisted refund pipeline and an MCP server. Effect-TS backend with Rust microservices observed through OpenTelemetry.",
-      stack: ["Next.js", "Effect", "Prisma", "PostgreSQL", "Rust", "OpenTelemetry"],
+      stack: ["Next.js", "Effect", "Prisma", "PostgreSQL", "Rust", "OpenTelemetry", "Playwright"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
     },
     {
       name: "Automa Monitriip",
+      logo: { src: "/projects/automa-monitriip.webp", width: 160, height: 160, fill: true },
       tagline: "IKNOW 360",
       description:
         "Local-first fleet tracking app for public transport companies. Drivers scan tickets and track location even without internet; data syncs when the connection returns and is reported to government agencies.",
-      stack: ["React Native", "Expo", "React Native Web", "Vitest"],
+      stack: ["React Native", "Expo", "React Native Web", "Vitest", "Testing Library"],
       links: [],
     },
     {
       name: "Open source",
+      logo: { icon: "github" },
       tagline: "Libraries & contributions",
       description:
-        "Small TypeScript libraries for functional state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
-      stack: ["TypeScript", "Effect", "Functional Programming"],
+        "Small TypeScript libraries for state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
+      stack: ["TypeScript", "Effect"],
       links: [
         { label: "query-state", href: "https://github.com/matheuspuel/query-state" },
         { label: "optic", href: "https://github.com/matheuspuel/optic" },
@@ -243,7 +252,7 @@ export const profile = {
       items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod"],
     },
     { name: "Frontend & mobile", items: ["Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux"] },
-    { name: "Testing & ops", items: ["Vitest", "Jest", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
+    { name: "Testing & ops", items: ["Vitest", "Jest", "Testing Library", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
     {
       name: "Practices",
       items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first", "Agile"],
