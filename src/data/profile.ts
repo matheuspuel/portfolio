@@ -50,7 +50,14 @@ export const profile = {
   shortRole: "Full Stack Software Engineer",
   tagline:
     "I build type-safe, full stack products with TypeScript, Effect and React Native — from offline-first mobile apps to observable, production-grade backends.",
-  location: "Santa Catarina, Brazil · Open to remote",
+  location: "Santa Catarina, Brazil",
+  // Seniority and hiring logistics, shown up front in the hero.
+  facts: [
+    "6+ years in production",
+    "Santa Catarina, Brazil (UTC−3)",
+    "Overlaps US East hours",
+    "Remote, as contractor or employee",
+  ],
   availability: "Open to new opportunities",
   email: "matheuspuel@gmail.com",
   resumeUrl: undefined as string | undefined, // e.g. "/resume.pdf" once added to /public

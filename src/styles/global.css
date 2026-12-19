@@ -222,10 +222,27 @@ ol {
   max-width: 40rem;
   margin-top: 1.5rem;
 }
-.location {
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  margin-top: 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--muted);
+}
+.facts li:not(:last-child)::after {
+  content: "·";
+  margin-inline: 0.75rem;
+  opacity: 0.6;
+}
+@media (max-width: 40rem) {
+  .facts {
+    flex-direction: column;
+  }
+  .facts li::after {
+    display: none;
+  }
 }
 .cta {
   display: flex;
