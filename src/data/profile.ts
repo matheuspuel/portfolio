@@ -36,6 +36,8 @@ export interface Project {
   description: string;
   stack: string[];
   links: { label: string; href: string }[];
+  /** App screenshots under public/, shown as a scrollable strip on the card. */
+  screenshots?: { src: string; alt: string; width: number; height: number }[];
 }
 
 export type StackIconName =
@@ -157,6 +159,15 @@ export const profile = {
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
         { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
+      ],
+      screenshots: [
+        { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/parameters.webp", alt: "Team generation parameters: number of teams, positions and rating", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/result.webp", alt: "Generated teams with average and total ratings", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/player.webp", alt: "Player editor with rating slider and position", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/edit-group.webp", alt: "Group editor with modality selection", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/edit-modality.webp", alt: "Custom modality editor with positions", width: 648, height: 1304 },
       ],
     },
     {

@@ -23,6 +23,17 @@ import Section from "./Section.astro";
             </div>
           </div>
           <p>{p.description}</p>
+          {p.screenshots && p.screenshots.length > 0 && (
+            <ul class="card-shots" aria-label={`${p.name} screenshots`}>
+              {p.screenshots.map((shot) => (
+                <li>
+                  <a href={shot.src} target="_blank" rel="noopener">
+                    <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          )}
           <ul class="tags small" aria-label="Technologies">
             {p.stack.map((s) => (
               <li>{s}</li>

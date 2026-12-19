@@ -752,6 +752,37 @@ ol {
   margin: 0 0 0.35rem !important;
   flex: none !important;
 }
+/* App screenshots: horizontal strip that scrolls inside the card. */
+.card-shots {
+  display: flex;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0 0 0.4rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.card-shots li {
+  flex: none;
+  scroll-snap-align: start;
+}
+.card-shots a {
+  display: block;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  transition: border-color 0.15s;
+}
+.card-shots a:hover,
+.card-shots a:focus-visible {
+  border-color: var(--accent);
+}
+.card-shots img {
+  display: block;
+  width: 8.5rem;
+  height: auto;
+}
 .card-links {
   display: flex;
   flex-wrap: wrap;
