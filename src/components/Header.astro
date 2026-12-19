@@ -21,7 +21,7 @@ const initials = profile.name
       <span class="logo-mark">{initials}</span>
     </a>
     <div class="header-actions">
-      <nav aria-label="Primary">
+      <nav id="primary-nav" aria-label="Primary" data-menu>
         <ul>
           {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
         </ul>
@@ -29,6 +29,10 @@ const initials = profile.name
       <button type="button" class="theme-toggle" data-theme-toggle aria-label="Switch to dark theme" title="Switch to dark theme">
         <span class="icon-moon"><Icon name="moon" size={18} /></span>
         <span class="icon-sun"><Icon name="sun" size={18} /></span>
+      </button>
+      <button type="button" class="menu-toggle" data-menu-toggle aria-controls="primary-nav" aria-expanded="false" aria-label="Open menu">
+        <span class="icon-menu"><Icon name="menu" size={22} /></span>
+        <span class="icon-close"><Icon name="close" size={22} /></span>
       </button>
     </div>
   </div>
@@ -77,4 +81,29 @@ const initials = profile.name
   }
   darkQuery.addEventListener("change", sync);
   sync();
+
+  // Mobile menu: below the breakpoint in global.css the nav becomes a dropdown behind a hamburger button.
+  const menu = document.querySelector<HTMLElement>("[data-menu]")!;
+  const menuToggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]")!;
+  const setMenu = (open: boolean) => {
+    menu.toggleAttribute("data-open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  };
+  const isOpen = () => menu.hasAttribute("data-open");
+  menuToggle.addEventListener("click", () => setMenu(!isOpen()));
+  menu.addEventListener("click", (e) => {
+    if ((e.target as Element).closest("a")) setMenu(false);
+  });
+  document.addEventListener("click", (e) => {
+    const target = e.target as Node;
+    if (isOpen() && !menu.contains(target) && !menuToggle.contains(target)) setMenu(false);
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && isOpen()) {
+      setMenu(false);
+      menuToggle.focus();
+    }
+  });
+  window.matchMedia("(max-width: 40rem)").addEventListener("change", () => setMenu(false));
 </script>

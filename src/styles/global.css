@@ -236,49 +236,75 @@ ol {
 :root[data-theme="dark"] .theme-toggle .icon-moon {
   display: none;
 }
-@media (max-width: 34rem) {
+/* Mobile menu: the hamburger button only exists with scripts on; without them the links stay inline. */
+.menu-toggle {
+  display: none;
+}
+@media (max-width: 40rem) {
   .header-actions {
     gap: 0.5rem;
   }
-  .site-header nav ul {
+  .js .menu-toggle {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-right: -0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--fg);
+    cursor: pointer;
+  }
+  .menu-toggle .icon-close,
+  .menu-toggle[aria-expanded="true"] .icon-menu {
+    display: none;
+  }
+  .menu-toggle[aria-expanded="true"] .icon-close {
+    display: block;
+  }
+  /* Drops down below the sticky header, full width. */
+  .js .site-header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    overflow: visible;
+    background: var(--bg-elev);
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 16px 24px -16px rgb(0 0 0 / 0.25);
+  }
+  .js .site-header nav[data-open] {
+    display: block;
+  }
+  .js .site-header nav ul {
+    flex-direction: column;
+    gap: 0;
+    padding-block: 0.5rem;
+  }
+  .js .site-header nav a {
+    display: flex;
+    align-items: center;
+    min-height: 3rem;
+    padding-inline: 1.5rem;
+    font-size: 1.05rem;
+    color: var(--fg);
+  }
+  .js .site-header nav a:hover {
+    background: var(--accent-soft);
+  }
+}
+@media (max-width: 34rem) {
+  /* No-script fallback: inline links, smaller so they fit. */
+  :root:not(.js) .site-header nav ul {
     gap: 0.55rem;
   }
-  .site-header nav a {
+  :root:not(.js) .site-header nav a {
     font-size: 0.8rem;
-  }
-  .theme-toggle {
-    width: 2rem;
-    height: 2rem;
-    border-radius: 8px;
-  }
-}
-@media (max-width: 25rem) {
-  .header-inner {
-    gap: 0.5rem;
-    padding-inline: 0.9rem;
-  }
-  .logo-mark {
-    width: 2rem;
-    height: 2rem;
-    font-size: 0.8rem;
-  }
-  .site-header nav ul {
-    gap: 0.45rem;
-  }
-  .site-header nav a {
-    font-size: 0.75rem;
     white-space: nowrap;
-  }
-  .theme-toggle {
-    border-color: transparent;
-    background: transparent;
-    width: 1.75rem;
-  }
-}
-@media (max-width: 23rem) {
-  /* Too narrow for logo, all links and the toggle: the logo only links to the top of the page. */
-  .logo {
-    display: none;
   }
 }
 
@@ -473,6 +499,13 @@ ol {
   color: var(--muted);
   font-weight: 600;
   margin-bottom: 1rem;
+}
+.section h3.label-with-note {
+  margin-bottom: 0.35rem;
+}
+.label-note {
+  margin: 0 0 1rem;
+  color: var(--muted);
 }
 .stack-grid {
   display: grid;

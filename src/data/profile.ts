@@ -101,11 +101,17 @@ export const profile = {
     "Overlaps US East hours",
     "Remote, as contractor or employee",
   ],
+  // Hiring terms in one line, for the résumé header.
+  workTerms: "Remote · UTC−3 · contractor or employee",
   availability: "Open to new opportunities",
   email: "matheuspuel@gmail.com",
   // Generated from this file on every build (see src/integrations/resume-pdf.ts).
   resumeUrl: RESUME_PATH as string | undefined,
-  resume: {} satisfies ResumeOverrides as ResumeOverrides,
+  resume: {
+    // Leads with the Effect contributions: they're the least common credential here.
+    summary:
+      "I build type-safe, full stack products with TypeScript, Effect and React Native — from offline-first mobile apps to observable, production-grade backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
+  } satisfies ResumeOverrides as ResumeOverrides,
 
   about: [
     "I'm a full stack software engineer who has been shipping production TypeScript since 2020 — React Native apps used every day in warehouses, sales teams and public transport fleets, and large backends built with Effect, Postgres and Rust microservices.",
@@ -240,61 +246,61 @@ export const profile = {
       name: "TypeScript",
       url: "https://www.typescriptlang.org",
       icon: "typescript",
-      why: "One type system from database to UI, so most bugs fail at compile time instead of in production.",
+      why: "Type safety with one language for the whole codebase.",
     },
     {
       name: "Effect",
       url: "https://effect.website",
       icon: "effect",
-      why: "Typed errors, dependency injection, concurrency and tracing built in — large systems stay explicit and testable.",
+      why: "Typed errors, dependency injection, concurrency and tracing for reliable, testable production-grade systems.",
     },
     {
       name: "Alchemy",
       url: "https://alchemy.run",
       icon: "alchemy",
-      why: "Infrastructure as plain TypeScript code, deployed from the same repo with type-checked resources.",
+      why: "Infrastructure and application code written together.",
     },
     {
       name: "Cloudflare",
       url: "https://www.cloudflare.com",
       icon: "cloudflare",
-      why: "Global edge runtime with storage, queues and databases, cheap to run and nothing to manage.",
+      why: "Global edge runtime, cheap to run and nothing to manage.",
     },
     {
       name: "Bun",
       url: "https://bun.sh",
       icon: "bun",
-      why: "Fast runtime, package manager and test runner in one tool, with TypeScript out of the box.",
+      why: "Fast runtime and toolkit with TypeScript out of the box.",
     },
     {
       name: "React",
       url: "https://react.dev",
       icon: "react",
-      why: "Composable, declarative UI with the largest ecosystem, shared between web and mobile.",
+      why: "Composable, declarative UI with TypeScript functions.",
     },
     {
       name: "Vite",
       url: "https://vite.dev",
       icon: "vite",
-      why: "Instant dev server and hot reload, with lean production builds and minimal config.",
+      why: "Instant dev server and hot reload, with lean production builds.",
     },
     {
       name: "Tailwind CSS",
       url: "https://tailwindcss.com",
       icon: "tailwind",
-      why: "Consistent design tokens and fast styling right in the markup, with no unused CSS shipped.",
+      why: "Consistent design tokens and styling right in the markup.",
     },
     {
       name: "React Native",
       url: "https://reactnative.dev",
       icon: "react",
-      why: "Truly native Android and iOS apps from one TypeScript codebase that shares logic with the web.",
+      why: "Native apps from one codebase that shares logic with the web.",
     },
     {
       name: "Expo",
       url: "https://expo.dev",
       icon: "expo",
-      why: "Managed builds, over-the-air updates and native modules that take the pain out of mobile releases.",
+      why: "Set of modules and tools that take the pain out of mobile releases.",
     },
   ] satisfies StackItem[] as StackItem[],
 
