@@ -89,10 +89,39 @@ import Section from "./Section.astro";
     const next = dialog.querySelector<HTMLButtonElement>("[data-next]")!;
     const slides = track.children.length;
 
-    const index = () => Math.round(track.scrollLeft / track.clientWidth);
+    // Native smooth scrolling is slow and its speed can't be set, so buttons and
+    // arrow keys run a short eased animation instead (swipes stay native).
+    const DURATION = 220;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let animTarget: number | null = null;
+    const index = () => animTarget ?? Math.round(track.scrollLeft / track.clientWidth);
     const go = (i: number, smooth = true) => {
       const target = Math.max(0, Math.min(slides - 1, i));
-      track.scrollTo({ left: target * track.clientWidth, behavior: smooth ? "smooth" : "instant" });
+      const to = target * track.clientWidth;
+      cancelAnimationFrame(frame);
+      if (!smooth || reducedMotion.matches) {
+        animTarget = null;
+        track.style.scrollSnapType = "";
+        track.scrollLeft = to;
+        return;
+      }
+      const from = track.scrollLeft;
+      const start = performance.now();
+      animTarget = target;
+      // Snapping would fight the per-frame scroll positions, so pause it while animating.
+      track.style.scrollSnapType = "none";
+      const step = (now: number) => {
+        const t = Math.min(1, (now - start) / DURATION);
+        track.scrollLeft = from + (to - from) * (1 - (1 - t) ** 3); // ease-out cubic
+        if (t < 1) frame = requestAnimationFrame(step);
+        else {
+          animTarget = null;
+          track.style.scrollSnapType = "";
+          update();
+        }
+      };
+      frame = requestAnimationFrame(step);
     };
     const update = () => {
       const i = index();
