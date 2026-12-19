@@ -7,18 +7,27 @@ import Section from "./Section.astro";
   <div class="about-grid">
     <div class="prose">{profile.about.map((p) => <p>{p}</p>)}</div>
     <div class="skills" aria-label="Skills">
-      {
-        profile.skills.map((group) => (
-          <div class="skill-group">
-            <h3>{group.name}</h3>
-            <ul class="tags">
-              {group.items.map((s) => (
-                <li>{s}</li>
-              ))}
-            </ul>
-          </div>
-        ))
-      }
+      <div class="skill-group">
+        <h3>Preferred stack</h3>
+        <ul class="stack-list">
+          {
+            profile.preferredStack.map((item) => (
+              <li>
+                <strong>{item.name}</strong>
+                <span>{item.why}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="skill-group">
+        <h3>Also experience with</h3>
+        <ul class="tags small">{profile.otherSkills.map((s) => <li>{s}</li>)}</ul>
+      </div>
+      <div class="skill-group">
+        <h3>Practices</h3>
+        <ul class="tags small">{profile.practices.map((s) => <li>{s}</li>)}</ul>
+      </div>
     </div>
   </div>
 </Section>
