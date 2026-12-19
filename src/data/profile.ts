@@ -43,6 +43,11 @@ export interface Education {
   end: string;
 }
 
+export interface SpokenLanguage {
+  language: string;
+  level: string;
+}
+
 export const profile = {
   name: "Matheus Puel",
   fullName: "Matheus Michalski Puel",
@@ -50,7 +55,14 @@ export const profile = {
   shortRole: "Full Stack Software Engineer",
   tagline:
     "I build type-safe, full stack products with TypeScript, Effect and React Native — from offline-first mobile apps to observable, production-grade backends.",
-  location: "Santa Catarina, Brazil · Open to remote",
+  location: "Santa Catarina, Brazil",
+  // Seniority and hiring logistics, shown up front in the hero.
+  facts: [
+    "6+ years in production",
+    "Santa Catarina, Brazil (UTC−3)",
+    "Overlaps US East hours",
+    "Remote, as contractor or employee",
+  ],
   availability: "Open to new opportunities",
   email: "matheuspuel@gmail.com",
   resumeUrl: undefined as string | undefined, // e.g. "/resume.pdf" once added to /public
@@ -58,7 +70,7 @@ export const profile = {
   about: [
     "I'm a full stack software engineer who has been shipping production TypeScript since 2020 — React Native apps used every day in warehouses, sales teams and public transport fleets, and large backends built with Effect, Postgres and Rust microservices.",
     "I care about correctness and maintainability. I lean on functional programming, strong types and Domain-Driven Design to keep complex systems understandable, and I contribute to the Effect ecosystem. I like working close to domain experts and releasing small, frequent increments.",
-    "Outside work I build my own products: Teams Generator, a React Native app written with Effect, has 50K+ downloads on Google Play and the App Store. I'm fluent in English and Portuguese.",
+    "Outside work I build my own products: Teams Generator, a React Native app written with Effect, has 50K+ downloads on Google Play and the App Store.",
   ],
 
   links: [
@@ -128,19 +140,22 @@ export const profile = {
       name: "Open source",
       tagline: "Libraries & contributions",
       description:
-        "Small TypeScript libraries for functional state management — query-state, optic and state-machine — plus contributions to the Effect ecosystem.",
+        "Small TypeScript libraries for functional state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
       stack: ["TypeScript", "Effect", "Functional Programming"],
       links: [
         { label: "query-state", href: "https://github.com/matheuspuel/query-state" },
         { label: "optic", href: "https://github.com/matheuspuel/optic" },
         { label: "state-machine", href: "https://github.com/matheuspuel/state-machine" },
-        { label: "Effect-TS", href: "https://github.com/Effect-TS" },
+        {
+          label: "11 merged PRs to Effect",
+          href: "https://github.com/Effect-TS/effect/pulls?q=is%3Apr+author%3Amatheuspuel+is%3Amerged",
+        },
       ],
     },
   ] satisfies Project[] as Project[],
 
   skills: [
-    { name: "Languages", items: ["TypeScript", "JavaScript", "Rust", "SQL"] },
+    { name: "Programming languages", items: ["TypeScript", "JavaScript", "Rust", "SQL"] },
     {
       name: "Frontend & mobile",
       items: ["React", "React Native", "Expo", "React Native Web", "Next.js", "Tailwind CSS", "TanStack Query", "Zustand", "Redux"],
@@ -161,7 +176,10 @@ export const profile = {
     { degree: "Civil Engineering", school: "UNIFEBE — Centro Universitário de Brusque", start: "2012", end: "2016" },
   ] satisfies Education[] as Education[],
 
-  spokenLanguages: ["English (fluent)", "Portuguese (fluent)"],
+  spokenLanguages: [
+    { language: "English", level: "Full professional proficiency (C1)" },
+    { language: "Portuguese", level: "Native" },
+  ] satisfies SpokenLanguage[] as SpokenLanguage[],
 } as const;
 
 export const SITE_URL = "https://matheus.puel.dev";

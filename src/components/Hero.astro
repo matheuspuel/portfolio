@@ -10,7 +10,9 @@ import Icon from "./Icon.astro";
     <span class="hero-role">{profile.shortRole}.</span>
   </h1>
   <p class="lead">{profile.tagline}</p>
-  <p class="location">{profile.location}</p>
+  <ul class="facts" aria-label="At a glance">
+    {profile.facts.map((f) => <li>{f}</li>)}
+  </ul>
   <div class="cta">
     <a class="btn btn-primary" href="#contact">Get in touch <Icon name="arrow" size={18} /></a>
     {

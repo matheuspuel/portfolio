@@ -136,9 +136,11 @@ ol {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 0.75rem;
   height: 4rem;
 }
 .logo {
+  flex-shrink: 0;
   text-decoration: none;
 }
 .logo-mark {
@@ -166,8 +168,19 @@ ol {
   color: var(--fg);
 }
 @media (max-width: 34rem) {
-  .site-header nav li:nth-child(-n + 2) {
-    display: none;
+  .site-header nav ul {
+    gap: 0.65rem;
+  }
+  .site-header nav a {
+    font-size: 0.85rem;
+  }
+}
+@media (max-width: 22rem) {
+  .site-header nav ul {
+    gap: 0.5rem;
+  }
+  .site-header nav a {
+    font-size: 0.8rem;
   }
 }
 
@@ -209,10 +222,27 @@ ol {
   max-width: 40rem;
   margin-top: 1.5rem;
 }
-.location {
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0;
+  margin-top: 1.25rem;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   color: var(--muted);
+}
+.facts li:not(:last-child)::after {
+  content: "·";
+  margin-inline: 0.75rem;
+  opacity: 0.6;
+}
+@media (max-width: 40rem) {
+  .facts {
+    flex-direction: column;
+  }
+  .facts li::after {
+    display: none;
+  }
 }
 .cta {
   display: flex;
@@ -455,26 +485,13 @@ ol {
   font-weight: 500;
   margin: 0.15rem 0 0;
 }
-.sub-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr;
-  gap: 2rem 3rem;
-  margin-top: 3.5rem;
-  padding-top: 2.5rem;
-  border-top: 1px dashed var(--border);
-}
-@media (max-width: 52rem) {
-  .sub-grid {
-    grid-template-columns: 1fr;
-  }
-}
 .sub-title {
   font-size: 0.8rem !important;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
   font-weight: 600 !important;
-  margin-bottom: 1rem;
+  margin: 2.5rem 0 1rem;
 }
 .edu {
   display: grid;
