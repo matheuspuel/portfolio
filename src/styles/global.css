@@ -760,30 +760,32 @@ ol {
   display: flex;
   gap: 0.4rem;
   margin: 0;
-  padding: 0;
+  padding: 0 0 0.35rem;
   list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
 }
 .card-shots li {
-  flex: 1 1 0;
-  min-width: 0;
-  max-width: 3.75rem;
+  flex: none;
+  scroll-snap-align: start;
 }
 .card-shots a {
   display: block;
   border: 1px solid var(--border);
   border-radius: 6px;
   overflow: hidden;
-  transition: border-color 0.15s, transform 0.15s;
+  transition: border-color 0.15s;
 }
 .card-shots a:hover,
 .card-shots a:focus-visible {
   border-color: var(--accent);
-  transform: translateY(-2px);
 }
+/* Fixed height, width from the image's own aspect ratio (portrait or landscape). */
 .card-shots img {
   display: block;
-  width: 100%;
-  height: auto;
+  height: 4.5rem;
+  width: auto;
 }
 
 .carousel {
@@ -861,10 +863,15 @@ ol {
   transform: translateY(-50%);
 }
 .carousel-prev {
-  left: max(0.75rem, calc(50% - 20rem));
+  left: 0.75rem;
 }
 .carousel-next {
-  right: max(0.75rem, calc(50% - 20rem));
+  right: 0.75rem;
+}
+@media (hover: hover) {
+  .carousel-slide {
+    padding: 0 4.25rem;
+  }
 }
 .carousel-count {
   position: absolute;
