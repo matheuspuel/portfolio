@@ -51,6 +51,8 @@ const jsonLd = {
     <meta name="theme-color" content="#0b0d12" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafaf9" media="(prefers-color-scheme: light)" />
     <script is:inline>
+      // Lets CSS swap in script-driven UI (the mobile menu) only when scripts run.
+      document.documentElement.classList.add("js");
       // Apply a saved theme before first paint to avoid a flash of the wrong theme.
       try {
         const t = localStorage.getItem("theme");

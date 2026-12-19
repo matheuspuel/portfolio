@@ -101,11 +101,17 @@ export const profile = {
     "Overlaps US East hours",
     "Remote, as contractor or employee",
   ],
+  // Hiring terms in one line, for the résumé header.
+  workTerms: "Remote · UTC−3 · contractor or employee",
   availability: "Open to new opportunities",
   email: "matheuspuel@gmail.com",
   // Generated from this file on every build (see src/integrations/resume-pdf.ts).
   resumeUrl: RESUME_PATH as string | undefined,
-  resume: {} satisfies ResumeOverrides as ResumeOverrides,
+  resume: {
+    // Leads with the Effect contributions: they're the least common credential here.
+    summary:
+      "I build type-safe, full stack products with TypeScript, Effect and React Native — from offline-first mobile apps to observable, production-grade backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
+  } satisfies ResumeOverrides as ResumeOverrides,
 
   about: [
     "I'm a full stack software engineer who has been shipping production TypeScript since 2020 — React Native apps used every day in warehouses, sales teams and public transport fleets, and large backends built with Effect, Postgres and Rust microservices.",

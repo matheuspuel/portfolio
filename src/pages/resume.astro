@@ -46,6 +46,7 @@ const contacts = [
         <p class="role">{profile.role}</p>
         <ul class="contacts">
           <li>{profile.location}</li>
+          <li>{profile.workTerms}</li>
           {contacts.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
         </ul>
       </header>
