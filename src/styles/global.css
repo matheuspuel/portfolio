@@ -285,6 +285,40 @@ ol {
 /* Hero */
 .hero {
   padding-block: clamp(4rem, 12vw, 8rem) clamp(3rem, 8vw, 5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 2rem 3rem;
+}
+.hero-text {
+  grid-row: 1;
+  grid-column: 1;
+}
+.avatar {
+  grid-row: 1;
+  grid-column: 2;
+  width: clamp(12rem, 22vw, 17rem);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  box-shadow:
+    0 0 0 6px var(--bg-elev),
+    0 0 0 7px var(--border),
+    0 20px 40px -20px rgb(0 0 0 / 0.35);
+}
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .avatar {
+    grid-column: 1;
+    width: 7.5rem;
+  }
+  .hero-text {
+    grid-row: 2;
+  }
 }
 .status {
   display: inline-flex;
