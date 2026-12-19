@@ -1,12 +1,27 @@
 import * as Cloudflare from "@alchemy.run/cloudflare";
 import * as GitHub from "@alchemy.run/github";
 import * as Alchemy from "alchemy";
+import { localState } from "alchemy";
 import * as Output from "alchemy/Output";
 import { Stack } from "alchemy/Stack";
 import * as Effect from "effect/Effect";
 import * as Layer from "effect/Layer";
 
 export const PROD_DOMAIN = "matheus.puel.dev";
+
+/**
+ * `ALCHEMY_LOCAL_STATE=1` keeps stack state on disk in `.alchemy/` instead
+ * of the shared Cloudflare state store, so `alchemy dev` runs with no
+ * Cloudflare account at all (see `bun run dev:local`).
+ */
+const useLocalState = ["1", "true"].includes(
+  (process.env.ALCHEMY_LOCAL_STATE ?? "").toLowerCase(),
+);
+if (useLocalState && process.env.CI) {
+  throw new Error(
+    "ALCHEMY_LOCAL_STATE is for local development only; CI must use the shared Cloudflare state store.",
+  );
+}
 
 /**
  * The portfolio site: a fully static Astro build served from Cloudflare
@@ -35,7 +50,7 @@ export default Alchemy.Stack(
   "portfolio",
   {
     providers: Layer.mergeAll(Cloudflare.providers(), GitHub.providers()),
-    state: Cloudflare.state(),
+    state: useLocalState ? localState() : Cloudflare.state(),
   },
   Effect.gen(function* () {
     const site = yield* Website;

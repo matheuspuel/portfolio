@@ -23,10 +23,17 @@ src/layouts/Base.astro  SEO meta, Open Graph, JSON-LD
 
 ```bash
 bun install
-bun run dev        # http://localhost:4321
+bun run dev:local  # full stack in dev mode, no Cloudflare account needed → http://localhost:1337
+bun run dev        # plain Astro dev server → http://localhost:4321
 bun run build      # static build into dist/
 bun run check      # astro check + tsc
 ```
+
+`dev:local` sets `ALCHEMY_LOCAL_STATE=1`, which makes `alchemy.run.ts` keep its state on disk in
+`.alchemy/` instead of the shared Cloudflare state store. Under `alchemy dev` the website runs Astro's
+own dev server locally, so nothing touches Cloudflare. You can also put the variable in `.env`
+(see `.env.example`). The stack refuses the variable when `CI` is set, so CI always uses the
+shared state. `bun run dev:cloud` runs `alchemy dev` against the shared Cloudflare state.
 
 ## Stages
 

@@ -4,6 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
+    "dev:local": "ALCHEMY_LOCAL_STATE=1 alchemy dev",
+    "dev:cloud": "alchemy dev",
     "build": "astro build",
     "preview": "astro preview",
     "check": "astro check && tsc --noEmit",
