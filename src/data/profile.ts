@@ -175,16 +175,17 @@ export const profile = {
 
   // Everything else I have used in production, shown under "Also experience with".
   otherSkills: [
-    { name: "Languages", items: ["JavaScript", "Rust", "SQL"] },
-    { name: "Frontend & mobile", items: ["Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux"] },
     {
       name: "Backend & data",
-      items: ["Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod"],
+      items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod"],
     },
+    { name: "Frontend & mobile", items: ["Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux"] },
     { name: "Testing & ops", items: ["Vitest", "Jest", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
+    {
+      name: "Practices",
+      items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first", "Agile"],
+    },
   ] satisfies SkillGroup[] as SkillGroup[],
-
-  practices: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first", "Agile"],
 
   education: [
     { degree: "Systems Analysis and Development", school: "UniCesumar", start: "2018", end: "2020" },
