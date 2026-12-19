@@ -270,7 +270,7 @@ export const profile = {
       name: "Bun",
       url: "https://bun.sh",
       icon: "bun",
-      why: "Fast runtime, package manager and test runner in one tool, with TypeScript out of the box.",
+      why: "Fast runtime and toolkit with TypeScript out of the box.",
     },
     {
       name: "React",
