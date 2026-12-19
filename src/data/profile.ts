@@ -111,7 +111,7 @@ export const profile = {
         "Designed the backend with Effect-TS, Prisma and PostgreSQL to keep a large system's complexity under control, alongside Rust microservices — all traced end to end with OpenTelemetry and shipped as Docker images.",
         "Built a refund pipeline with AI analysis of refund requests, and an MCP server that lets the team query data and run operations straight from AI chat interfaces.",
         "Built Automa Monitriip, a local-first React Native + Expo app for public transport fleets: ticket scanning and vehicle tracking that keep working offline and sync to government agencies for regulatory compliance, plus an admin dashboard sharing logic and UI through React Native Web.",
-        "Covered critical paths with Vitest unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
+        "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
       stack: ["TypeScript", "Effect", "Rust", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker"],
     },
@@ -150,7 +150,7 @@ export const profile = {
       tagline: "IKNOW 360",
       description:
         "Marketplace of virtual phone numbers for apps and websites, with payment integrations, an AI-assisted refund pipeline and an MCP server. Effect-TS backend with Rust microservices observed through OpenTelemetry.",
-      stack: ["Next.js", "Effect", "Prisma", "PostgreSQL", "Rust", "OpenTelemetry"],
+      stack: ["Next.js", "Effect", "Prisma", "PostgreSQL", "Rust", "OpenTelemetry", "Playwright"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
     },
     {
@@ -159,7 +159,7 @@ export const profile = {
       tagline: "IKNOW 360",
       description:
         "Local-first fleet tracking app for public transport companies. Drivers scan tickets and track location even without internet; data syncs when the connection returns and is reported to government agencies.",
-      stack: ["React Native", "Expo", "React Native Web", "Vitest"],
+      stack: ["React Native", "Expo", "React Native Web", "Vitest", "Testing Library"],
       links: [],
     },
     {
