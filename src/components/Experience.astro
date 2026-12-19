@@ -40,28 +40,4 @@ import Section from "./Section.astro";
     }
   </ol>
 
-  <div class="sub-grid">
-    <div>
-      <h3 class="sub-title">Education</h3>
-      <ul class="edu">
-        {
-          profile.education.map((e) => (
-            <li>
-              <span class="job-period">
-                {e.start} — {e.end}
-              </span>
-              <span>
-                <strong>{e.degree}</strong>
-                <span class="muted"> · {e.school}</span>
-              </span>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-    <div>
-      <h3 class="sub-title">Languages</h3>
-      <ul class="tags">{profile.spokenLanguages.map((l) => <li>{l}</li>)}</ul>
-    </div>
-  </div>
 </Section>

@@ -1,0 +1,22 @@
+---
+import { profile } from "../data/profile";
+import Section from "./Section.astro";
+---
+
+<Section id="education" eyebrow="03" title="Education">
+  <ul class="edu">
+    {
+      profile.education.map((e) => (
+        <li>
+          <span class="job-period">
+            {e.start} — {e.end}
+          </span>
+          <span>
+            <strong>{e.degree}</strong>
+            <span class="muted"> · {e.school}</span>
+          </span>
+        </li>
+      ))
+    }
+  </ul>
+</Section>

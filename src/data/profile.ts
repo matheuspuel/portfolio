@@ -128,19 +128,22 @@ export const profile = {
       name: "Open source",
       tagline: "Libraries & contributions",
       description:
-        "Small TypeScript libraries for functional state management — query-state, optic and state-machine — plus contributions to the Effect ecosystem.",
+        "Small TypeScript libraries for functional state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
       stack: ["TypeScript", "Effect", "Functional Programming"],
       links: [
         { label: "query-state", href: "https://github.com/matheuspuel/query-state" },
         { label: "optic", href: "https://github.com/matheuspuel/optic" },
         { label: "state-machine", href: "https://github.com/matheuspuel/state-machine" },
-        { label: "Effect-TS", href: "https://github.com/Effect-TS" },
+        {
+          label: "11 merged PRs to Effect",
+          href: "https://github.com/Effect-TS/effect/pulls?q=is%3Apr+author%3Amatheuspuel+is%3Amerged",
+        },
       ],
     },
   ] satisfies Project[] as Project[],
 
   skills: [
-    { name: "Languages", items: ["TypeScript", "JavaScript", "Rust", "SQL"] },
+    { name: "Programming languages", items: ["TypeScript", "JavaScript", "Rust", "SQL"] },
     {
       name: "Frontend & mobile",
       items: ["React", "React Native", "Expo", "React Native Web", "Next.js", "Tailwind CSS", "TanStack Query", "Zustand", "Redux"],
@@ -160,8 +163,6 @@ export const profile = {
     { degree: "Systems Analysis and Development", school: "UniCesumar", start: "2018", end: "2020" },
     { degree: "Civil Engineering", school: "UNIFEBE — Centro Universitário de Brusque", start: "2012", end: "2016" },
   ] satisfies Education[] as Education[],
-
-  spokenLanguages: ["English (fluent)", "Portuguese (fluent)"],
 } as const;
 
 export const SITE_URL = "https://matheus.puel.dev";
