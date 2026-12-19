@@ -203,6 +203,17 @@ export const profile = {
         "Local-first fleet tracking app for public transport companies. Drivers scan tickets and track location even without internet; data syncs when the connection returns and is reported to government agencies.",
       stack: ["React Native", "Expo", "React Native Web", "Vitest", "Testing Library"],
       links: [],
+      screenshots: [
+        { src: "/projects/automa-monitriip/login.webp", alt: "Driver login", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/trip-search.webp", alt: "Trip search by vehicle and line, with sync progress to the server", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/boarding.webp", alt: "Boarding screen with ticket scanning and boarded passenger lists", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/scan.webp", alt: "Scanning a ticket barcode with the camera", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/en-route.webp", alt: "Trip in progress with live location and speed", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/events.webp", alt: "Trip events the driver can report, such as stops and incidents", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/end-trip.webp", alt: "Ending a trip with a rating and notes", width: 600, height: 1300 },
+        { src: "/projects/automa-monitriip/admin-trips.webp", alt: "Admin dashboard listing trips with their status", width: 1112, height: 1250 },
+        { src: "/projects/automa-monitriip/admin-trip.webp", alt: "Admin trip details with boarding points and GPS track on a map", width: 1112, height: 1250 },
+      ],
     },
     {
       name: "Open source",
