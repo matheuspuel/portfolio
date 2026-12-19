@@ -500,6 +500,13 @@ ol {
   font-weight: 600;
   margin-bottom: 1rem;
 }
+.section h3.label-with-note {
+  margin-bottom: 0.35rem;
+}
+.label-note {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
 .stack-grid {
   display: grid;
   gap: 0.75rem;
