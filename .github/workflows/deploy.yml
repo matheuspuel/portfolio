@@ -33,6 +33,9 @@ jobs:
         run: bun install --frozen-lockfile
       - name: Type check
         run: bun run check
+      # The build prints the résumé PDF with headless Chromium (src/integrations/resume-pdf.ts).
+      - name: Install Chromium for the résumé PDF
+        run: bunx playwright install --with-deps --only-shell chromium
       - name: Check provider credentials
         run: bun alchemy provider check-env --provider Cloudflare
         env:

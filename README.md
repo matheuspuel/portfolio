@@ -13,7 +13,9 @@ Personal portfolio (and soon, blog) of Matheus Puel — live at **https://matheu
 ```
 alchemy.run.ts          App stack: Astro website, prod custom domain + puel.dev redirect, PR preview comment
 stacks/github.ts        Admin stack: CI token + GitHub Actions secrets/variables
-src/data/profile.ts     All homepage content (edit this to update the site)
+src/data/profile.ts     All homepage and résumé content (edit this to update the site and the PDF)
+src/pages/resume.astro  Print layout of the résumé, printed to /matheus-puel-resume.pdf on every build
+src/integrations/       Build hook that prints the résumé page to PDF with headless Chromium
 src/components/         Homepage sections
 src/layouts/Base.astro  SEO meta, Open Graph, JSON-LD
 .github/workflows/      Deploy / preview / cleanup workflow
@@ -28,6 +30,16 @@ bun run dev        # plain Astro dev server → http://localhost:4321
 bun run build      # static build into dist/
 bun run check      # astro check + tsc
 ```
+
+## Résumé PDF
+
+The résumé is not a file in the repo: `bun run build` (and so every deploy) renders `/resume` from
+`src/data/profile.ts` and prints it to `dist/matheus-puel-resume.pdf`, linked from the hero and contact
+buttons. To change it, edit `profile.ts` and preview live at http://localhost:4321/resume with `bun run dev`.
+Resume-only tweaks go in `profile.resume` (summary, which projects) and `resumeHighlights` on a job.
+
+The build needs Chromium once per machine: `bunx playwright install chromium`, or point
+`RESUME_CHROMIUM_PATH` at an existing Chrome/Chromium binary.
 
 `dev:local` sets `ALCHEMY_LOCAL_STATE=1`, which makes `alchemy.run.ts` keep its state on disk in
 `.alchemy/` instead of the shared Cloudflare state store. Under `alchemy dev` the website runs Astro's

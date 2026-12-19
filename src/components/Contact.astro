@@ -21,6 +21,13 @@ import Section from "./Section.astro";
           </a>
         ))
       }
+      {
+        profile.resumeUrl && (
+          <a class="btn" href={profile.resumeUrl} target="_blank" rel="noopener">
+            <Icon name="file" size={18} /> Résumé
+          </a>
+        )
+      }
     </div>
   </div>
 </Section>
