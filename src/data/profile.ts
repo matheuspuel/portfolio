@@ -233,7 +233,7 @@ export const profile = {
         "Real estate app for realtors who partner with an agency: a shared catalog of listings with photos, a map and offers for sale or rent, a funnel that follows each client from first contact to after-sale, and sales authorizations generated as PDFs and signed by the owner online. React Native on Android and iOS in English and Portuguese, written with Effect, with SMS sign-in and a listing queue that uploads in the background. The Node.js backend shares one typed definition of every route with the app, which also generates its OpenAPI docs, and came with a migration of the agency's legacy MySQL data to PostgreSQL.",
       stack: ["React Native", "Expo", "Effect", "Node.js", "PostgreSQL", "Drizzle ORM", "Typesense"],
       links: [],
-      page: "/projects/sociocorretor",
+      page: "/projects/broker-partner",
       screenshots: [
         { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
         { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
