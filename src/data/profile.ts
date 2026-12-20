@@ -160,8 +160,8 @@ export const profile = {
       logo: { src: "/projects/global-sim.webp", width: 160, height: 160 },
       tagline: "IKNOW 360",
       description:
-        "Marketplace of virtual phone numbers for apps and websites, with payment integrations, an AI-assisted refund pipeline and an MCP server. Effect-TS backend with Rust microservices observed through OpenTelemetry.",
-      stack: ["Next.js", "Effect", "Prisma", "PostgreSQL", "Rust", "OpenTelemetry", "Playwright"],
+        "Marketplace of virtual phone numbers for receiving SMS verification codes: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through PIX and USDT. Effect-TS backend sharing typed API schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has an AI-assisted refund pipeline, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose interactive apps let customers buy numbers and pay without leaving their AI chat.",
+      stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP", "Playwright"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
       screenshots: [
         { src: "/projects/global-sim/landing-light.webp", alt: "Landing page in light mode", width: 1008, height: 596 },
