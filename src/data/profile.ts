@@ -144,7 +144,7 @@ export const profile = {
       start: "Jan 2020",
       end: "Jan 2024",
       highlights: [
-        "Built Toth WMS, a warehouse management app for freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
+        "Built Toth WMS, a warehouse management app for manufacturers and freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
         "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
         "Built Broker Partner, a real estate app for realtors (React Native on Android and iOS, English and Portuguese) with a Node.js + Express backend in a shared-types monorepo, following DDD and Onion Architecture with pure domain logic.",
         "Migrated a legacy backend's data from MySQL to a redesigned PostgreSQL schema for better organization and performance.",
@@ -245,7 +245,7 @@ export const profile = {
       logo: { src: "/projects/toth-wms.webp", width: 160, height: 160, fill: true },
       tagline: "SCL Engenharia de Software",
       description:
-        "Warehouse management app for freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once without conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
+        "Warehouse management app for manufacturers and freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once without conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
       stack: ["React Native", "TypeScript"],
       links: [],
       screenshots: [
