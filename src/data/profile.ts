@@ -281,6 +281,23 @@ export const profile = {
       ],
     },
     {
+      name: "Toth ERP Mobile",
+      logo: { src: "/projects/toth-erp-mobile.webp", width: 160, height: 160 },
+      tagline: "SCL Engenharia de Software",
+      // TODO: placeholder written from the screenshots; replace with real details.
+      description:
+        "Factory floor companion to the Toth ERP. Operators scan barcodes to record production by sector and shift, count stock, receive volumes and transfer them between locations, with instant feedback on each scan, such as codes already recorded or not enough stock. Works with the camera, external or built-in scanners, and terminals are registered by scanning a QR code.",
+      stack: ["React Native", "TypeScript"],
+      links: [],
+      screenshots: [
+        { src: "/projects/toth-erp-mobile/terminal-registration.webp", alt: "Registering the terminal by scanning a QR code", width: 600, height: 1298 },
+        { src: "/projects/toth-erp-mobile/menu.webp", alt: "Menu: production records, stock count, volume receiving and transfer, settings", width: 600, height: 1298 },
+        { src: "/projects/toth-erp-mobile/production.webp", alt: "Recording production by scanning barcodes, with the history of scans and errors", width: 600, height: 1298 },
+        { src: "/projects/toth-erp-mobile/transfer.webp", alt: "Transferring finished goods to shipping by barcode", width: 600, height: 1298 },
+        { src: "/projects/toth-erp-mobile/settings.webp", alt: "Settings for the barcode reader: camera, external, built-in or typed", width: 600, height: 1298 },
+      ],
+    },
+    {
       name: "Open source",
       logo: { icon: "github" },
       tagline: "Libraries & contributions",
