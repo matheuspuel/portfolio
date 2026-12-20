@@ -226,8 +226,8 @@ export const profile = {
       logo: { src: "/projects/broker-partner.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
       description:
-        "Real estate app for realtors: a sales funnel of opportunities from first contact to after-sale, property listings with photos and sharing, and SMS sign-in. React Native on Android and iOS in English and Portuguese, with a Node.js + Express backend in a shared-types monorepo, following DDD and Onion Architecture.",
-      stack: ["React Native", "TypeScript", "Node.js", "Express", "PostgreSQL", "Domain-Driven Design"],
+        "Real estate app for realtors: a sales funnel of opportunities from first contact to after-sale, property listings with photos and sharing, and SMS sign-in. React Native on Android and iOS in English and Portuguese, with a Node.js + Express backend in a monorepo.",
+      stack: ["React Native", "TypeScript", "Node.js", "Express", "PostgreSQL"],
       links: [],
       screenshots: [
         { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
