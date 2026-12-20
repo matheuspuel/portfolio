@@ -36,6 +36,8 @@ export interface Project {
   description: string;
   stack: string[];
   links: { label: string; href: string }[];
+  /** Path of the project's own page on this site, linked from its card. */
+  page?: string;
   /** App screenshots under public/, shown as a scrollable strip on the card. */
   screenshots?: { src: string; alt: string; width: number; height: number }[];
 }
@@ -161,8 +163,9 @@ export const profile = {
       tagline: "IKNOW 360",
       description:
         "Marketplace of virtual phone numbers for receiving SMS verification codes: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through PIX and USDT. Effect-TS backend sharing typed API schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has an AI-assisted refund pipeline, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose interactive apps let customers buy numbers and pay without leaving their AI chat.",
-      stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP", "Playwright"],
+      stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
+      page: "/projects/global-sim",
       screenshots: [
         { src: "/projects/global-sim/landing-light.webp", alt: "Landing page in light mode", width: 1008, height: 596 },
         { src: "/projects/global-sim/landing-dark.webp", alt: "Landing page in dark mode", width: 1008, height: 596 },
