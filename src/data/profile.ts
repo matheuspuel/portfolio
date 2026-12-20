@@ -222,6 +222,27 @@ export const profile = {
       ],
     },
     {
+      name: "Toth WMS",
+      logo: { src: "/projects/toth-wms.webp", width: 308, height: 120 },
+      tagline: "SCL Engenharia de Software",
+      description:
+        "Warehouse management app for freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once without conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
+      stack: ["React Native", "TypeScript"],
+      links: [],
+      screenshots: [
+        { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/menu.webp", alt: "Menu of warehouse operations: picking, checking, receiving, storage, moving, addressing and replenishment", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/picking.webp", alt: "Picking: scanning the label of the shelf address to pick a product from", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/checking.webp", alt: "Checking picked products by barcode and quantity", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/receiving.webp", alt: "Receiving progress per product, colored by partial and complete", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/replenishment.webp", alt: "Replenishment list moving stock from reserve to picking addresses", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/vehicle.webp", alt: "Starting shipment loading by the truck's license plate", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/invoices.webp", alt: "Invoices of the shipment, filtered by status", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/invoice.webp", alt: "Loading an invoice's products by barcode", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/delivery-confirmation.webp", alt: "Confirming the quantity of a product to load", width: 600, height: 1299 },
+      ],
+    },
+    {
       name: "Broker Partner",
       logo: { src: "/projects/broker-partner.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
