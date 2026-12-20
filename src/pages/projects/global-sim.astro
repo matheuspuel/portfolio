@@ -1,0 +1,379 @@
+---
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Screenshots from "../../components/Screenshots.astro";
+import Section from "../../components/Section.astro";
+import Base from "../../layouts/Base.astro";
+import { profile } from "../../data/profile";
+
+const project = profile.projects.find((p) => p.name === "Global SIM")!;
+const job = profile.experience.find((e) => e.company === "IKNOW 360")!;
+
+const facts = [
+  `${job.start} – present`,
+  "Full stack engineer",
+  "TypeScript + Rust",
+  "English and Portuguese",
+];
+
+const sides = [
+  {
+    title: "Buyers",
+    text: "Rent a number for a service (WhatsApp, Telegram, Google and many more) in a chosen country, optionally by area code, and receive the verification code on screen in seconds. They top up a balance, follow their activations, ask for refunds, and can add operators: team accounts with their own access that buy from the same balance.",
+  },
+  {
+    title: "Sellers",
+    text: "Connect devices full of SIM cards and earn a commission on every code their numbers receive. The dashboard shows each device's ports, SIM status, time online and sales, lets them block services on their numbers, and pays out their earnings through PIX or USDT.",
+  },
+  {
+    title: "Admins and support",
+    text: "Run the marketplace: services and their prices per country, carriers, SIM cards and bans, users and identity verification, recharge and withdrawal requests, refund requests, WhatsApp message templates and system parameters. A support role sees customer history and keeps a log of each contact.",
+  },
+];
+
+const lifecycle = [
+  {
+    title: "Request",
+    text: "The buyer picks a service, a country and a quantity, through the dashboard, the REST API or an AI chat. The server checks the buyer's limit of pending activations and their balance, and works out the price for that service, country and buyer.",
+  },
+  {
+    title: "Allocate a SIM card",
+    text: "A single SQL query picks the next free SIM card. It honours services restricted to some buyers or sellers, buyers' preferred and exclusive sellers, services a seller blocked, numbers banned by a service, how long before a number can be reused for the same service, SIM priority and area code. A partial unique index makes it impossible for two pending activations to share a SIM card and a service, even under concurrent requests.",
+  },
+  {
+    title: "Receive the code",
+    text: "Seller devices report every SMS (and, where allowed, calls) their SIM cards receive. Each service has regular expressions that recognise its messages and pull out the code, which reaches the buyer at once, with every code kept in a history when the buyer asks for another.",
+  },
+  {
+    title: "Settle",
+    text: "An activation ends as activated, canceled, timed out or refunded. Every balance change is a typed transaction in a ledger (recharge, activation, cancellation, refund, commission, exchange, withdrawal and their reversals), so the seller's commission, the referrer's commission and refunds always add up.",
+  },
+];
+
+const architecture = [
+  {
+    layer: "Clients",
+    nodes: [
+      { name: "Dashboard", detail: "React 19 + Vite SPA (migrated from Next.js), React Router, TanStack Query and Table, Radix UI, Tailwind" },
+      { name: "AI chats", detail: "MCP clients such as Claude, signed in through OAuth" },
+      { name: "Partner integrations", detail: "REST API with API keys and OpenAPI docs" },
+    ],
+  },
+  {
+    layer: "Backend",
+    nodes: [
+      { name: "Effect server", detail: "HTTP API, MCP server, AI chat, payment webhooks, AI refund analysis, behind nginx" },
+      { name: "NATS", detail: "Request-reply messaging with queue groups between the services" },
+      { name: "Rust worker", detail: "Tokio + SQLx: listings, digests, withdrawals, number recovery" },
+    ],
+  },
+  {
+    layer: "Data",
+    nodes: [
+      { name: "PostgreSQL", detail: "40+ tables; Prisma on the TypeScript side, compile-time checked SQLx queries in Rust" },
+      { name: "File storage", detail: "S3, or the database, behind one interface: receipts, refund proofs, logos" },
+    ],
+  },
+  {
+    layer: "Observability",
+    nodes: [
+      { name: "OpenTelemetry", detail: "Traces from the browser, the Effect server and the Rust worker, carried across NATS" },
+      { name: "Grafana stack", detail: "Tempo for traces, Prometheus for metrics, Grafana dashboards" },
+    ],
+  },
+];
+
+const integrations = [
+  "Mercado Pago (PIX)",
+  "NowPayments (USDT)",
+  "Binance (USDT)",
+  "OpenAI",
+  "Amazon S3",
+  "WhatsApp messaging",
+  "Currency exchange rates",
+  "Brazilian postal code (CEP) lookup",
+];
+
+const engineering = [
+  {
+    title: "One typed contract for client and server",
+    text: "A shared workspace package holds the HTTP API definitions and domain types as Effect Schemas: money as BigDecimal with its currency, CPF and CNPJ, PIX keys, phone numbers, timestamps. The server implements those definitions and the client derives its API client from them, so a breaking change fails type-checking on both sides instead of in production.",
+  },
+  {
+    title: "From Next.js to React + Vite",
+    text: "The dashboard started on Next.js. A dashboard behind a login gains little from server rendering, so I migrated it to a single-page app built with React and Vite. There's no server and client boundary to think about and no \"use client\" directives, no more problems with Next.js caching, and the dev server starts almost instantly with very fast hot reload. Routes live in one React Router tree, and the pages and layouts kept their place in the folder structure. The same Vite setup also builds the MCP Apps, each into a single HTML file that AI chat apps can load.",
+  },
+  {
+    title: "Effect services for every outside dependency",
+    text: "Database, file storage, payment gateways, currency rates, AI, WhatsApp, password hashing and JWTs are each an Effect service with its own layer. Swapping S3 for database storage, or NowPayments for Binance, is a change of layer, and tests run the same code against test implementations. Errors are typed, so each endpoint states what it can fail with.",
+  },
+  {
+    title: "Rust where throughput matters",
+    text: "A Rust worker subscribes to NATS subjects in a queue group, so it scales by running more copies. It serves the heavy listings and digests, withdrawals and the number recovery queue, with queries checked against the database schema at compile time by SQLx.",
+  },
+  {
+    title: "Traced from the click to the query",
+    text: "Each request carries one OpenTelemetry trace from the browser through the Effect server and across NATS into the Rust worker, down to individual SQL queries, with buyer, service and country on the spans. In the browser, spans are kept in local storage and exported in batches with retries, so traces from flaky mobile connections are not lost.",
+  },
+  {
+    title: "Schema changes with a paper trail",
+    text: "The database has 56 versioned SQLx migrations. After each one, the Prisma schema is pulled from the database and regenerated, so the Rust and TypeScript sides never disagree about a column.",
+  },
+  {
+    title: "Checked on every change",
+    text: "Type-checking, oxlint and Prettier, Vitest unit tests, and integration tests for the repositories, payment gateways and API handlers. Each integration test gets a fresh PostgreSQL database built from the migrations and dropped afterwards, so tests run in parallel without sharing state. All user-facing text goes through typesafe-i18n, with about 700 entries each in English and Portuguese.",
+  },
+];
+
+const mcpTools = [
+  "List countries",
+  "List services, with prices or free SIM count",
+  "Count available numbers by area code",
+  "Purchase an activation",
+  "List and get activations",
+  "Start and check a recharge",
+  "Create a refund request",
+  "Read and update system parameters (admins)",
+];
+
+const stackGroups = [
+  { name: "Front end", items: ["React 19", "Vite", "React Router", "TanStack Query", "TanStack Table", "Radix UI", "Tailwind CSS", "typesafe-i18n"] },
+  { name: "Backend", items: ["TypeScript", "Effect", "Node.js", "Prisma", "PostgreSQL", "NATS"] },
+  { name: "Rust worker", items: ["Rust", "Tokio", "SQLx", "tracing"] },
+  { name: "AI", items: ["Effect AI", "OpenAI", "MCP", "MCP Apps", "AG-UI", "TanStack AI"] },
+  { name: "Ops and quality", items: ["OpenTelemetry", "Grafana Tempo", "Prometheus", "Grafana", "Docker", "nginx", "Vitest", "oxlint", "Prettier"] },
+];
+
+const title = `Global SIM — ${profile.name}`;
+const description =
+  "Case study of Global SIM, a marketplace of virtual phone numbers for SMS verification: Effect-TS and Rust backend, PIX and USDT payments, AI refund analysis and an MCP server.";
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class="card-logo project-logo" aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline} · Case study</p>
+            <h1>{project.name}</h1>
+          </div>
+        </div>
+        <p class="lead">
+          A marketplace of virtual phone numbers. People and companies rent a real number to receive the SMS code an app
+          or website sends to verify an account; sellers who own SIM cards earn from every code their numbers receive.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="cta">
+          {
+            project.links.map((l) => (
+              <a class="btn btn-primary" href={l.href} target="_blank" rel="noopener">
+                Visit {l.label}
+                <Icon name="external" size={16} />
+              </a>
+            ))
+          }
+        </div>
+        <ul class="tags small project-stack" aria-label="Technologies">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </header>
+
+      <Section id="screenshots" eyebrow="01" title="Screenshots">
+        {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
+      </Section>
+
+      <Section id="product" eyebrow="02" title="The product">
+        <div class="prose">
+          <p>
+            Many apps ask for a phone number before they let anyone in. Global SIM sells that number by the use: a buyer
+            asks for a number for a given service and country, gets the code within seconds, and has the price returned to
+            their balance if no code arrives. Behind it, the numbers belong to sellers who connect devices loaded with SIM cards from carriers in
+            several countries.
+          </p>
+          <p>
+            Payments are built for Brazil and for crypto: balances top up through PIX or USDT, sellers withdraw through PIX
+            or USDT, and wallets hold Brazilian reais and US dollars with conversion between them. Users can refer others and
+            earn a commission on what they buy. The whole product works in English and Portuguese, in light and dark modes.
+          </p>
+        </div>
+        <ul class="feature-grid">
+          {
+            sides.map((s) => (
+              <li class="feature">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="lifecycle" eyebrow="03" title="Life of an activation">
+        <p class="section-intro muted">
+          Renting a number looks like one click, but it has to be fast, fair to sellers, and never sell the same number
+          twice.
+        </p>
+        <ol class="steps">
+          {
+            lifecycle.map((s, i) => (
+              <li class="step">
+                <span class="step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="architecture" eyebrow="04" title="Architecture">
+        <p class="section-intro muted">
+          A pnpm monorepo with the React client, the Effect server and a shared package of API definitions and domain types,
+          next to a Rust worker. Everything ships as Docker images.
+        </p>
+        <div class="arch" role="list" aria-label="System layers">
+          {
+            architecture.map((row) => (
+              <div class="arch-row" role="listitem">
+                <h3 class="arch-layer">{row.layer}</h3>
+                <ul class="arch-nodes">
+                  {row.nodes.map((n) => (
+                    <li class="arch-node">
+                      <strong>{n.name}</strong>
+                      <span>{n.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <h3 class="label integrations-label">Integrations</h3>
+        <ul class="tags">
+          {integrations.map((i) => <li>{i}</li>)}
+        </ul>
+      </Section>
+
+      <Section id="ai" eyebrow="05" title="AI in the product">
+        <div class="ai-grid">
+          <div class="feature">
+            <p class="card-tagline">Refund requests</p>
+            <h3>An agent that reviews refunds</h3>
+            <p>
+              When a buyer says a number did not work, they send a reason and a screenshot as proof. An AI agent, built with
+              Effect AI on OpenAI, reviews the request with tools to look up the request, the activation and the proof image
+              itself. It answers in a typed schema: approve or reject, the rejection reason the customer will see, a detailed
+              explanation and how certain it is, from 0 to 1. The admin sees that analysis next to the request and makes the
+              final call.
+            </p>
+          </div>
+          <div class="feature">
+            <p class="card-tagline">MCP server</p>
+            <h3>Buy numbers from an AI chat</h3>
+            <p>
+              An MCP server, built on Effect's MCP support, lets customers and the team work from AI chat apps. Users sign
+              in with their Global SIM account through OAuth, with PKCE and client ID metadata documents; fetching a client's
+              metadata is guarded against requests to private or local addresses. With MCP Apps, buying a number and paying
+              with PIX open as interactive forms inside the chat, built from the same React components as the dashboard.
+            </p>
+            <ul class="tags small">
+              {mcpTools.map((t) => <li>{t}</li>)}
+            </ul>
+          </div>
+          <div class="feature">
+            <p class="card-tagline">In progress</p>
+            <h3>An assistant in the dashboard</h3>
+            <p>
+              A chat widget in the dashboard streams answers over the AG-UI protocol, with Effect's AG-UI server on the backend
+              and TanStack AI in React. It is in its early stages, and the plan is to give it the same tools as the MCP
+              server.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="engineering" eyebrow="06" title="Engineering highlights">
+        <ul class="feature-grid">
+          {
+            engineering.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="api" eyebrow="07" title="Payments and the public API">
+        <div class="two-col">
+          <div class="prose">
+            <h3>Money in, money out</h3>
+            <p>
+              Recharges go through PIX with Mercado Pago, or USDT with NowPayments or Binance, and each gateway confirms
+              payments with its own webhook. Withdrawals go out through PIX, to a CPF, CNPJ, email, phone or random key, all
+              validated by schemas, or through USDT, and admins approve them. Buyers who pay by bank transfer can upload a
+              receipt for an admin to check. Every movement is a transaction in the ledger.
+            </p>
+          </div>
+          <div class="prose">
+            <h3>An API for resellers and developers</h3>
+            <p>
+              Customers generate an API key and integrate Global SIM into their own systems. The API lists services and
+              available numbers by area code, with interactive OpenAPI docs generated from the same Effect definitions as
+              the code. It also speaks the request format SMS activation services commonly use (get number, get status, set
+              status, prices, balance), so existing integrations can switch by changing a URL.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="stack" eyebrow="08" title="Stack">
+        <div class="other-skills">
+          {
+            stackGroups.map((g) => (
+              <div>
+                <h4>{g.name}</h4>
+                <ul class="tags small">
+                  {g.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Want to know more about how Global SIM was built, or build something like it?</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/#projects">See other projects</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>

@@ -36,6 +36,8 @@ export interface Project {
   description: string;
   stack: string[];
   links: { label: string; href: string }[];
+  /** Path of the project's own page on this site, linked from its card. */
+  page?: string;
   /** App screenshots under public/, shown as a scrollable strip on the card. */
   screenshots?: { src: string; alt: string; width: number; height: number }[];
 }
@@ -130,13 +132,13 @@ export const profile = {
       role: "Full Stack Software Engineer (TypeScript + Rust)",
       start: "Feb 2024",
       highlights: [
-        "Building Global SIM, a marketplace of virtual phone numbers: Next.js + Tailwind front end in English and Portuguese, light and dark modes, integrated with payment processors.",
+        "Building Global SIM, a marketplace of virtual phone numbers: React + Tailwind front end in English and Portuguese, light and dark modes, integrated with payment processors, which I migrated from Next.js to React + Vite.",
         "Designed the backend with Effect-TS, Prisma and PostgreSQL to keep a large system's complexity under control, alongside Rust microservices — all traced end to end with OpenTelemetry and shipped as Docker images.",
         "Built a refund pipeline with AI analysis of refund requests, and an MCP server that lets the team query data and run operations straight from AI chat interfaces.",
         "Built Automa Monitriip, a local-first React Native + Expo app for public transport fleets: ticket scanning and vehicle tracking that keep working offline and sync to government agencies for regulatory compliance, plus an admin dashboard sharing logic and UI through React Native Web.",
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
-      stack: ["TypeScript", "Effect", "Rust", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker", "Testing Library"],
+      stack: ["TypeScript", "Effect", "Rust", "React", "Vite", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker", "Testing Library"],
     },
     {
       company: "SCL Engenharia de Software",
@@ -160,9 +162,10 @@ export const profile = {
       logo: { src: "/projects/global-sim.webp", width: 160, height: 160 },
       tagline: "IKNOW 360",
       description:
-        "Marketplace of virtual phone numbers for apps and websites, with payment integrations, an AI-assisted refund pipeline and an MCP server. Effect-TS backend with Rust microservices observed through OpenTelemetry.",
-      stack: ["Next.js", "Effect", "Prisma", "PostgreSQL", "Rust", "OpenTelemetry", "Playwright"],
+        "Marketplace of virtual phone numbers for receiving SMS verification codes: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through PIX and USDT. Effect-TS backend sharing typed API schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has an AI-assisted refund pipeline, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose interactive apps let customers buy numbers and pay without leaving their AI chat.",
+      stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
+      page: "/projects/global-sim",
       screenshots: [
         { src: "/projects/global-sim/landing-light.webp", alt: "Landing page in light mode", width: 1008, height: 596 },
         { src: "/projects/global-sim/landing-dark.webp", alt: "Landing page in dark mode", width: 1008, height: 596 },
