@@ -1136,3 +1136,14 @@ ol {
   color: var(--accent);
   font-weight: 600;
 }
+
+/* Project stories */
+.stories {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 26rem), 1fr));
+}
+.story strong {
+  color: var(--fg);
+  font-weight: 600;
+}

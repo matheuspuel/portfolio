@@ -126,6 +126,63 @@ const engineering = [
   },
 ];
 
+const stories = [
+  {
+    kicker: "Jan 2026 · Concurrency",
+    title: "Refunds that went missing under load",
+    problem:
+      "An API customer who cancelled a hundred activations at once got back less than they had paid. Cancelling one at a time worked.",
+    action:
+      "The refund read the wallet balance, added the amount in code and wrote the result back. That ran inside a database transaction, but under PostgreSQL's default READ COMMITTED isolation, two concurrent transactions read the same balance and the last write wins. I replaced it with a single atomic UPDATE that adds to the balance in place, and gave debits a balance >= amount condition in the same statement, so the database itself refuses an overdraft.",
+    lesson: "Running inside a transaction doesn't make a read followed by a write safe.",
+  },
+  {
+    kicker: "Jun 2026 · Observability",
+    title: "The blank screen nobody could reproduce",
+    problem:
+      "Some customers got a blank page when picking a service. The server logs showed nothing, and it never happened on our machines.",
+    action:
+      "I started sending browser traces and errors to Grafana Cloud. The next report came with the error: React failing to insert a DOM node, on Chrome for Windows. Since the move to a single-page app, the HTML arrived without the page's language, so Chrome took the Portuguese page for English and machine-translated it, rewriting text that React still controlled. Turning off automatic translation fixed it, since the app already ships its own English and Portuguese, and a new error screen means a crash never leaves a blank page again.",
+    lesson: "When you can't reproduce a bug, instrument it.",
+  },
+  {
+    kicker: "May 2024 · Performance",
+    title: "When compile-time checks made the database slow",
+    problem: "The admin list of activations, over millions of rows, timed out. Counting the rows alone took 14 seconds.",
+    action:
+      "I had written the Rust queries as fixed SQL so that SQLx could check them at compile time, and handled optional filters and sorting with conditions like ($1 IS NULL OR …) and long CASE expressions in ORDER BY. Going through EXPLAIN ANALYZE with the product owner showed PostgreSQL couldn't use indexes through them, nor through a phone number cast to text. We moved every query with dynamic filters or sorting to SQL built at runtime, sorted by the indexed id instead of the creation date, and I wrote a small composable query builder in Rust that keeps every value a bound parameter, then moved all list screens to it.",
+    lesson:
+      "Compile-time checking is a trade-off. The safety moved into integration tests that run each query against a real database.",
+  },
+  {
+    kicker: "May 2024 · Data modelling",
+    title: "Counting what's for sale",
+    problem:
+      "The buy screen counted the free numbers for each of about 70 services with a separate query, and the count still swung between 300 ms and 8 seconds.",
+    action:
+      "I collapsed the loop into one grouped query. On production data its counts came out too high, and the product owner traced that to the anti-join's conditions sitting in WHERE instead of in the LEFT JOIN. The swings came from the \"last seen online\" column: it was indexed and updated every few seconds for every SIM card. We moved that hot data out into a small table of online SIM cards and a per-service availability table refreshed in the background, which the dashboard now reads directly.",
+    lesson: "For a hot write path, a precomputed read model can beat any amount of query tuning.",
+  },
+  {
+    kicker: "May 2024 · Consistency",
+    title: "Never selling the same number twice",
+    problem:
+      "Buying numbers ran without transactions, so a failure halfway through could debit a customer without creating the activation.",
+    action:
+      "I wrapped each number's purchase in its own transaction. My first idea was one transaction for the whole batch, but customers want the numbers that succeeded even if others fail, so each number is its own unit of work. Against two buyers racing for the same SIM card, a partial unique index on service and SIM card, covering only pending activations, makes the database reject the second one.",
+    lesson: "Agree on what \"atomic\" means for the business before choosing the transaction boundary.",
+  },
+  {
+    kicker: "Apr 2026 · Migration",
+    title: "Leaving Next.js, and what the move uncovered",
+    problem:
+      "The split between server and client had caused real bugs, such as a summary card showing two different times because one part rendered on the server in UTC and another in the browser in local time. By 2026 the Next.js server was also using a lot of CPU in production.",
+    action:
+      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came: a renamed environment variable, plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and the translation crash above.",
+    lesson: "A migration changes behaviour you didn't know you depended on, so plan observability for the rollout.",
+  },
+];
+
 const mcpTools = [
   "List countries",
   "List services, with prices or free SIM count",
@@ -325,7 +382,33 @@ const description =
         </ul>
       </Section>
 
-      <Section id="api" eyebrow="07" title="Payments and the public API">
+      <Section id="stories" eyebrow="07" title="Stories from the project">
+        <p class="section-intro muted">
+          A few problems from almost three years on Global SIM, how they were solved and what they taught me. The product
+          owner and the tech lead were part of most of them, and the stories say where the key insight was theirs.
+        </p>
+        <ul class="stories">
+          {
+            stories.map((s) => (
+              <li class="feature story">
+                <p class="card-tagline">{s.kicker}</p>
+                <h3>{s.title}</h3>
+                <p>
+                  <strong>The problem.</strong> {s.problem}
+                </p>
+                <p>
+                  <strong>What I did.</strong> {s.action}
+                </p>
+                <p>
+                  <strong>What I learned.</strong> {s.lesson}
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="api" eyebrow="08" title="Payments and the public API">
         <div class="two-col">
           <div class="prose">
             <h3>Money in, money out</h3>
@@ -348,7 +431,7 @@ const description =
         </div>
       </Section>
 
-      <Section id="stack" eyebrow="08" title="Stack">
+      <Section id="stack" eyebrow="09" title="Stack">
         <div class="other-skills">
           {
             stackGroups.map((g) => (
