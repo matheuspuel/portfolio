@@ -156,27 +156,6 @@ export const profile = {
 
   projects: [
     {
-      name: "Teams Generator",
-      logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
-      tagline: "50K+ downloads",
-      description:
-        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect; light and dark modes, English and Portuguese.",
-      stack: ["React Native", "TypeScript", "Effect"],
-      links: [
-        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
-        { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
-      ],
-      screenshots: [
-        { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/parameters.webp", alt: "Team generation parameters: number of teams, positions and rating", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/result.webp", alt: "Generated teams with average and total ratings", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/player.webp", alt: "Player editor with rating slider and position", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/edit-group.webp", alt: "Group editor with modality selection", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/edit-modality.webp", alt: "Custom modality editor with positions", width: 648, height: 1304 },
-      ],
-    },
-    {
       name: "Global SIM",
       logo: { src: "/projects/global-sim.webp", width: 160, height: 160 },
       tagline: "IKNOW 360",
@@ -222,24 +201,24 @@ export const profile = {
       ],
     },
     {
-      name: "Toth WMS",
-      logo: { src: "/projects/toth-wms.webp", width: 160, height: 160, fill: true },
-      tagline: "SCL Engenharia de Software",
+      name: "Teams Generator",
+      logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
+      tagline: "50K+ downloads",
       description:
-        "Warehouse management app for freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once without conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
-      stack: ["React Native", "TypeScript"],
-      links: [],
+        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect; light and dark modes, English and Portuguese.",
+      stack: ["React Native", "TypeScript", "Effect"],
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
+        { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
+      ],
       screenshots: [
-        { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
-        { src: "/projects/toth-wms/menu.webp", alt: "Menu of warehouse operations: picking, checking, receiving, storage, moving, addressing and replenishment", width: 600, height: 1299 },
-        { src: "/projects/toth-wms/picking.webp", alt: "Picking: scanning the label of the shelf address to pick a product from", width: 600, height: 1299 },
-        { src: "/projects/toth-wms/checking.webp", alt: "Checking picked products by barcode and quantity", width: 600, height: 1299 },
-        { src: "/projects/toth-wms/receiving.webp", alt: "Receiving progress per product, colored by partial and complete", width: 600, height: 1299 },
-        { src: "/projects/toth-wms/replenishment.webp", alt: "Replenishment list moving stock from reserve to picking addresses", width: 600, height: 1299 },
-        { src: "/projects/toth-wms/vehicle.webp", alt: "Starting shipment loading by the truck's license plate", width: 600, height: 1299 },
-        { src: "/projects/toth-wms/invoices.webp", alt: "Invoices of the shipment, filtered by status", width: 600, height: 1299 },
-        { src: "/projects/toth-wms/invoice.webp", alt: "Loading an invoice's products by barcode", width: 600, height: 1299 },
-        { src: "/projects/toth-wms/delivery-confirmation.webp", alt: "Confirming the quantity of a product to load", width: 600, height: 1299 },
+        { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/parameters.webp", alt: "Team generation parameters: number of teams, positions and rating", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/result.webp", alt: "Generated teams with average and total ratings", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/player.webp", alt: "Player editor with rating slider and position", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/edit-group.webp", alt: "Group editor with modality selection", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/edit-modality.webp", alt: "Custom modality editor with positions", width: 648, height: 1304 },
       ],
     },
     {
@@ -259,6 +238,27 @@ export const profile = {
         { src: "/projects/broker-partner/real-estate.webp", alt: "Property details with photo gallery and private notes", width: 600, height: 1298 },
         { src: "/projects/broker-partner/edit-real-estate.webp", alt: "Property editor with rooms, areas and distance to the sea", width: 600, height: 1298 },
         { src: "/projects/broker-partner/profile.webp", alt: "Realtor profile with a shareable public page", width: 600, height: 1298 },
+      ],
+    },
+    {
+      name: "Toth WMS",
+      logo: { src: "/projects/toth-wms.webp", width: 160, height: 160, fill: true },
+      tagline: "SCL Engenharia de Software",
+      description:
+        "Warehouse management app for freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once without conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
+      stack: ["React Native", "TypeScript"],
+      links: [],
+      screenshots: [
+        { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/menu.webp", alt: "Menu of warehouse operations: picking, checking, receiving, storage, moving, addressing and replenishment", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/picking.webp", alt: "Picking: scanning the label of the shelf address to pick a product from", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/checking.webp", alt: "Checking picked products by barcode and quantity", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/receiving.webp", alt: "Receiving progress per product, colored by partial and complete", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/replenishment.webp", alt: "Replenishment list moving stock from reserve to picking addresses", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/vehicle.webp", alt: "Starting shipment loading by the truck's license plate", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/invoices.webp", alt: "Invoices of the shipment, filtered by status", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/invoice.webp", alt: "Loading an invoice's products by barcode", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/delivery-confirmation.webp", alt: "Confirming the quantity of a product to load", width: 600, height: 1299 },
       ],
     },
     {
