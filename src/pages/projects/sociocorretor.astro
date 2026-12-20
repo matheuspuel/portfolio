@@ -1,0 +1,327 @@
+---
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Screenshots from "../../components/Screenshots.astro";
+import Section from "../../components/Section.astro";
+import Base from "../../layouts/Base.astro";
+import { profile } from "../../data/profile";
+
+const project = profile.projects.find((p) => p.name === "Broker Partner")!;
+
+const facts = ["2022 – 2024", "Full stack, 831 of 871 commits", "Android and iOS", "English and Portuguese"];
+
+const sides = [
+  {
+    title: "Realtors",
+    text: "Independent realtors join a real estate agency's network as partners. On the app they list properties, follow their clients through a sales funnel, send owners the authorization to sell, take the agency's training courses and share a public page with their listings.",
+  },
+  {
+    title: "The agency",
+    text: "Gets every partner's listings in one shared catalog, with photos, prices and commissions. Its staff manage partner accounts: trial periods, signed contracts and blocked users.",
+  },
+  {
+    title: "Property owners",
+    text: "Get the sales authorization by email, filled in with their own details and the property's, and sign it electronically. No printing, no meeting at the office.",
+  },
+];
+
+const workflow = [
+  {
+    title: "Sign in with a phone number",
+    text: "There are no passwords: the realtor types their phone number, gets a six-digit code by SMS that expires in ten minutes, and receives a session token valid for seven days. New realtors then fill in their personal and business details, such as CPF, CNPJ and their CRECI license, and start a three-day trial; after that, the agency has to mark their contract as signed.",
+  },
+  {
+    title: "See the business at a glance",
+    text: "The dashboard sums the opportunities in each stage of the funnel, lists the latest sales and counts listings by city and by building company, for the realtor's own listings or the whole network.",
+  },
+  {
+    title: "List a property",
+    text: "A guided form covers the kind and status of the property (new, second-hand, under construction or pre-release), rooms, garages and areas, extra features, the owner and the condominium. Typing a CEP fills in the address; the realtor can then drop a pin on the map, and the address and coordinates follow each other through geocoding. Each listing can be offered for sale, rent, launch or pre-launch, each with its own price, commission, IPTU and condominium fee.",
+  },
+  {
+    title: "Add photos, even on a bad connection",
+    text: "Photos are picked from the gallery or taken with the camera, and put in order by dragging them. Saving doesn't wait for the uploads: the listing goes into a queue saved on the phone, which uploads the images and sends the data in the background, retrying until the server has it.",
+  },
+  {
+    title: "Work the funnel",
+    text: "Each client opportunity moves through eight stages, from no contact yet through interview, visit, proposal and closing, to won and after-sale. An opportunity holds the client's contact, the value, a rating, the property it's about and a timeline of notes, and the listings show how many opportunities each property has.",
+  },
+  {
+    title: "Get the owner's signature",
+    text: "From a listing, the realtor asks for the sales authorization. The server checks that the realtor owns the listing, generates the PDF contract with the owner's, property's and terms' details, and sends it to the owner's email through an e-signature service.",
+  },
+];
+
+const architecture = [
+  {
+    layer: "Clients",
+    nodes: [
+      { name: "Mobile app", detail: "React Native + Expo on Android and iOS, written with Effect; over-the-air updates per channel" },
+      { name: "Shared package", detail: "TypeScript workspace with the API's routes, schemas and domain types, used by the app and the server" },
+    ],
+  },
+  {
+    layer: "Backend",
+    nodes: [
+      { name: "HTTP server", detail: "Node.js with Effect, on a router of its own built from the shared route definitions; no web framework" },
+      { name: "Domain modules", detail: "Auth, realtor, assets and academy, each with entities, procedures and repository and service interfaces" },
+      { name: "OpenAPI", detail: "Generated from the same route definitions and served by the API" },
+    ],
+  },
+  {
+    layer: "Data",
+    nodes: [
+      { name: "PostgreSQL", detail: "A redesigned schema with versioned migrations, with TypeORM in production and Drizzle ORM in the rewrite" },
+      { name: "Legacy MySQL", detail: "The agency's earlier system, read side by side in production and then migrated into PostgreSQL" },
+      { name: "Typesense", detail: "Search index of the listings, kept in sync on every save" },
+    ],
+  },
+  {
+    layer: "Ops",
+    nodes: [
+      { name: "PM2", detail: "Runs the API on a Linux server, deployed from a build script per environment" },
+      { name: "EAS", detail: "Builds and updates for development, preview, staging and production, installed side by side" },
+    ],
+  },
+];
+
+const integrations = [
+  "Zenvia (SMS)",
+  "Autentique (e-signature)",
+  "ImageKit (images)",
+  "Typesense (search)",
+  "Nominatim (geocoding)",
+  "Google Maps",
+  "Expo push notifications",
+  "YouTube",
+];
+
+const engineering = [
+  {
+    title: "One route definition, three uses",
+    text: "Each endpoint is declared once in the shared package, with a tagged template for its path (GET`/stage/${{ stageCode: PositiveInt }}`), an auth policy and schemas for the query, body, response and each error status. The server derives its routing, parsing and validation from it, the app derives a typed client from it, and the server generates its OpenAPI document from it. Changing a payload breaks the build on both sides, not the app in production.",
+  },
+  {
+    title: "Errors in the types",
+    text: "Procedures are Effect programs whose failures are tagged errors: not authenticated, not allowed, not found, owner without an email. Each route lists the errors it can return with their HTTP status, and the auth policy adds its own, so the app has to handle every one of them and shows the realtor what went wrong in their language.",
+  },
+  {
+    title: "Domain separated from infrastructure",
+    text: "The domain modules only see interfaces: repositories, a clock, an ID generator, SMS, asset storage, PDF creation, e-signature and geolocation. Effect layers provide the real ones in production and mocks in tests and development, which is how SMS providers, file storage on disk and ImageKit, and TypeORM and Drizzle could be swapped without touching the business rules.",
+  },
+  {
+    title: "Rewriting it while it ran",
+    text: "The production version read the agency's old MySQL database alongside a new PostgreSQL schema. The second version moved to Effect 2 and Drizzle ORM and came with a migration program, written in Effect too: it copies cities, addresses, people, listings, proposals and the client history into the new schema in dependency order, uploads the photos from disk to ImageKit, skipping those already there, and seeds the search index.",
+  },
+  {
+    title: "Application state without a framework",
+    text: "The app keeps its state in one Effect-managed store and reads it with selectors and optics that zoom into each feature's slice. Loading, errors and refreshes follow one query-state type, and the parts that must survive a restart, like the session, the profile and the upload queue, are saved to the device and checked with schemas when read back.",
+  },
+  {
+    title: "Shipping safely to the stores",
+    text: "The app has four variants with their own name, icon, bundle ID and update channel, so a staging build sits next to production on the same phone. Changes that don't touch native code go out as over-the-air updates, and the app reloads at startup when it's running a stale version and an update is ready. Preview builds can point to any server, and an admin can open the app as any user to see what they see.",
+  },
+];
+
+const backOffice = [
+  "Partner accounts with trial status",
+  "Mark contracts as signed",
+  "Block and unblock users",
+  "Recent SMS codes, for support",
+  "Open the app as a user",
+];
+
+const stackGroups = [
+  { name: "Mobile app", items: ["React Native", "Expo", "EAS Build and Update", "react-native-maps", "expo-image-picker", "expo-notifications", "i18n-js"] },
+  { name: "Shared", items: ["TypeScript", "Effect", "Effect Schema", "fp-ts", "Optics"] },
+  { name: "Backend", items: ["Node.js", "Effect", "PostgreSQL", "Drizzle ORM", "TypeORM", "MySQL", "Typesense", "pdfmake", "OpenAPI"] },
+  { name: "Ops and quality", items: ["PM2", "Yarn workspaces", "Jest", "ESLint", "Prettier"] },
+];
+
+const title = `Broker Partner — ${profile.name}`;
+const description =
+  "Case study of Broker Partner (Sócio Corretor), a React Native app for a real estate agency's partner realtors: listings, a sales funnel and e-signed sales authorizations, with a Node.js and Effect backend sharing typed routes with the app.";
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class:list={["card-logo", "project-logo", { "card-logo-fill": project.logo.fill }]} aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline} · Case study</p>
+            <h1>{project.name}</h1>
+          </div>
+        </div>
+        <p class="lead">
+          An app for realtors who partner with a real estate agency. They list properties in a shared catalog, follow their
+          clients from first contact to after-sale, and get owners to sign the authorization to sell without leaving the
+          app.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <ul class="tags small project-stack" aria-label="Technologies">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </header>
+
+      <Section id="screenshots" eyebrow="01" title="Screenshots">
+        {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
+      </Section>
+
+      <Section id="product" eyebrow="02" title="The product">
+        <div class="prose">
+          <p>
+            A real estate agency wanted to grow beyond its own staff by bringing in independent realtors as partners. Broker
+            Partner, Sócio Corretor in Portuguese, is the app that makes that work: each partner gets the agency's tools for
+            listing properties and managing clients, and the agency gets their listings in one catalog.
+          </p>
+          <p>
+            It replaced an older system whose data, years of properties, owners and client history, had to come along. The
+            app shipped on Google Play and the App Store, in English and Portuguese.
+          </p>
+          <p>
+            I built the app, the backend and the shared package almost on my own, with 831 of the repository's 871
+            commits, and migrated the data from the old system.
+          </p>
+        </div>
+        <ul class="feature-grid">
+          {
+            sides.map((s) => (
+              <li class="feature">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="workflow" eyebrow="03" title="A realtor's workflow">
+        <p class="section-intro muted">
+          From the first sign-in to the owner's signature, everything a partner does for the agency happens on the phone.
+        </p>
+        <ol class="steps">
+          {
+            workflow.map((s, i) => (
+              <li class="step">
+                <span class="step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="architecture" eyebrow="04" title="Architecture">
+        <p class="section-intro muted">
+          A monorepo with Yarn workspaces: the mobile app, the backend and a shared package that holds the contract between
+          them.
+        </p>
+        <div class="arch" role="list" aria-label="System layers">
+          {
+            architecture.map((row) => (
+              <div class="arch-row" role="listitem">
+                <h3 class="arch-layer">{row.layer}</h3>
+                <ul class="arch-nodes">
+                  {row.nodes.map((n) => (
+                    <li class="arch-node">
+                      <strong>{n.name}</strong>
+                      <span>{n.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <h3 class="label integrations-label">Integrations</h3>
+        <ul class="tags">
+          {integrations.map((i) => <li>{i}</li>)}
+        </ul>
+      </Section>
+
+      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+        <ul class="feature-grid">
+          {
+            engineering.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="more" eyebrow="06" title="Beyond listings">
+        <div class="two-col">
+          <div class="prose">
+            <h3>Training and a public page</h3>
+            <p>
+              The academy holds the agency's courses for its partners, split into modules and lessons that play YouTube
+              videos inside the app. On their profile, realtors choose a slug for their public page on the agency's
+              website, and share it or a single property straight from the app.
+            </p>
+          </div>
+          <div class="prose">
+            <h3>A back office in the same app</h3>
+            <p>
+              Agency staff sign in to the same app and get an extra admin tab. Admin-only routes
+              are marked in the shared definitions, so the server refuses them to everyone else.
+            </p>
+            <ul class="tags small">
+              {backOffice.map((d) => <li>{d}</li>)}
+            </ul>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="stack" eyebrow="07" title="Stack">
+        <div class="other-skills">
+          {
+            stackGroups.map((g) => (
+              <div>
+                <h4>{g.name}</h4>
+                <ul class="tags small">
+                  {g.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Want to know more about how Broker Partner was built, or build something like it?</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/#projects">See other projects</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>
