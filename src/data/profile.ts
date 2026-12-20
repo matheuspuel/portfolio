@@ -223,7 +223,7 @@ export const profile = {
     },
     {
       name: "Toth WMS",
-      logo: { src: "/projects/toth-wms.webp", width: 308, height: 120 },
+      logo: { src: "/projects/toth-wms.webp", width: 160, height: 160, fill: true },
       tagline: "SCL Engenharia de Software",
       description:
         "Warehouse management app for freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once without conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
