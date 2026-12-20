@@ -10,10 +10,12 @@ interface Props {
   layout?: "strip" | "grid";
 }
 const { name, shots, layout = "strip" } = Astro.props;
+// Phone screenshots get narrower, uncropped grid cells.
+const portrait = shots.every((s) => s.height > s.width);
 ---
 
 <div class="shots" data-shots>
-  <ul class:list={["card-shots", { "shots-grid": layout === "grid" }]} aria-label={`${name} screenshots`}>
+  <ul class:list={["card-shots", { "shots-grid": layout === "grid", "shots-portrait": layout === "grid" && portrait }]} aria-label={`${name} screenshots`}>
     {
       shots.map((shot, i) => (
         <li>
