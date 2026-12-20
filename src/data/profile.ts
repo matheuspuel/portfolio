@@ -144,9 +144,9 @@ export const profile = {
       start: "Jan 2020",
       end: "Jan 2024",
       highlights: [
-        "Built Toth WMS, a warehouse management app for freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
+        "Built Toth WMS, a warehouse management app for manufacturers and freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
         "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
-        "Built Broker Partner, a real estate app for realtors (React Native on Android and iOS, English and Portuguese) with a Node.js + Express backend in a shared-types monorepo, following DDD and Onion Architecture with pure domain logic.",
+        "Built Broker Partner, a real estate app for realtors (React Native on Android and iOS, English and Portuguese) with a Node.js + Express backend in a monorepo.",
         "Migrated a legacy backend's data from MySQL to a redesigned PostgreSQL schema for better organization and performance.",
         "Maintained Toth Rep Maroma, the sales representatives' app for Maroma Sorvetes, and gradually migrated it from JavaScript to TypeScript.",
       ],
@@ -155,27 +155,6 @@ export const profile = {
   ] satisfies Experience[] as Experience[],
 
   projects: [
-    {
-      name: "Teams Generator",
-      logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
-      tagline: "50K+ downloads",
-      description:
-        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect; light and dark modes, English and Portuguese.",
-      stack: ["React Native", "TypeScript", "Effect"],
-      links: [
-        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
-        { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
-      ],
-      screenshots: [
-        { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/parameters.webp", alt: "Team generation parameters: number of teams, positions and rating", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/result.webp", alt: "Generated teams with average and total ratings", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/player.webp", alt: "Player editor with rating slider and position", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/edit-group.webp", alt: "Group editor with modality selection", width: 648, height: 1304 },
-        { src: "/projects/teams-generator/edit-modality.webp", alt: "Custom modality editor with positions", width: 648, height: 1304 },
-      ],
-    },
     {
       name: "Global SIM",
       logo: { src: "/projects/global-sim.webp", width: 160, height: 160 },
@@ -219,6 +198,103 @@ export const profile = {
         { src: "/projects/automa-monitriip/end-trip.webp", alt: "Ending a trip with a rating and notes", width: 600, height: 1300 },
         { src: "/projects/automa-monitriip/admin-trips.webp", alt: "Admin dashboard listing trips with their status", width: 1112, height: 1250 },
         { src: "/projects/automa-monitriip/admin-trip.webp", alt: "Admin trip details with boarding points and GPS track on a map", width: 1112, height: 1250 },
+      ],
+    },
+    {
+      name: "Teams Generator",
+      logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
+      tagline: "50K+ downloads",
+      description:
+        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect; light and dark modes, English and Portuguese.",
+      stack: ["React Native", "TypeScript", "Effect"],
+      links: [
+        { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
+        { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
+      ],
+      screenshots: [
+        { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/parameters.webp", alt: "Team generation parameters: number of teams, positions and rating", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/result.webp", alt: "Generated teams with average and total ratings", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/player.webp", alt: "Player editor with rating slider and position", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/edit-group.webp", alt: "Group editor with modality selection", width: 648, height: 1304 },
+        { src: "/projects/teams-generator/edit-modality.webp", alt: "Custom modality editor with positions", width: 648, height: 1304 },
+      ],
+    },
+    {
+      name: "Broker Partner",
+      logo: { src: "/projects/broker-partner.webp", width: 160, height: 160 },
+      tagline: "SCL Engenharia de Software",
+      description:
+        "Real estate app for realtors: a sales funnel of opportunities from first contact to after-sale, property listings with photos and sharing, and SMS sign-in. React Native on Android and iOS in English and Portuguese, with a Node.js + Express backend in a monorepo.",
+      stack: ["React Native", "TypeScript", "Node.js", "Express", "PostgreSQL"],
+      links: [],
+      screenshots: [
+        { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/dashboard.webp", alt: "Dashboard with the sales funnel by stage, latest sales and listings by city", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/opportunities.webp", alt: "Opportunities in one funnel stage, with client contact and rating", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/real-estates.webp", alt: "Property listings with photos, details, prices and the listing realtor", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/real-estate.webp", alt: "Property details with photo gallery and private notes", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/edit-real-estate.webp", alt: "Property editor with rooms, areas and distance to the sea", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/profile.webp", alt: "Realtor profile with a shareable public page", width: 600, height: 1298 },
+      ],
+    },
+    {
+      name: "Toth WMS",
+      logo: { src: "/projects/toth-wms.webp", width: 160, height: 160, fill: true },
+      tagline: "SCL Engenharia de Software",
+      description:
+        "Warehouse management app for manufacturers and freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once, with coordination to avoid conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
+      stack: ["React Native", "TypeScript"],
+      links: [],
+      screenshots: [
+        { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/menu.webp", alt: "Menu of warehouse operations: picking, checking, receiving, storage, moving, addressing and replenishment", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/picking.webp", alt: "Picking: scanning the label of the shelf address to pick a product from", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/checking.webp", alt: "Checking picked products by barcode and quantity", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/receiving.webp", alt: "Receiving progress per product, colored by partial and complete", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/replenishment.webp", alt: "Replenishment list moving stock from reserve to picking addresses", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/vehicle.webp", alt: "Starting shipment loading by the truck's license plate", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/invoices.webp", alt: "Invoices of the shipment, filtered by status", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/invoice.webp", alt: "Loading an invoice's products by barcode", width: 600, height: 1299 },
+        { src: "/projects/toth-wms/delivery-confirmation.webp", alt: "Confirming the quantity of a product to load", width: 600, height: 1299 },
+      ],
+    },
+    {
+      name: "Toth Rep",
+      logo: { src: "/projects/toth-rep.webp", width: 160, height: 160 },
+      tagline: "SCL Engenharia de Software",
+      description:
+        "Sales representatives' app for Maroma Sorvetes, an ice cream maker. Reps follow their route of customers, take orders with taxes and credit limits, photograph freezers and storefronts on each visit, sign up new customers, chat with headquarters about each customer and track their sales targets. Works offline on the road and syncs with the company's system when back online. I maintained it and gradually migrated it from JavaScript to TypeScript.",
+      stack: ["React Native", "TypeScript", "JavaScript"],
+      links: [],
+      screenshots: [
+        { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
+        { src: "/projects/toth-rep/menu.webp", alt: "Navigation menu", width: 600, height: 1290 },
+        { src: "/projects/toth-rep/customers.webp", alt: "Customers on the day's route, colored by visit status", width: 600, height: 1290 },
+        { src: "/projects/toth-rep/visit.webp", alt: "Customer visit with photos, payment plan, credit limit and order totals", width: 600, height: 1290 },
+        { src: "/projects/toth-rep/order.webp", alt: "Order items with stock, prices and taxes", width: 600, height: 1290 },
+        { src: "/projects/toth-rep/messages.webp", alt: "Chat with headquarters about a customer, here a credit limit increase", width: 600, height: 1290 },
+        { src: "/projects/toth-rep/schedule.webp", alt: "Weekly schedule of sales activities", width: 600, height: 1290 },
+        { src: "/projects/toth-rep/new-customer.webp", alt: "Signing up a new customer, with document photos", width: 600, height: 1290 },
+      ],
+    },
+    {
+      name: "Toth ERP Mobile",
+      logo: { src: "/projects/toth-erp-mobile.webp", width: 160, height: 160 },
+      tagline: "SCL Engenharia de Software",
+      // TODO: placeholder written from the screenshots; replace with real details.
+      description:
+        "Factory floor companion to the Toth ERP. Operators scan barcodes to record production by sector and shift, count stock, receive volumes and transfer them between locations, with instant feedback on each scan, such as codes already recorded or not enough stock. Works with the camera, external or built-in scanners, and terminals are registered by scanning a QR code.",
+      stack: ["React Native", "TypeScript"],
+      links: [],
+      screenshots: [
+        { src: "/projects/toth-erp-mobile/terminal-registration.webp", alt: "Registering the terminal by scanning a QR code", width: 600, height: 1298 },
+        { src: "/projects/toth-erp-mobile/menu.webp", alt: "Menu: production records, stock count, volume receiving and transfer, settings", width: 600, height: 1298 },
+        { src: "/projects/toth-erp-mobile/production.webp", alt: "Recording production by scanning barcodes, with the history of scans and errors", width: 600, height: 1298 },
+        { src: "/projects/toth-erp-mobile/transfer.webp", alt: "Transferring finished goods to shipping by barcode", width: 600, height: 1298 },
+        { src: "/projects/toth-erp-mobile/settings.webp", alt: "Settings for the barcode reader: camera, external, built-in or typed", width: 600, height: 1298 },
       ],
     },
     {
