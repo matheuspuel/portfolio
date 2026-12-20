@@ -222,6 +222,25 @@ export const profile = {
       ],
     },
     {
+      name: "Broker Partner",
+      logo: { src: "/projects/broker-partner.webp", width: 160, height: 160 },
+      tagline: "SCL Engenharia de Software",
+      description:
+        "Real estate app for realtors: a sales funnel of opportunities from first contact to after-sale, property listings with photos and sharing, and SMS sign-in. React Native on Android and iOS in English and Portuguese, with a Node.js + Express backend in a shared-types monorepo, following DDD and Onion Architecture.",
+      stack: ["React Native", "TypeScript", "Node.js", "Express", "PostgreSQL", "Domain-Driven Design"],
+      links: [],
+      screenshots: [
+        { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/dashboard.webp", alt: "Dashboard with the sales funnel by stage, latest sales and listings by city", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/opportunities.webp", alt: "Opportunities in one funnel stage, with client contact and rating", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/real-estates.webp", alt: "Property listings with photos, details, prices and the listing realtor", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/real-estate.webp", alt: "Property details with photo gallery and private notes", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/edit-real-estate.webp", alt: "Property editor with rooms, areas and distance to the sea", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/profile.webp", alt: "Realtor profile with a shareable public page", width: 600, height: 1298 },
+      ],
+    },
+    {
       name: "Open source",
       logo: { icon: "github" },
       tagline: "Libraries & contributions",
