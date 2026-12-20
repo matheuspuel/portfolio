@@ -266,7 +266,7 @@ export const profile = {
       logo: { src: "/projects/toth-rep.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
       description:
-        "Sales representatives' app for Maroma Sorvetes, an ice cream maker. Reps follow their route of customers, take orders with taxes and credit limits, photograph freezers and storefronts on each visit, chat with customers, sign up new ones and track their sales targets, with data synced to the company's system. I maintained it and gradually migrated it from JavaScript to TypeScript.",
+        "Sales representatives' app for Maroma Sorvetes, an ice cream maker. Reps follow their route of customers, take orders with taxes and credit limits, photograph freezers and storefronts on each visit, chat with customers, sign up new ones and track their sales targets. Works offline on the road and syncs with the company's system when back online. I maintained it and gradually migrated it from JavaScript to TypeScript.",
       stack: ["React Native", "TypeScript", "JavaScript"],
       links: [],
       screenshots: [
