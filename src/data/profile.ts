@@ -132,13 +132,13 @@ export const profile = {
       role: "Full Stack Software Engineer (TypeScript + Rust)",
       start: "Feb 2024",
       highlights: [
-        "Building Global SIM, a marketplace of virtual phone numbers: Next.js + Tailwind front end in English and Portuguese, light and dark modes, integrated with payment processors.",
+        "Building Global SIM, a marketplace of virtual phone numbers: React + Tailwind front end in English and Portuguese, light and dark modes, integrated with payment processors, which I migrated from Next.js to React + Vite.",
         "Designed the backend with Effect-TS, Prisma and PostgreSQL to keep a large system's complexity under control, alongside Rust microservices — all traced end to end with OpenTelemetry and shipped as Docker images.",
         "Built a refund pipeline with AI analysis of refund requests, and an MCP server that lets the team query data and run operations straight from AI chat interfaces.",
         "Built Automa Monitriip, a local-first React Native + Expo app for public transport fleets: ticket scanning and vehicle tracking that keep working offline and sync to government agencies for regulatory compliance, plus an admin dashboard sharing logic and UI through React Native Web.",
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
-      stack: ["TypeScript", "Effect", "Rust", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker", "Testing Library"],
+      stack: ["TypeScript", "Effect", "Rust", "React", "Vite", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker", "Testing Library"],
     },
     {
       company: "SCL Engenharia de Software",

@@ -55,7 +55,7 @@ const architecture = [
   {
     layer: "Clients",
     nodes: [
-      { name: "Dashboard", detail: "React 19 + Vite SPA, React Router, TanStack Query and Table, Radix UI, Tailwind" },
+      { name: "Dashboard", detail: "React 19 + Vite SPA (migrated from Next.js), React Router, TanStack Query and Table, Radix UI, Tailwind" },
       { name: "AI chats", detail: "MCP clients such as Claude, signed in through OAuth" },
       { name: "Partner integrations", detail: "REST API with API keys and OpenAPI docs" },
     ],
@@ -99,6 +99,10 @@ const engineering = [
   {
     title: "One typed contract for client and server",
     text: "A shared workspace package holds the HTTP API definitions and domain types as Effect Schemas: money as BigDecimal with its currency, CPF and CNPJ, PIX keys, phone numbers, timestamps. The server implements those definitions and the client derives its API client from them, so a breaking change fails type-checking on both sides instead of in production.",
+  },
+  {
+    title: "From Next.js to React + Vite",
+    text: "The dashboard started on Next.js. I migrated it to a single-page app built with React and Vite, with routes in one React Router tree, while the pages and layouts kept their place in the folder structure. The same Vite setup also builds the MCP Apps, each into a single HTML file that AI chat apps can load.",
   },
   {
     title: "Effect services for every outside dependency",
