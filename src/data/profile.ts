@@ -146,14 +146,14 @@ export const profile = {
       start: "Jan 2020",
       end: "Jan 2024",
       highlights: [
-        "Built Toth WMS, a warehouse management app for manufacturers and freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
+        "Built Toth WMS alone (520 of 526 commits), a warehouse management app for Android handheld scanners covering nine operations from receiving to truck loading, with sounds and haptics on every scan, supervisor approval in the aisle and many devices picking the same shipment without conflicts.",
         "Built Toth ERP Mobile, the Toth ERP's barcode app for the factory floor, whose scans survive network drops.",
         "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
-        "Built Broker Partner, a real estate app for realtors (React Native on Android and iOS, English and Portuguese) with a Node.js + Express backend in a monorepo.",
-        "Migrated a legacy backend's data from MySQL to a redesigned PostgreSQL schema for better organization and performance.",
-        "Maintained Toth Rep Maroma, the sales representatives' app for Maroma Sorvetes, and gradually migrated it from JavaScript to TypeScript.",
+        "Built Broker Partner nearly single-handedly, a real estate app for an agency's partner realtors (React Native on Android and iOS, English and Portuguese): listings, a sales funnel and e-signed sales authorizations, with a Node.js + Effect backend sharing typed routes and schemas with the app.",
+        "Migrated Broker Partner's legacy data from MySQL to a redesigned PostgreSQL schema, photos included, for better organization and performance.",
+        "Sole developer of Toth Rep, the field sales app of Maroma Sorvetes, for three years: migrated it from JavaScript on React Native 0.59 to TypeScript on Expo, and built its declarative sync engine.",
       ],
-      stack: ["TypeScript", "React Native", "Expo", "Redux Toolkit", "fp-ts", "Node.js", "Express", "PostgreSQL", "MySQL", "Domain-Driven Design"],
+      stack: ["TypeScript", "React Native", "Expo", "Effect", "Redux Toolkit", "fp-ts", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "Domain-Driven Design"],
     },
   ] satisfies Experience[] as Experience[],
 
@@ -163,7 +163,7 @@ export const profile = {
       logo: { src: "/projects/global-sim.webp", width: 160, height: 160 },
       tagline: "IKNOW 360",
       description:
-        "Marketplace of virtual phone numbers for receiving SMS verification codes: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through PIX and USDT. Effect-TS backend sharing typed API schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has an AI-assisted refund pipeline, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose interactive apps let customers buy numbers and pay without leaving their AI chat.",
+        "Marketplace of virtual phone numbers for receiving SMS verification codes: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through Brazil's PIX instant payments and USDT. Effect-TS backend sharing typed schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has AI-assisted refunds, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose apps let customers buy numbers and pay in their AI chat.",
       stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
       page: "/projects/global-sim",
@@ -191,7 +191,7 @@ export const profile = {
       description:
         "Offline-first Android app for interstate bus trips in Brazil: drivers board passengers by scanning their electronic tickets, report events and track the bus in the background, with or without signal. Every action waits in a persistent queue and syncs in order when the connection returns, and a Rust and Deno backend over NATS reports each trip to ANTT, the national transport regulator. Written with Effect, with an admin dashboard on React Native Web that maps each trip's GPS track, and OpenTelemetry traces that follow a boarding from the phone to the regulator.",
       stack: ["React Native", "Expo", "Effect", "React Native Web", "Rust", "NATS", "OpenTelemetry", "Vitest"],
-      links: [],
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=monitriip.automa.pro" }],
       page: "/projects/automa-monitriip",
       screenshots: [
         { src: "/projects/automa-monitriip/login.webp", alt: "Driver login", width: 600, height: 1300 },
@@ -232,9 +232,10 @@ export const profile = {
       logo: { src: "/projects/broker-partner.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
       description:
-        "Real estate app for realtors: a sales funnel of opportunities from first contact to after-sale, property listings with photos and sharing, and SMS sign-in. React Native on Android and iOS in English and Portuguese, with a Node.js + Express backend in a monorepo.",
-      stack: ["React Native", "TypeScript", "Node.js", "Express", "PostgreSQL"],
+        "Real estate app for realtors who partner with an agency: a shared catalog of listings with photos, a map and offers for sale or rent, a funnel that follows each client from first contact to after-sale, and sales authorizations generated as PDFs and signed by the owner online. React Native on Android and iOS in English and Portuguese, written with Effect, with SMS sign-in and a listing queue that uploads in the background. The Node.js backend shares one typed definition of every route with the app, which also generates its OpenAPI docs, and came with a migration of the agency's legacy MySQL data to PostgreSQL.",
+      stack: ["React Native", "Expo", "Effect", "Node.js", "PostgreSQL", "Drizzle ORM", "Typesense"],
       links: [],
+      page: "/projects/broker-partner",
       screenshots: [
         { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
         { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
@@ -251,9 +252,10 @@ export const profile = {
       logo: { src: "/projects/toth-wms.webp", width: 160, height: 160, fill: true },
       tagline: "SCL Engenharia de Software",
       description:
-        "Warehouse management app for manufacturers and freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once, with coordination to avoid conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
-      stack: ["React Native", "TypeScript"],
+        "Warehouse management app for Android handheld scanners that I built alone: receiving, storage, replenishment, picking, checking and truck loading, one scan at a time, with a beep and a vibration for every wrong scan. Workers claim warehouse streets on the server so many devices pick one shipment without overlapping, and supervisors approve exceptions on the worker's device. Written with Effect, over SOAP and REST ERPs, and shipped as over-the-air updates in close loop with a domain expert.",
+      stack: ["React Native", "Expo", "TypeScript", "Effect", "Effect Schema", "SOAP"],
       links: [],
+      page: "/projects/toth-wms",
       screenshots: [
         { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
         { src: "/projects/toth-wms/menu.webp", alt: "Menu of warehouse operations: picking, checking, receiving, storage, moving, addressing and replenishment", width: 600, height: 1299 },
@@ -272,9 +274,10 @@ export const profile = {
       logo: { src: "/projects/toth-rep.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
       description:
-        "Sales representatives' app for Maroma Sorvetes, an ice cream maker. Reps follow their route of customers, take orders with taxes and credit limits, photograph freezers and storefronts on each visit, sign up new customers, chat with headquarters about each customer and track their sales targets. Works offline on the road and syncs with the company's system when back online. I maintained it and gradually migrated it from JavaScript to TypeScript.",
-      stack: ["React Native", "TypeScript", "JavaScript"],
-      links: [],
+        "Offline-first field sales app for Maroma Sorvetes, an ice cream maker, which I developed alone for three years. Reps follow their routes, take orders priced by each customer's price table with taxes and stock, collect bills, scan and photograph freezers, sign up customers and prospects, and chat with headquarters. A declarative sync engine keeps 32 entities in SQLite up to date over the ERP's SOAP services. Migrated from JavaScript on React Native 0.59 to TypeScript on Expo, with over-the-air updates.",
+      stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
+      page: "/projects/toth-rep",
       screenshots: [
         { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
         { src: "/projects/toth-rep/menu.webp", alt: "Navigation menu", width: 600, height: 1290 },

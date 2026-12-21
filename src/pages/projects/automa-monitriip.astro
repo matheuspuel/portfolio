@@ -9,7 +9,7 @@ import { profile } from "../../data/profile";
 
 const project = profile.projects.find((p) => p.name === "Automa Monitriip")!;
 
-const facts = ["2025 – 2026", "Mobile and front end", "Android app on Google Play", "Reports to ANTT"];
+const facts = ["2025 – 2026", "Mobile and front end", "Android app on Google Play", "Reports to the federal regulator"];
 
 const sides = [
   {
@@ -22,7 +22,7 @@ const sides = [
   },
   {
     title: "The regulator",
-    text: "Brazil's land transport agency, ANTT, requires interstate bus companies to report each trip through Monitriip: when it starts and ends, speed and location along the way, stops, and every ticket boarded or not used. The backend turns what the app collects into those reports and sends them within the agency's deadline.",
+    text: "Brazil's land transport agency, ANTT, requires interstate bus companies to report each trip through Monitriip, its trip monitoring system: when it starts and ends, speed and location along the way, stops, and every ticket boarded or not used. The backend turns what the app collects into those reports and sends them within the agency's deadline.",
   },
 ];
 
@@ -33,7 +33,7 @@ const lifecycle = [
   },
   {
     title: "Board passengers",
-    text: "Each passenger shows an electronic ticket (BP-e) with a QR code. The app decodes the ticket's access key from the QR code and finds the passenger in the list it already downloaded, so boarding works with no signal. A ticket sold after the download triggers a sync of the passenger list and one more try; a ticket already on board is flagged.",
+    text: "Each passenger shows a Brazilian electronic bus ticket (BP-e) with a QR code. The app decodes the ticket's access key from the QR code and finds the passenger in the list it already downloaded, so boarding works with no signal. A ticket sold after the download triggers a sync of the passenger list and one more try; a ticket already on board is flagged.",
   },
   {
     title: "Depart from each stop",
@@ -91,7 +91,7 @@ const integrations = [
   "ANTT Monitriip API",
   "Ticketing system (BP-e electronic tickets)",
   "Automa fleet platform (drivers and vehicles)",
-  "IBGE city codes",
+  "Official city codes from the national statistics office (IBGE)",
   "Google Play in-app updates",
   "OpenStreetMap",
   "Grafana Cloud",
@@ -108,7 +108,7 @@ const engineering = [
   },
   {
     title: "One typed contract with the API",
-    text: "The API is declared once with Effect's HttpApi, with schemas for every payload and branded types for CPF, vehicle plates, IMEI and trip IDs, and the client is derived from it. Tokens stay redacted in logs. Integration tests run the definition against a staging server, and the dashboard has a test server built from the same definition for local development.",
+    text: "The API is declared once with Effect's HttpApi, with schemas for every payload and branded types for CPF (the Brazilian individual taxpayer ID), vehicle plates, IMEI and trip IDs, and the client is derived from it. Tokens stay redacted in logs. Integration tests run the definition against a staging server, and the dashboard has a test server built from the same definition for local development.",
   },
   {
     title: "State shared across app and dashboard",
@@ -176,6 +176,16 @@ const description =
         <ul class="facts" aria-label="Project facts">
           {facts.map((f) => <li>{f}</li>)}
         </ul>
+        <div class="cta">
+          {
+            project.links.map((l) => (
+              <a class="btn btn-primary" href={l.href} target="_blank" rel="noopener">
+                Get it on {l.label}
+                <Icon name="external" size={16} />
+              </a>
+            ))
+          }
+        </div>
         <ul class="tags small project-stack" aria-label="Technologies">
           {project.stack.map((s) => <li>{s}</li>)}
         </ul>
