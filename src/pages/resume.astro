@@ -81,6 +81,9 @@ const contacts = [
             </article>
           ))
         }
+        <p class="case-studies">
+          Case studies for every project at <a href={SITE_URL}>{site.host}</a>
+        </p>
       </section>
 
       {
@@ -104,9 +107,6 @@ const contacts = [
                 )}
               </p>
             ))}
-            <p class="case-studies">
-              Case studies for every project at <a href={SITE_URL}>{site.host}</a>
-            </p>
           </section>
         )
       }
@@ -266,7 +266,7 @@ const contacts = [
     break-after: avoid;
   }
   .case-studies {
-    margin-top: 0.3rem;
+    margin-top: 0.45rem;
     font-weight: 600;
   }
   .case-studies a {
