@@ -23,6 +23,8 @@ export interface Experience {
   /** Résumé PDF only: replaces `highlights` when the page limit bites. */
   resumeHighlights?: string[];
   stack: string[];
+  /** Names of `projects` built in this job; those with a `page` are linked as case studies. */
+  projects?: string[];
 }
 
 export interface Project {
@@ -132,13 +134,15 @@ export const profile = {
       role: "Full Stack Software Engineer (TypeScript + Rust)",
       start: "Feb 2024",
       highlights: [
-        "Building Global SIM, a marketplace of virtual phone numbers: React + Tailwind front end in English and Portuguese, light and dark modes, integrated with payment processors, which I migrated from Next.js to React + Vite.",
-        "Designed the backend with Effect-TS, Prisma and PostgreSQL to keep a large system's complexity under control, alongside Rust microservices — all traced end to end with OpenTelemetry and shipped as Docker images.",
-        "Built a refund pipeline with AI analysis of refund requests, and an MCP server that lets the team query data and run operations straight from AI chat interfaces.",
-        "Built Automa Monitriip, a local-first React Native + Expo app for public transport fleets: ticket scanning and vehicle tracking that keep working offline and sync to government agencies for regulatory compliance, plus an admin dashboard sharing logic and UI through React Native Web.",
+        "Building Global SIM, a marketplace of virtual phone numbers for SMS verification: buyers rent numbers by service and country, sellers earn from their SIM cards, and both pay or withdraw through PIX (Brazil's instant payments) and USDT. Migrated its React + Tailwind dashboard from Next.js to React + Vite.",
+        "Designed the Effect-TS backend with Prisma and PostgreSQL around one typed API contract shared with the front end, alongside Rust workers over NATS — traced end to end with OpenTelemetry, from the browser down to each SQL query, and shipped as Docker images.",
+        "Made SIM card allocation safe under concurrent requests with a single SQL query and a partial unique index, and recorded every balance change in a typed ledger, so commissions and refunds always add up.",
+        "Built AI analysis of refund requests, and an OAuth-secured MCP server that lets customers buy numbers and admins run operations straight from AI chats.",
+        "Built the app and admin dashboard of Automa Monitriip, which reports interstate bus trips to ANTT, Brazil's transport regulator: drivers board passengers by scanning electronic tickets, with or without signal, while a persistent queue syncs every action in order. The dashboard shares logic and UI through React Native Web.",
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
-      stack: ["TypeScript", "Effect", "Rust", "React", "Vite", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker", "Testing Library"],
+      projects: ["Global SIM", "Automa Monitriip"],
+      stack: ["TypeScript", "Effect", "Rust", "React", "Vite", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "NATS", "OpenTelemetry", "Docker", "Testing Library"],
     },
     {
       company: "SCL Engenharia de Software",
@@ -146,14 +150,15 @@ export const profile = {
       start: "Jan 2020",
       end: "Jan 2024",
       highlights: [
-        "Built Toth WMS alone (520 of 526 commits), a warehouse management app for Android handheld scanners covering nine operations from receiving to truck loading, with sounds and haptics on every scan, supervisor approval in the aisle and many devices picking the same shipment without conflicts.",
-        "Built Toth ERP Mobile, the Toth ERP's barcode app for the factory floor, whose scans survive network drops.",
-        "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
-        "Built Broker Partner nearly single-handedly, a real estate app for an agency's partner realtors (React Native on Android and iOS, English and Portuguese): listings, a sales funnel and e-signed sales authorizations, with a Node.js + Effect backend sharing typed routes and schemas with the app.",
-        "Migrated Broker Partner's legacy data from MySQL to a redesigned PostgreSQL schema, photos included, for better organization and performance.",
-        "Sole developer of Toth Rep, the field sales app of Maroma Sorvetes, for three years: migrated it from JavaScript on React Native 0.59 to TypeScript on Expo, and built its declarative sync engine.",
+        "Built Toth WMS alone (520 of 526 commits), a warehouse app for Android handheld scanners from receiving to truck loading: workers claim warehouse streets on the server so many devices pick one shipment without overlap, and supervisors approve exceptions in the aisle.",
+        "Built Broker Partner nearly single-handedly (831 of 871 commits), a real estate app for an agency's partner realtors on Android and iOS: listings, a sales funnel and e-signed sales authorizations, with a Node.js + Effect backend that shares one typed definition of every route with the app.",
+        "Migrated Broker Partner's legacy MySQL data, photos included, to a redesigned PostgreSQL schema with a migration program written in Effect.",
+        "Sole developer of Toth Rep, the offline-first field sales app of Maroma Sorvetes, for three years: moved it from JavaScript on React Native 0.59 to TypeScript on Expo, and replaced per-table sync code with a declarative engine for 32 entities.",
+        "Built Toth ERP Mobile alone, the Toth ERP's barcode app for the factory floor, whose scans are saved on the device and resent when the network drops.",
+        "Shipped small releases about twice a day, mostly as over-the-air updates, in close loop with a domain expert, leading to very satisfied customers.",
       ],
-      stack: ["TypeScript", "React Native", "Expo", "Effect", "Redux Toolkit", "fp-ts", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "Domain-Driven Design"],
+      projects: ["Toth WMS", "Broker Partner", "Toth Rep", "Toth ERP Mobile"],
+      stack: ["TypeScript", "React Native", "Expo", "Effect", "Redux Toolkit", "fp-ts", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "Drizzle ORM", "Domain-Driven Design"],
     },
   ] satisfies Experience[] as Experience[],
 
