@@ -40,6 +40,8 @@ export interface Project {
   page?: string;
   /** App screenshots under public/, shown as a scrollable strip on the card. */
   screenshots?: { src: string; alt: string; width: number; height: number }[];
+  /** Index of the screenshot a card shows large when the app is a phone app (default 0). */
+  cover?: number;
 }
 
 export type StackIconName =
@@ -193,6 +195,7 @@ export const profile = {
       stack: ["React Native", "Expo", "Effect", "React Native Web", "Rust", "NATS", "OpenTelemetry", "Vitest"],
       links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=monitriip.automa.pro" }],
       page: "/projects/automa-monitriip",
+      cover: 2,
       screenshots: [
         { src: "/projects/automa-monitriip/login.webp", alt: "Driver login", width: 600, height: 1300 },
         { src: "/projects/automa-monitriip/trip-search.webp", alt: "Trip search by vehicle and line, with sync progress to the server", width: 600, height: 1300 },
@@ -217,6 +220,7 @@ export const profile = {
         { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
       ],
       page: "/projects/teams-generator",
+      cover: 3,
       screenshots: [
         { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
         { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
@@ -236,6 +240,7 @@ export const profile = {
       stack: ["React Native", "Expo", "Effect", "Node.js", "PostgreSQL", "Drizzle ORM", "Typesense"],
       links: [],
       page: "/projects/broker-partner",
+      cover: 4,
       screenshots: [
         { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
         { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
@@ -256,6 +261,7 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Effect", "Effect Schema", "SOAP"],
       links: [],
       page: "/projects/toth-wms",
+      cover: 2,
       screenshots: [
         { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
         { src: "/projects/toth-wms/menu.webp", alt: "Menu of warehouse operations: picking, checking, receiving, storage, moving, addressing and replenishment", width: 600, height: 1299 },
@@ -278,6 +284,7 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
       links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
       page: "/projects/toth-rep",
+      cover: 3,
       screenshots: [
         { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
         { src: "/projects/toth-rep/menu.webp", alt: "Navigation menu", width: 600, height: 1290 },
@@ -298,6 +305,7 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "fp-ts", "io-ts"],
       links: [],
       page: "/projects/toth-erp-mobile",
+      cover: 2,
       screenshots: [
         { src: "/projects/toth-erp-mobile/terminal-registration.webp", alt: "Registering the terminal by scanning a QR code", width: 600, height: 1298 },
         { src: "/projects/toth-erp-mobile/menu.webp", alt: "Menu: production records, stock count, volume receiving and transfer, settings", width: 600, height: 1298 },
