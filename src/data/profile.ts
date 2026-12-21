@@ -124,7 +124,7 @@ export const profile = {
   resume: {
     // Leads with the Effect contributions: they're the least common credential here.
     summary:
-      "I build type-safe, full stack products with TypeScript, Effect and React Native — from offline-first mobile apps to observable, production-grade backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
+      "I build type-safe, full stack products with TypeScript, Effect and React Native, from offline-first mobile apps to observable backends. Contributor to Effect itself, with 11 merged pull requests.",
     // The work projects are already in the Experience bullets; the site's case studies hold the detail.
     projects: ["Teams Generator", "Open source"],
     // The site's preferred stack spread over these groups, keeping only the most relevant items.
@@ -173,13 +173,13 @@ export const profile = {
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
       resumeHighlights: [
-        "Building Global SIM, a marketplace of virtual numbers for SMS verification, paid via PIX and USDT.",
-        "Designed its Effect-TS backend around one typed API contract shared with the React front end.",
-        "Added Rust workers over NATS, and OpenTelemetry traces from the browser down to each SQL query.",
+        "Building Global SIM, a virtual number marketplace for SMS verification, paid via PIX and USDT.",
+        "Designed its Effect-TS backend around one typed API contract shared with the React app.",
+        "Added Rust workers over NATS, and OpenTelemetry traces from the browser to each SQL query.",
         "Made SIM allocation safe under concurrency with one SQL query and a partial unique index.",
-        "Recorded every balance change in a typed ledger, so commissions and refunds always add up.",
-        "Launched AI refund analysis and an OAuth-secured MCP server for buying numbers from AI chats.",
-        "Developed Automa Monitriip, reporting bus trips to ANTT, with offline ticket scans synced in order.",
+        "Kept every balance change in a typed ledger, so commissions and refunds always add up.",
+        "Launched AI refund analysis and an OAuth-secured MCP server for buying numbers in AI chats.",
+        "Developed Automa Monitriip, reporting bus trips to ANTT, with offline scans synced in order.",
         "Covered critical paths, offline sync included, with Vitest, Testing Library and Playwright.",
       ],
       projects: ["Global SIM", "Automa Monitriip"],
@@ -199,12 +199,12 @@ export const profile = {
         "Shipped small releases about twice a day, mostly as over-the-air updates, in close loop with a domain expert.",
       ],
       resumeHighlights: [
-        "Owned Toth WMS (520 of 526 commits), a warehouse app for handheld scanners, receiving to loading.",
-        "Built Broker Partner (831 of 871 commits), a real estate app for Android and iOS on Node.js + Effect.",
-        "Migrated Broker Partner's legacy MySQL data to a redesigned PostgreSQL schema, written in Effect.",
-        "Ran Toth Rep alone for three years: moved it to TypeScript on Expo, with a sync engine for 32 entities.",
-        "Created Toth ERP Mobile alone, a factory floor barcode app whose scans survive network drops.",
-        "Shipped small releases about twice a day, mostly over the air, in close loop with a domain expert.",
+        "Owned Toth WMS (520 of 526 commits), a handheld scanner app from receiving to loading.",
+        "Built Broker Partner (831 of 871 commits), a real estate app for iOS and Android, on Effect.",
+        "Migrated its legacy MySQL data to a redesigned PostgreSQL schema with an Effect program.",
+        "Ran Toth Rep alone for three years: ported it to TypeScript, wrote a 32-entity sync engine.",
+        "Created Toth ERP Mobile alone, a factory barcode app whose scans survive network drops.",
+        "Shipped small releases about twice a day, mostly over the air, with a domain expert.",
       ],
       projects: ["Toth WMS", "Broker Partner", "Toth Rep", "Toth ERP Mobile"],
       stack: ["TypeScript", "React Native", "Expo", "Effect", "Redux Toolkit", "fp-ts", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "Drizzle ORM", "Domain-Driven Design"],
