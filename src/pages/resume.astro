@@ -54,6 +54,9 @@ const contacts = [
       <section>
         <h2>Summary</h2>
         <p>{summary}</p>
+        <p class="case-studies">
+          Detailed case studies at <a href={SITE_URL}>{site.host}</a>
+        </p>
       </section>
 
       <section>
@@ -76,7 +79,6 @@ const contacts = [
                   <li>{h}</li>
                 ))}
               </ul>
-              <p class="stack">{job.stack.join(" · ")}</p>
             </article>
           ))
         }
@@ -101,25 +103,21 @@ const contacts = [
           <section>
             <h2>Projects</h2>
             {projects.map((p) => (
-              <article class="item">
-                <div class="item-head">
-                  <h3>
-                    {p.name}
-                    {p.tagline && <span class="org"> · {p.tagline}</span>}
-                  </h3>
-                </div>
-                <p>{p.resumeDescription ?? p.description}</p>
+              <p class="project">
+                <strong>{p.name}</strong>
+                {p.tagline && <span class="muted"> · {p.tagline}</span>} — {p.resumeLine ?? p.description}
                 {p.links.length > 0 && (
-                  <p class="links">
+                  <span class="links">
+                    {(p.resumeLine ?? p.description) && " "}
                     {p.links.map((l, i) => (
                       <>
                         {i > 0 && " · "}
                         <a href={l.href}>{l.label}</a>
                       </>
                     ))}
-                  </p>
+                  </span>
                 )}
-              </article>
+              </p>
             ))}
           </section>
         )
@@ -249,8 +247,24 @@ const contacts = [
     border-bottom: 1px solid var(--border);
     break-after: avoid;
   }
-  .item {
+  /* A job may span a page break, but a bullet or a project line may not. */
+  .bullets li,
+  .item-head,
+  .project {
     break-inside: avoid;
+  }
+  .item-head {
+    break-after: avoid;
+  }
+  .case-studies {
+    margin-top: 0.3rem;
+    font-weight: 600;
+  }
+  .case-studies a {
+    color: var(--accent);
+  }
+  .project + .project {
+    margin-top: 0.3rem;
   }
   .item + .item {
     margin-top: 0.65rem;
@@ -288,13 +302,7 @@ const contacts = [
   .bullets li::marker {
     color: var(--muted);
   }
-  .stack {
-    margin-top: 0.25rem;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
   .links {
-    margin-top: 0.15rem;
     font-size: 0.9rem;
     color: var(--muted);
   }
@@ -302,6 +310,7 @@ const contacts = [
     color: var(--accent);
   }
   .skills {
+    break-inside: avoid;
     display: grid;
     grid-template-columns: max-content 1fr;
     gap: 0.15rem 0.9rem;

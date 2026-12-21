@@ -37,8 +37,8 @@ export interface Project {
   tagline?: string;
   /** Short text for the homepage card; the case study page has the details. */
   description: string;
-  /** Résumé PDF only: a longer description, since the PDF has no case study pages. */
-  resumeDescription?: string;
+  /** Résumé PDF only: one short line before the links ("" for links only); the case study page has the details. */
+  resumeLine?: string;
   stack: string[];
   links: { label: string; href: string }[];
   /**
@@ -86,7 +86,7 @@ export interface Education {
 export interface ResumeOverrides {
   /** Summary paragraph; defaults to `tagline`. */
   summary?: string;
-  /** Project names to include, in order; defaults to all projects. */
+  /** Project names to include, one line each, in order; defaults to all projects. */
   projects?: string[];
 }
 
@@ -123,6 +123,8 @@ export const profile = {
     // Leads with the Effect contributions: they're the least common credential here.
     summary:
       "I build type-safe, full stack products with TypeScript, Effect and React Native — from offline-first mobile apps to observable, production-grade backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
+    // The work projects are already in the Experience bullets; the site's case studies hold the detail.
+    projects: ["Teams Generator", "Open source"],
   } satisfies ResumeOverrides as ResumeOverrides,
 
   about: [
@@ -149,6 +151,14 @@ export const profile = {
         "Built the app and admin dashboard of Automa Monitriip, which reports interstate bus trips to ANTT, Brazil's transport regulator: drivers board passengers by scanning electronic tickets, with or without signal, while a persistent queue syncs every action in order. The dashboard shares logic and UI through React Native Web.",
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
+      resumeHighlights: [
+        "Building Global SIM, a marketplace of virtual phone numbers for SMS verification, paid and withdrawn through PIX (Brazil's instant payments) and USDT. Migrated its React + Tailwind dashboard from Next.js to Vite.",
+        "Designed its Effect-TS backend (Prisma, PostgreSQL) around one typed API contract shared with the front end, plus Rust workers over NATS, traced end to end with OpenTelemetry and shipped as Docker images.",
+        "Made SIM card allocation safe under concurrency with one SQL query and a partial unique index, and recorded every balance change in a typed ledger.",
+        "Built AI analysis of refund requests, and an OAuth-secured MCP server for buying numbers and running admin operations from AI chats.",
+        "Built Automa Monitriip, which reports interstate bus trips to ANTT, Brazil's transport regulator: drivers board passengers by scanning tickets with or without signal, and a persistent queue syncs every action in order.",
+        "Covered critical paths, offline sync included, with Vitest, Testing Library and Playwright end-to-end tests.",
+      ],
       projects: ["Global SIM", "Automa Monitriip"],
       stack: ["TypeScript", "Effect", "Rust", "React", "Vite", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "NATS", "OpenTelemetry", "Docker", "Testing Library"],
     },
@@ -165,6 +175,13 @@ export const profile = {
         "Built Toth ERP Mobile alone, the Toth ERP's barcode app for the factory floor, whose scans are saved on the device and resent when the network drops.",
         "Shipped small releases about twice a day, mostly as over-the-air updates, in close loop with a domain expert, leading to very satisfied customers.",
       ],
+      resumeHighlights: [
+        "Built Toth WMS alone (520 of 526 commits), a warehouse app for Android handheld scanners from receiving to truck loading, where many devices pick one shipment without overlap.",
+        "Built Broker Partner nearly single-handedly (831 of 871 commits), a real estate app for Android and iOS with e-signed sales authorizations and a Node.js + Effect backend; migrated the legacy MySQL data to PostgreSQL.",
+        "Sole developer of Toth Rep, an offline-first field sales app, for three years: moved it from JavaScript on React Native 0.59 to TypeScript on Expo, with a declarative sync engine for 32 entities.",
+        "Built Toth ERP Mobile alone, a factory floor barcode app whose scans survive network drops.",
+        "Shipped small releases about twice a day, mostly over the air, in close loop with a domain expert.",
+      ],
       projects: ["Toth WMS", "Broker Partner", "Toth Rep", "Toth ERP Mobile"],
       stack: ["TypeScript", "React Native", "Expo", "Effect", "Redux Toolkit", "fp-ts", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "Drizzle ORM", "Domain-Driven Design"],
     },
@@ -177,8 +194,6 @@ export const profile = {
       tagline: "IKNOW 360",
       description:
         "Marketplace of virtual phone numbers for receiving SMS verification codes, for privacy, QA testing or signing up without a local number: buyers rent numbers, sellers earn from their SIM cards. Effect-TS and Rust backend, AI-assisted refunds and an MCP server for buying numbers from AI chats.",
-      resumeDescription:
-        "Marketplace of virtual phone numbers for receiving SMS verification codes, for privacy, QA testing or signing up without a local number: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through Brazil's PIX instant payments and USDT. Effect-TS backend sharing typed schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has AI-assisted refunds, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose apps let customers buy numbers and pay in their AI chat.",
       stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
       page: "/projects/global-sim/",
@@ -206,8 +221,6 @@ export const profile = {
       tagline: "IKNOW 360",
       description:
         "Offline-first Android app for interstate bus drivers in Brazil: they board passengers by scanning tickets and track the trip with or without signal, and every trip is reported to the national transport regulator.",
-      resumeDescription:
-        "Offline-first Android app for interstate bus trips in Brazil: drivers board passengers by scanning their electronic tickets, report events and track the bus in the background, with or without signal. Every action waits in a persistent queue and syncs in order when the connection returns, and a Rust and Deno backend over NATS reports each trip to ANTT, the national transport regulator. Written with Effect, with an admin dashboard on React Native Web that maps each trip's GPS track, and OpenTelemetry traces that follow a boarding from the phone to the regulator.",
       stack: ["React Native", "Expo", "Effect", "React Native Web", "Rust", "NATS", "OpenTelemetry", "Vitest"],
       links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=monitriip.automa.pro" }],
       page: "/projects/automa-monitriip/",
@@ -230,8 +243,7 @@ export const profile = {
       tagline: "50K+ downloads",
       description:
         "My own app, built and released solo since 2022, with 50K+ downloads on Google Play and the App Store. It splits players into teams balanced by position and skill rating, for any sport. Local-first React Native + Expo app written with Effect.",
-      resumeDescription:
-        "My own app, built and released solo since 2022, that splits players into teams balanced by position and skill rating, using a local search that swaps players between teams until no swap improves the balance. Soccer, futsal, volleyball, basketball or custom sports, multiple groups, results shared as text, and groups moved between phones as versioned files. Local-first React Native + Expo app written with Effect, with stored data migrated across versions and property-based tests for the generator; light and dark modes, English and Portuguese.",
+      resumeLine: "My own React Native + Expo app, written with Effect.",
       stack: ["React Native", "Expo", "TypeScript", "Effect", "fast-check"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
@@ -255,8 +267,6 @@ export const profile = {
       tagline: "SCL Engenharia de Software",
       description:
         "Real estate app for an agency's partner realtors on Android and iOS: shared listings, a sales funnel and sales authorizations signed online, backed by a Node.js + Effect API.",
-      resumeDescription:
-        "Real estate app for realtors who partner with an agency: a shared catalog of listings with photos, a map and offers for sale or rent, a funnel that follows each client from first contact to after-sale, and sales authorizations generated as PDFs and signed by the owner online. React Native on Android and iOS in English and Portuguese, written with Effect, with SMS sign-in and a listing queue that uploads in the background. The Node.js backend shares one typed definition of every route with the app, which also generates its OpenAPI docs, and came with a migration of the agency's legacy MySQL data to PostgreSQL.",
       stack: ["React Native", "Expo", "Effect", "Node.js", "PostgreSQL", "Drizzle ORM", "Typesense"],
       links: [],
       page: "/projects/broker-partner/",
@@ -278,8 +288,6 @@ export const profile = {
       tagline: "SCL Engenharia de Software",
       description:
         "Warehouse management app for Android handheld scanners that I built alone: receiving to truck loading, one scan at a time, with many devices picking the same shipment.",
-      resumeDescription:
-        "Warehouse management app for Android handheld scanners that I built alone: receiving, storage, replenishment, picking, checking and truck loading, one scan at a time, with a beep and a vibration for every wrong scan. Workers claim warehouse streets on the server so many devices pick one shipment without overlapping, and supervisors approve exceptions on the worker's device. Written with Effect, over SOAP and REST ERPs, and shipped as over-the-air updates in close loop with a domain expert.",
       stack: ["React Native", "Expo", "TypeScript", "Effect", "Effect Schema", "SOAP"],
       links: [],
       page: "/projects/toth-wms/",
@@ -303,8 +311,6 @@ export const profile = {
       tagline: "SCL Engenharia de Software",
       description:
         "Offline-first field sales app for an ice cream maker's reps, which I developed alone for three years: routes, orders, bills and freezers, synced with the ERP.",
-      resumeDescription:
-        "Offline-first field sales app for Maroma Sorvetes, an ice cream maker, which I developed alone for three years. Reps follow their routes, take orders priced by each customer's price table with taxes and stock, collect bills, scan and photograph freezers, sign up customers and prospects, and chat with headquarters. A declarative sync engine keeps 32 entities in SQLite up to date over the ERP's SOAP services. Migrated from JavaScript on React Native 0.59 to TypeScript on Expo, with over-the-air updates.",
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
       links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
       page: "/projects/toth-rep/",
@@ -325,8 +331,6 @@ export const profile = {
       tagline: "SCL Engenharia de Software",
       description:
         "Factory floor barcode app for the Toth ERP: production records, stock counts and volume transfers, with scans that survive Wi-Fi drops.",
-      resumeDescription:
-        "Factory floor app for the Toth ERP: operators scan barcodes to record production, count stock and receive or transfer volumes, with the ERP's answer on every scan. Scans are saved on the device and resent when the server is back, so a Wi-Fi drop loses nothing. Camera, external or built-in scanners; React Native + Expo with RTK Query, fp-ts and io-ts.",
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "fp-ts", "io-ts"],
       links: [],
       page: "/projects/toth-erp-mobile/",
@@ -345,6 +349,7 @@ export const profile = {
       tagline: "Libraries & contributions",
       description:
         "Small TypeScript libraries for state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
+      resumeLine: "",
       stack: ["TypeScript", "Effect"],
       links: [
         { label: "query-state", href: "https://github.com/matheuspuel/query-state" },

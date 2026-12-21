@@ -38,7 +38,9 @@ bun run check      # astro check + tsc
 The résumé is not a file in the repo: `bun run build` (and so every deploy) renders `/resume` from
 `src/data/profile.ts` and prints it to `dist/matheus-puel-resume.pdf`, linked from the hero and contact
 buttons. To change it, edit `profile.ts` and preview live at http://localhost:4321/resume with `bun run dev`.
-Resume-only tweaks go in `profile.resume` (summary, which projects) and `resumeHighlights` on a job.
+Resume-only tweaks go in `profile.resume` (summary, which projects), `resumeHighlights` on a job and
+`resumeLine` on a project. Keep it to one page: the detail belongs in the site's case studies, which the
+résumé links to.
 
 Link preview images are rendered on each build too, all square because WhatsApp crops previews to a
 square: the homepage's `/og.png` (1200×1200, from `src/pages/og/site.astro`, preview at
