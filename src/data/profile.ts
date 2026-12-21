@@ -274,7 +274,7 @@ export const profile = {
       description:
         "Offline-first field sales app for Maroma Sorvetes, an ice cream maker, which I developed alone for three years. Reps follow their routes, take orders priced by each customer's price table with taxes and stock, collect bills, scan and photograph freezers, sign up customers and prospects, and chat with headquarters. A declarative sync engine keeps 32 entities in SQLite up to date over the ERP's SOAP services. Migrated from JavaScript on React Native 0.59 to TypeScript on Expo, with over-the-air updates.",
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
-      links: [],
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
       page: "/projects/toth-rep",
       screenshots: [
         { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
