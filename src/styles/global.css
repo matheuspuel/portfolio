@@ -54,6 +54,7 @@
 }
 
 html {
+  /* Base.astro turns this off while a page opens at #section, so arriving from another page jumps there. */
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;

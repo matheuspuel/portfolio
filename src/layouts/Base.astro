@@ -8,12 +8,15 @@ interface Props {
   description?: string;
   /** Open Graph image: site path and size; defaults to the site-wide square /og.png. */
   image?: { src: string; width: number; height: number };
+  /** Open Graph type: "article" for a case study; defaults to "profile". */
+  ogType?: "profile" | "article";
 }
 
 const {
   title = `${profile.name} — ${profile.role}`,
   description = `${profile.name}, ${profile.role}. ${profile.tagline}`,
   image = siteOgImage,
+  ogType = "profile",
 } = Astro.props;
 
 const site = Astro.site?.origin;
@@ -66,9 +69,17 @@ const jsonLd = {
         const t = localStorage.getItem("theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch {}
+      // Opening a page at #section (from another page, or a reload): jump straight there
+      // instead of smooth-scrolling the whole page. Clicks within the page stay smooth.
+      // Not done in CSS with html:focus-within: Chromium clears the link's focus before scrolling.
+      if (location.hash) {
+        const html = document.documentElement;
+        html.style.scrollBehavior = "auto";
+        addEventListener("load", () => setTimeout(() => html.style.removeProperty("scroll-behavior")), { once: true });
+      }
     </script>
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
