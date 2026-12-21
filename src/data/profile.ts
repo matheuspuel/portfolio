@@ -173,7 +173,7 @@ export const profile = {
         "Migrated Broker Partner's legacy MySQL data, photos included, to a redesigned PostgreSQL schema with a migration program written in Effect.",
         "Sole developer of Toth Rep, the offline-first field sales app of Maroma Sorvetes, for three years: moved it from JavaScript on React Native 0.59 to TypeScript on Expo, and replaced per-table sync code with a declarative engine for 32 entities.",
         "Built Toth ERP Mobile alone, the Toth ERP's barcode app for the factory floor, whose scans are saved on the device and resent when the network drops.",
-        "Shipped small releases about twice a day, mostly as over-the-air updates, in close loop with a domain expert, leading to very satisfied customers.",
+        "Shipped small releases about twice a day, mostly as over-the-air updates, in close loop with a domain expert.",
       ],
       resumeHighlights: [
         "Built Toth WMS alone (520 of 526 commits), a warehouse app for Android handheld scanners from receiving to truck loading, where many devices pick one shipment without overlap.",
