@@ -54,9 +54,6 @@ const contacts = [
       <section>
         <h2>Summary</h2>
         <p>{summary}</p>
-        <p class="case-studies">
-          Detailed case studies at <a href={SITE_URL}>{site.host}</a>
-        </p>
       </section>
 
       <section>
@@ -84,24 +81,10 @@ const contacts = [
         }
       </section>
 
-      <section>
-        <h2>Skills</h2>
-        <dl class="skills">
-          {
-            skills.map((g) => (
-              <>
-                <dt>{g.name}</dt>
-                <dd>{g.items.join(", ")}</dd>
-              </>
-            ))
-          }
-        </dl>
-      </section>
-
       {
         projects.length > 0 && (
           <section>
-            <h2>Projects</h2>
+            <h2>Other projects</h2>
             {projects.map((p) => (
               <p class="project">
                 <strong>{p.name}</strong>
@@ -119,9 +102,26 @@ const contacts = [
                 )}
               </p>
             ))}
+            <p class="case-studies">
+              For detailed information about each project, check <a href={SITE_URL}>{site.host}</a>
+            </p>
           </section>
         )
       }
+
+      <section>
+        <h2>Skills</h2>
+        <dl class="skills">
+          {
+            skills.map((g) => (
+              <>
+                <dt>{g.name}</dt>
+                <dd>{g.items.join(", ")}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </section>
 
       <div class="columns">
         <section>
