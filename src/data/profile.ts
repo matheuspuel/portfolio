@@ -235,7 +235,7 @@ export const profile = {
         { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
       ],
       page: "/projects/teams-generator",
-      cover: 3,
+      cover: 2,
       screenshots: [
         { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
         { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
@@ -305,7 +305,6 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
       links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
       page: "/projects/toth-rep",
-      cover: 3,
       screenshots: [
         { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
         { src: "/projects/toth-rep/menu.webp", alt: "Navigation menu", width: 600, height: 1290 },
