@@ -190,7 +190,7 @@ export const profile = {
       description:
         "Offline-first Android app for interstate bus trips in Brazil: drivers board passengers by scanning their electronic tickets, report events and track the bus in the background, with or without signal. Every action waits in a persistent queue and syncs in order when the connection returns, and a Rust and Deno backend over NATS reports each trip to ANTT, the national transport regulator. Written with Effect, with an admin dashboard on React Native Web that maps each trip's GPS track, and OpenTelemetry traces that follow a boarding from the phone to the regulator.",
       stack: ["React Native", "Expo", "Effect", "React Native Web", "Rust", "NATS", "OpenTelemetry", "Vitest"],
-      links: [],
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=monitriip.automa.pro" }],
       page: "/projects/automa-monitriip",
       screenshots: [
         { src: "/projects/automa-monitriip/login.webp", alt: "Driver login", width: 600, height: 1300 },

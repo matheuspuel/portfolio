@@ -176,6 +176,16 @@ const description =
         <ul class="facts" aria-label="Project facts">
           {facts.map((f) => <li>{f}</li>)}
         </ul>
+        <div class="cta">
+          {
+            project.links.map((l) => (
+              <a class="btn btn-primary" href={l.href} target="_blank" rel="noopener">
+                Get it on {l.label}
+                <Icon name="external" size={16} />
+              </a>
+            ))
+          }
+        </div>
         <ul class="tags small project-stack" aria-label="Technologies">
           {project.stack.map((s) => <li>{s}</li>)}
         </ul>
