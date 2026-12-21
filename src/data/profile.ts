@@ -108,7 +108,7 @@ export const profile = {
   location: "Santa Catarina, Brazil",
   // Seniority and hiring logistics, shown up front in the hero.
   facts: [
-    "6+ years in production",
+    "7+ years in production",
     "Santa Catarina, Brazil (UTC−3)",
     "Overlaps US East hours",
     "Remote, as contractor or employee",
