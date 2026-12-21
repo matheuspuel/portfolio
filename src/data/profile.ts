@@ -88,6 +88,8 @@ export interface ResumeOverrides {
   summary?: string;
   /** Project names to include, one line each, in order; defaults to all projects. */
   projects?: string[];
+  /** Skill groups, each meant to fit on one line; defaults to the preferred stack plus `otherSkills`. */
+  skills?: SkillGroup[];
 }
 
 export interface SpokenLanguage {
@@ -125,6 +127,25 @@ export const profile = {
       "I build type-safe, full stack products with TypeScript, Effect and React Native — from offline-first mobile apps to observable, production-grade backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
     // The work projects are already in the Experience bullets; the site's case studies hold the detail.
     projects: ["Teams Generator", "Open source"],
+    // The site's preferred stack spread over these groups, keeping only the most relevant items.
+    skills: [
+      {
+        name: "Backend & data",
+        items: ["TypeScript", "Effect", "Node.js", "Bun", "Rust", "PostgreSQL", "Prisma", "Drizzle ORM", "SQL"],
+      },
+      {
+        name: "Frontend & mobile",
+        items: ["React", "React Native", "Expo", "Vite", "Tailwind CSS", "Next.js", "TanStack Query"],
+      },
+      {
+        name: "Testing & ops",
+        items: ["Vitest", "Playwright", "Testing Library", "OpenTelemetry", "Docker", "Cloudflare", "Alchemy"],
+      },
+      {
+        name: "Practices",
+        items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first"],
+      },
+    ],
   } satisfies ResumeOverrides as ResumeOverrides,
 
   about: [

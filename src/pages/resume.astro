@@ -16,7 +16,7 @@ const projects = profile.resume.projects
       return p;
     })
   : profile.projects;
-const skills = [
+const skills = profile.resume.skills ?? [
   { name: "Core", items: profile.preferredStack.map((s) => s.name) },
   ...profile.otherSkills,
 ];
