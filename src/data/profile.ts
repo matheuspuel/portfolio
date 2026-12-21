@@ -222,7 +222,7 @@ export const profile = {
       logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
       tagline: "50K+ downloads",
       description:
-        "My own app, built and released solo since 2022, that splits players into teams balanced by position and skill rating, for any sport. Local-first React Native + Expo app written with Effect.",
+        "My own app, built and released solo since 2022, with 50K+ downloads on Google Play and the App Store. It splits players into teams balanced by position and skill rating, for any sport. Local-first React Native + Expo app written with Effect.",
       resumeDescription:
         "My own app, built and released solo since 2022, that splits players into teams balanced by position and skill rating, using a local search that swaps players between teams until no swap improves the balance. Soccer, futsal, volleyball, basketball or custom sports, multiple groups, results shared as text, and groups moved between phones as versioned files. Local-first React Native + Expo app written with Effect, with stored data migrated across versions and property-based tests for the generator; light and dark modes, English and Portuguese.",
       stack: ["React Native", "Expo", "TypeScript", "Effect", "fast-check"],
