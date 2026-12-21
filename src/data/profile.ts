@@ -124,7 +124,7 @@ export const profile = {
   resume: {
     // Leads with the Effect contributions: they're the least common credential here.
     summary:
-      "I build type-safe, full stack products with TypeScript, Effect and React Native, from offline-first mobile apps to observable backends. Contributor to Effect itself, with 11 merged pull requests.",
+      "I build type-safe, full stack products with TypeScript, Effect and React Native, from offline-first mobile apps to observable backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
     // The work projects are already in the Experience bullets; the site's case studies hold the detail.
     projects: ["Teams Generator", "Open source"],
     // The site's preferred stack spread over these groups, keeping only the most relevant items.
