@@ -18,7 +18,9 @@ const {
 const site = Astro.site?.origin;
 const isProduction = site === SITE_URL;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
-const ogImage = new URL(image, SITE_URL).href;
+// Absolute URL on the site being built, not production: a preview's share
+// images only exist on the preview until it is merged and deployed.
+const ogImage = new URL(image, site ?? SITE_URL).href;
 
 const jsonLd = {
   "@context": "https://schema.org",
