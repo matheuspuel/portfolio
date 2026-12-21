@@ -1,0 +1,332 @@
+---
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Screenshots from "../../components/Screenshots.astro";
+import Section from "../../components/Section.astro";
+import Base from "../../layouts/Base.astro";
+import { profile } from "../../data/profile";
+
+const project = profile.projects.find((p) => p.name === "Toth Rep")!;
+
+const facts = ["Feb 2021 – Feb 2024", "Sole developer and maintainer", "500+ commits", "Android, on Google Play"];
+
+const features = [
+  {
+    title: "Routes and visits",
+    text: "Each rep has routes of customers, listed in the order they will be visited, colored by visit status and also shown as pins on a map. The rep can reorder a route and see each customer's contacts, last order, opening hours and balance; a last order older than 30 days stands out in red.",
+  },
+  {
+    title: "Orders with real prices",
+    text: "On a visit the rep builds up to three orders at once: the sale itself and two kinds of bonus products. Every product is priced from the customer's special, own or default price table, with Brazil's tax substitution (ST) and federal excise tax (IPI) added, and the app won't add an item without a price or beyond the stock on hand. Totals, the customer's credit limit and the payment plan update as the order grows.",
+  },
+  {
+    title: "Proof of every visit",
+    text: "A visit needs a photo of the organized freezer, and photos of the storefront and the inside of the shop for customers that have none on file. Photos carry the phone's location. The rep scans or types each of the customer's freezers, records cleaning, promotions, occurrences and competitor products, and collects overdue bills or explains why they were not paid.",
+  },
+  {
+    title: "New customers and prospects",
+    text: "Sign up a new customer in steps, as a company or a person: registration data checked against the rules of Brazil's individual and company tax IDs (CPF and CNPJ), addresses, contacts, partners with their own documents, freezers and payment preferences, with photos of each document. Headquarters approves or rejects them, and rejected ones come back with the reason. Prospects get their own visits, with the contact's name, samples left and notes.",
+  },
+  {
+    title: "Chat with headquarters",
+    text: "Each customer has its own conversations with the office, such as asking for a higher credit limit. Messages are written offline, sent on the next connection and marked as read on both sides, and the home screen lists the unread ones.",
+  },
+  {
+    title: "Targets, schedule and manual",
+    text: "The home screen shows the rep's sales targets for the period by product line, and what share of the route's customers bought each line. A weekly schedule lists the activities headquarters planned, which the rep answers from the app, and a sales manual from marketing is always at hand.",
+  },
+];
+
+const syncSteps = [
+  {
+    title: "Ask for what changed",
+    text: "For each entity the app sends the ID and version of every row it holds. The server answers only with rows that are new or have a newer version, plus a list of rows to delete.",
+  },
+  {
+    title: "Apply it locally",
+    text: "New rows are created, changed rows replaced and deleted ones removed in the phone's SQLite database. Small, volatile tables such as stock and credit analysis are simply erased and downloaded again.",
+  },
+  {
+    title: "Reconcile local records",
+    text: "Customers and prospects created on the phone have no server ID yet. When the server sends them back, they are matched by their state tax registration or tax ID, keeping the local ID and the rep's photos, and a rejection reason marks them as refused.",
+  },
+  {
+    title: "Send yesterday's work",
+    text: "Visits left open from previous days are completed and sent in order, each passing the same checks as a visit sent by hand. If one fails, the app opens that visit so the rep can fix it.",
+  },
+];
+
+const architecture = [
+  {
+    layer: "Screens",
+    nodes: [
+      { name: "React Navigation", detail: "Drawer for the main areas, typed stack routes for visits, orders, freezers, sign-up steps and chat" },
+      { name: "NativeBase UI", detail: "Forms with masked inputs for documents, phones and money, calendars, maps and swipeable lists" },
+    ],
+  },
+  {
+    layer: "State and rules",
+    nodes: [
+      { name: "Redux Toolkit", detail: "Slices for the visit in progress, orders, chat, sign-up forms and the device, with thunks for every workflow" },
+      { name: "Business rules", detail: "Payment plans and which records to show written as small fp-ts predicates, covered by property-based tests" },
+    ],
+  },
+  {
+    layer: "Data",
+    nodes: [
+      { name: "SQLite", detail: "A small typed layer over expo-sqlite: one table per entity, indexed columns plus the row as JSON, with Prisma-like findMany, upsertMany and deleteMany" },
+      { name: "Sync engine", detail: "32 entities declared once with their table and API, each synced by version" },
+    ],
+  },
+  {
+    layer: "Server",
+    nodes: [
+      { name: "ERP SOAP services", detail: "XML envelopes with Base64 payloads, parsed and checked before reaching the database" },
+      { name: "Device authorization", detail: "Each phone is approved in the company's systems before it can sign in" },
+    ],
+  },
+];
+
+const engineering = [
+  {
+    title: "From JavaScript to TypeScript, one file at a time",
+    text: "I inherited 117 JavaScript files and no types. I converted them gradually alongside feature work, starting with the screens I was already changing, until the last one went in May 2022. Server responses got their own types, with the raw field names documented next to the app's, and later Effect Schemas that decode them and drop invalid rows instead of crashing the sync.",
+  },
+  {
+    title: "From bare React Native 0.59 to Expo",
+    text: "The app ran on a React Native version from 2019 that was getting hard to build. In January 2022 I moved it to Expo, then kept it current, from SDK 44 to 49. Expo brought development, preview, staging and production variants that install side by side, and EAS builds that go to Google Play on their own.",
+  },
+  {
+    title: "Fixes on the same day",
+    text: "Most releases are over-the-air updates: the app checks for one every five minutes, downloads it in the background and asks the rep to restart, or reminds them half an hour later. A runtime version separates updates that need a new APK from those that don't, and the release process is written down in the repository.",
+  },
+  {
+    title: "A declarative sync",
+    text: "Syncing started as one hand-written function per table. I replaced them with a single engine where each entity is declared with its label, table and API, and whether it syncs by version or is downloaded in full. It cut the sync code by over a third, and the same list drives the sync screen's progress and a debug screen that browses every table on the phone.",
+  },
+  {
+    title: "Payment rules with property-based tests",
+    text: "Which payment plans a customer may choose depends on their default plan and the order total: cash only for cash customers, terms no longer than the default, and an average installment of at least R$300 (Brazilian reais). I wrote these rules as small fp-ts predicates and tested them with Jest and fast-check, feeding them random plans and totals.",
+  },
+  {
+    title: "Checks before anything leaves the phone",
+    text: "A visit is only sent with the required photos, an order or a reason for not ordering, every freezer accounted for or explained, a note on unpaid overdue bills and an allowed payment plan. Then the server connection is tested, with a clear message for no internet, timeouts or an unregistered device, and the three orders and the visit are sent in order, so a failure never leaves half a visit on the server.",
+  },
+  {
+    title: "Photos that fit a mobile connection",
+    text: "Photos are downscaled to at most 1280×960 pixels by area, so portrait and landscape shots get the same budget, and re-encoded as JPEG before they are Base64-encoded into the XML. Images are processed one at a time to keep memory in check on low-end phones.",
+  },
+  {
+    title: "Working hours",
+    text: "The app follows the rep's working hours from the ERP and locks itself outside them, scheduling the next check for the exact moment the shift starts or ends. Reps can adjust the day's hours once, and the app blocks itself entirely if the local database fails, instead of risking lost orders.",
+  },
+];
+
+const history = [
+  { date: "Dec 2018", text: "The app is started by the SCL team, in JavaScript on React Native." },
+  { date: "Feb 2021", text: "I take over as the only developer. Working-hours lock, a weekly schedule synced with the server, promotions on visits and photos of freezers with their location." },
+  { date: "Nov 2021", text: "Customer sign-up with multiple partners and document photos. Chat rebuilt, and Redux moved to Redux Toolkit." },
+  { date: "Jan 2022", text: "Moved from bare React Native 0.59 to Expo, with over-the-air updates and a preview variant for testing." },
+  { date: "Feb 2022", text: "The declarative sync engine, and the start of prospecting." },
+  { date: "May 2022", text: "The last JavaScript file converted to TypeScript." },
+  { date: "Sep 2022", text: "Version 2.0: prospect visits, sign-up and history." },
+  { date: "2023", text: "Payment plan rules with property-based tests, customer credit analysis, storefront and interior photos on visits, and open visits sent during the sync." },
+  { date: "Oct 2023", text: "Version 3.0 on Expo SDK 49 with EAS Update." },
+  { date: "Feb 2024", text: "Server data decoded with Effect Schema, and the app handed over with its release process documented." },
+];
+
+const stackGroups = [
+  { name: "App", items: ["React Native", "Expo", "TypeScript", "React Navigation", "NativeBase", "React Native Maps"] },
+  { name: "State and data", items: ["Redux Toolkit", "expo-sqlite", "fp-ts", "Effect Schema", "date-fns", "lodash"] },
+  { name: "Device", items: ["expo-camera", "expo-barcode-scanner", "expo-image-manipulator", "expo-location", "expo-file-system"] },
+  { name: "Integration and releases", items: ["SOAP / XML", "Jest", "fast-check", "EAS Build", "EAS Update", "Google Play"] },
+];
+
+const title = `Toth Rep — ${profile.name}`;
+const description =
+  "Case study of Toth Rep, an offline-first React Native app for the sales representatives of Maroma Sorvetes, migrated from JavaScript to TypeScript and Expo.";
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class="card-logo project-logo" aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline} · Case study</p>
+            <h1>{project.name}</h1>
+          </div>
+        </div>
+        <p class="lead">
+          The app the sales reps of Maroma Sorvetes, an ice cream maker in southern Brazil, carry from shop to shop: their
+          route, their orders, their customers and their targets, working with or without signal. I took it over in 2021
+          and was its only developer for three years, moving it to TypeScript and Expo while shipping what the sales team
+          asked for.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="cta">
+          {
+            project.links.map((l) => (
+              <a class="btn btn-primary" href={l.href} target="_blank" rel="noopener">
+                Get it on {l.label}
+                <Icon name="external" size={16} />
+              </a>
+            ))
+          }
+        </div>
+        <ul class="tags small project-stack" aria-label="Technologies">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </header>
+
+      <Section id="screenshots" eyebrow="01" title="Screenshots">
+        {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
+      </Section>
+
+      <Section id="product" eyebrow="02" title="The app">
+        <div class="prose">
+          <p>
+            Maroma's reps visit grocery stores, bakeries and snack bars that sell its ice cream from Maroma freezers. On
+            each visit they take the order, check the freezers, collect what the shop owes and report back to the office,
+            often in places with weak or no mobile signal.
+          </p>
+          <p>
+            Toth Rep keeps everything a rep needs on the phone: customers, products, price tables, stock, bills, targets
+            and messages. The rep syncs at the start of the day, works offline, and sends each visit when there is a
+            connection, straight into the company's ERP.
+          </p>
+        </div>
+        <ul class="feature-grid">
+          {
+            features.map((s) => (
+              <li class="feature">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="sync" eyebrow="03" title="How the sync works">
+        <p class="section-intro muted">
+          A full sync brings 32 kinds of records to the phone, from customers and price tables to bills and messages,
+          without downloading everything every day.
+        </p>
+        <ol class="steps">
+          {
+            syncSteps.map((s, i) => (
+              <li class="step">
+                <span class="step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="architecture" eyebrow="04" title="Architecture">
+        <p class="section-intro muted">
+          An offline-first React Native app whose source of truth on the road is a local SQLite database, talking to the
+          ERP through its SOAP web services.
+        </p>
+        <div class="arch" role="list" aria-label="App layers">
+          {
+            architecture.map((row) => (
+              <div class="arch-row" role="listitem">
+                <h3 class="arch-layer">{row.layer}</h3>
+                <ul class="arch-nodes">
+                  {row.nodes.map((n) => (
+                    <li class="arch-node">
+                      <strong>{n.name}</strong>
+                      <span>{n.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+        <ul class="feature-grid">
+          {
+            engineering.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="history" eyebrow="06" title="Three years as its maintainer">
+        <p class="section-intro muted">
+          A legacy JavaScript app turned into a typed, up-to-date Expo app, without pausing the features the sales team
+          relied on.
+        </p>
+        <ol class="steps">
+          {
+            history.map((h) => (
+              <li class="step">
+                <span class="step-num history-date">{h.date}</span>
+                <div>
+                  <p>{h.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="stack" eyebrow="07" title="Stack">
+        <div class="other-skills">
+          {
+            stackGroups.map((g) => (
+              <div>
+                <h4>{g.name}</h4>
+                <ul class="tags small">
+                  {g.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Have a legacy app that needs a steady hand, or a field app to build?</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/#projects">See other projects</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>

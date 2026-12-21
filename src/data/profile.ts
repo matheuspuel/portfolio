@@ -150,9 +150,9 @@ export const profile = {
         "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
         "Built Broker Partner nearly single-handedly, a real estate app for an agency's partner realtors (React Native on Android and iOS, English and Portuguese): listings, a sales funnel and e-signed sales authorizations, with a Node.js + Effect backend sharing typed routes and schemas with the app.",
         "Migrated Broker Partner's legacy data from MySQL to a redesigned PostgreSQL schema, photos included, for better organization and performance.",
-        "Maintained Toth Rep Maroma, the sales representatives' app for Maroma Sorvetes, and gradually migrated it from JavaScript to TypeScript.",
+        "Sole developer of Toth Rep, the field sales app of Maroma Sorvetes, for three years: migrated it from JavaScript on React Native 0.59 to TypeScript on Expo, and built its declarative sync engine.",
       ],
-      stack: ["TypeScript", "React Native", "Expo", "Effect", "Node.js", "Express", "PostgreSQL", "MySQL", "Domain-Driven Design"],
+      stack: ["TypeScript", "React Native", "Expo", "Effect", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "Domain-Driven Design"],
     },
   ] satisfies Experience[] as Experience[],
 
@@ -190,7 +190,7 @@ export const profile = {
       description:
         "Offline-first Android app for interstate bus trips in Brazil: drivers board passengers by scanning their electronic tickets, report events and track the bus in the background, with or without signal. Every action waits in a persistent queue and syncs in order when the connection returns, and a Rust and Deno backend over NATS reports each trip to ANTT, the national transport regulator. Written with Effect, with an admin dashboard on React Native Web that maps each trip's GPS track, and OpenTelemetry traces that follow a boarding from the phone to the regulator.",
       stack: ["React Native", "Expo", "Effect", "React Native Web", "Rust", "NATS", "OpenTelemetry", "Vitest"],
-      links: [],
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=monitriip.automa.pro" }],
       page: "/projects/automa-monitriip",
       screenshots: [
         { src: "/projects/automa-monitriip/login.webp", alt: "Driver login", width: 600, height: 1300 },
@@ -272,9 +272,10 @@ export const profile = {
       logo: { src: "/projects/toth-rep.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
       description:
-        "Sales representatives' app for Maroma Sorvetes, an ice cream maker. Reps follow their route of customers, take orders with taxes and credit limits, photograph freezers and storefronts on each visit, sign up new customers, chat with headquarters about each customer and track their sales targets. Works offline on the road and syncs with the company's system when back online. I maintained it and gradually migrated it from JavaScript to TypeScript.",
-      stack: ["React Native", "TypeScript", "JavaScript"],
-      links: [],
+        "Offline-first field sales app for Maroma Sorvetes, an ice cream maker, which I developed alone for three years. Reps follow their routes, take orders priced by each customer's price table with taxes and stock, collect bills, scan and photograph freezers, sign up customers and prospects, and chat with headquarters. A declarative sync engine keeps 32 entities in SQLite up to date over the ERP's SOAP services. Migrated from JavaScript on React Native 0.59 to TypeScript on Expo, with over-the-air updates.",
+      stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
+      page: "/projects/toth-rep",
       screenshots: [
         { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
         { src: "/projects/toth-rep/menu.webp", alt: "Navigation menu", width: 600, height: 1290 },
