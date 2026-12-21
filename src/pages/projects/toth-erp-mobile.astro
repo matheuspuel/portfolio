@@ -1,0 +1,313 @@
+---
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Screenshots from "../../components/Screenshots.astro";
+import Section from "../../components/Section.astro";
+import Base from "../../layouts/Base.astro";
+import { profile } from "../../data/profile";
+
+const project = profile.projects.find((p) => p.name === "Toth ERP Mobile")!;
+
+const facts = ["2021 – 2023", "Sole developer", "Android terminals on the factory floor", "Portuguese"];
+
+const features = [
+  {
+    title: "Production records",
+    text: "The operator picks the sector, and the shift and operator when the company tracks them, then scans each finished box. The ERP answers with the quantity, the shipment and the production order, and the sector's total for the day updates on screen. Tapping any record reprints that box's label, and a sector tab switches sectors without leaving the camera.",
+  },
+  {
+    title: "Stock count",
+    text: "Scan every item on the shelves and each code is recorded against the stock count in the ERP, with the same history of successes, errors and codes still waiting to be sent.",
+  },
+  {
+    title: "Volume receiving",
+    text: "Choose the storage location once, then scan the volumes as they arrive. Each one is entered into that location, and the screen keeps count of how many succeeded and failed.",
+  },
+  {
+    title: "Volume transfer",
+    text: "Pick a transfer type, such as finished goods to shipping, which the ERP defines with its source and destination locations and stock movements. Each scanned volume is moved, and types that check stock refuse a volume the source doesn't have.",
+  },
+];
+
+const flow = [
+  {
+    title: "Register the terminal",
+    text: "Each device gets a QR code holding its device ID and the address of the company's Toth server. The app reads it, signs in as that device and receives a token. There is no user name or password to type on a shared terminal, and revoking the device in the ERP sends it back to this screen.",
+  },
+  {
+    title: "Load the company's setup",
+    text: "The app downloads the device's configuration: sectors, shifts and operators, storage locations and transfer types. Each operation only appears on the menu when the company has it configured, so the same build serves every customer.",
+  },
+  {
+    title: "Scan",
+    text: "Whatever the reader, every code goes through one scanner component: it beeps, ignores the same code read again within five seconds, keeps only the digits and adds the check digit separator the ERP expects. The record shows up in the history immediately, with a spinner until the server answers.",
+  },
+  {
+    title: "Get an answer, or wait for one",
+    text: "A success shows the quantity and order, and a refusal shows the ERP's own message, like a code already recorded or not enough stock. If the server can't be reached the record waits, marked with a clock, and is sent again as soon as the connection returns.",
+  },
+];
+
+const architecture = [
+  {
+    layer: "Screens",
+    nodes: [
+      { name: "React Navigation", detail: "A typed stack per feature: options, then the scanning screen" },
+      { name: "NativeBase", detail: "Themed components, gradients and icons, laid out for phones and scanning terminals" },
+      { name: "Scanner", detail: "One component for the camera, external and built-in readers and typed input" },
+    ],
+  },
+  {
+    layer: "State",
+    nodes: [
+      { name: "Redux Toolkit", detail: "One slice per feature for its configuration, choices and records" },
+      { name: "Record lifecycle", detail: "Each scan is pending, waiting or answered, kept in order with the server's result" },
+      { name: "Connectivity", detail: "NetInfo and a server health check decide when waiting records are sent" },
+    ],
+  },
+  {
+    layer: "Services",
+    nodes: [
+      { name: "RTK Query", detail: "Endpoints defined per feature and combined into one typed API, with the token and server address added to every request" },
+      { name: "io-ts decoders", detail: "Every response decoded into a typed result or a readable error" },
+    ],
+  },
+  {
+    layer: "Device and ERP",
+    nodes: [
+      { name: "AsyncStorage", detail: "Settings, the session and the day's records, read back through decoders, with migrations" },
+      { name: "Toth ERP", detail: "The company's own server, at the address read from the QR code" },
+      { name: "Expo updates", detail: "Over-the-air releases per channel for production, staging and preview" },
+    ],
+  },
+];
+
+const engineering = [
+  {
+    title: "Nothing is lost when the network drops",
+    text: "Factory Wi-Fi comes and goes, so every scan is stored with its state and saved on the device. The app checks the server every minute while it's reachable and every five seconds while it isn't, giving each check fifteen seconds. When it comes back, every waiting record is sent again. A record that was in flight when the app closed is treated as waiting on the next start, and the history keeps everything unfinished plus the last 50 answered records, dropping answered records from earlier days.",
+  },
+  {
+    title: "No double counting",
+    text: "A barcode that is still being processed for the same sector is not sent twice: the second scan is recorded straight away as an error saying the code is already in progress. The scanner also drops repeated reads of a code still in front of the camera, so holding a box under the reader doesn't record it again.",
+  },
+  {
+    title: "Four kinds of reader",
+    text: "The phone's camera reads Code 128 and EAN barcodes, pausing when the screen loses focus or the app goes to the background. External readers that type like a keyboard go into a hidden field that never shows the keyboard and keeps its focus. Terminals with a built-in reader feed a hidden input too, and a numeric field lets anyone type a code by hand. The choice is a setting, next to keeping the screen awake during a shift.",
+  },
+  {
+    title: "Typed at every boundary",
+    text: "Written with fp-ts and io-ts. Responses from the ERP, which mixes error objects, arrays and 'S' and 'N' for booleans, are decoded into Either values: the ERP's error message on one side, typed data on the other, and 'unexpected server response' when the shape is wrong. Missing values are Options, IDs are branded integers and barcodes are non-empty strings, so a malformed answer can't reach a screen.",
+  },
+  {
+    title: "Saved, typed and migrated",
+    text: "Each persisted value has a key and a decoder, so data from storage is checked just like data from the network. State is written a second after the last change, and only the slices that changed. A storage version runs migrations on startup, such as turning the old built-in scanner switch into the four reader types.",
+  },
+  {
+    title: "Server-driven features",
+    text: "The menu is built from the device configuration: production records and stock counts appear for companies with factory sectors, receiving with storage locations and transfers with transfer types. Turning a feature on for a customer is a change in the ERP, not a new build.",
+  },
+  {
+    title: "Feature folders",
+    text: "Each operation lives in its own folder with its API endpoints, domain types and decoders, Redux slices, storage and screens. A helper combines the endpoints of every feature into one RTK Query API while keeping each endpoint's types, and authorization errors from any of them revoke the session in one place.",
+  },
+  {
+    title: "Over-the-air releases",
+    text: "Four app variants, development, preview, staging and production, each with its own package name, name and icon, install side by side. Most releases are over-the-air updates on a release channel: the app looks for one every five minutes and offers to restart now or later, and bumping the version publishes to production automatically.",
+  },
+];
+
+const history = [
+  { date: "Nov 2021", text: "First commit: production records by barcode, the beep and the offline queue in the first week." },
+  { date: "Dec 2021", text: "Terminal registration by QR code, the server address read from it, and server reachability checks." },
+  { date: "Jan 2022", text: "Built-in scanners, over-the-air updates and EAS builds for Android terminals." },
+  { date: "Feb – Mar 2022", text: "Label reprinting, revoked devices, the store persisted on the device and the move to RTK Query." },
+  { date: "Jun 2022", text: "Version 1.1: the code split into features, volume receiving and transfer, and every response decoded." },
+  { date: "Oct 2022", text: "Sector buttons on the scanning screen and faster history lists." },
+  { date: "Dec 2022", text: "Version 1.2: Expo SDK 47, external scanners and stock counts." },
+  { date: "Mar 2023", text: "Version 1.2.5, the latest of more than 20 releases." },
+];
+
+const stackGroups = [
+  { name: "App", items: ["React Native", "Expo", "TypeScript", "React Navigation", "NativeBase"] },
+  { name: "State and data", items: ["Redux Toolkit", "RTK Query", "fp-ts", "io-ts", "AsyncStorage", "NetInfo"] },
+  { name: "Native modules", items: ["expo-barcode-scanner", "expo-camera", "expo-av", "expo-keep-awake", "expo-updates"] },
+  { name: "Releases", items: ["EAS Build", "Expo release channels", "ESLint", "Prettier"] },
+];
+
+const title = `Toth ERP Mobile — ${profile.name}`;
+const description =
+  "Case study of Toth ERP Mobile, a React Native app for the factory floor that records production, stock counts and volume movements by barcode, and keeps working when the network drops.";
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class="card-logo project-logo" aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline} · Case study</p>
+            <h1>{project.name}</h1>
+          </div>
+        </div>
+        <p class="lead">
+          The factory floor's window into the Toth ERP. Operators scan barcodes on Android phones and scanning terminals to
+          record production, count stock and move volumes between locations, and every scan reaches the ERP even when the
+          Wi-Fi doesn't.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <ul class="tags small project-stack" aria-label="Technologies">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </header>
+
+      <Section id="screenshots" eyebrow="01" title="Screenshots">
+        {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
+      </Section>
+
+      <Section id="product" eyebrow="02" title="The app">
+        <div class="prose">
+          <p>
+            Toth is SCL Engenharia de Software's ERP for manufacturers. Its desktop screens live in the office,
+            but production happens on the floor, where nobody stops to type into a computer. Toth ERP Mobile puts the
+            floor's routine on a scanner: each box that leaves a sector, each volume that arrives or moves, and each item
+            in a stock count is one scan.
+          </p>
+          <p>
+            Each company runs the ERP on its own server, and the app talks to it directly. The
+            same build serves every customer and shows only the operations that company has set up.
+          </p>
+        </div>
+        <ul class="feature-grid">
+          {
+            features.map((s) => (
+              <li class="feature">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="flow" eyebrow="03" title="From QR code to recorded scan">
+        <p class="section-intro muted">
+          Terminals are shared by whoever is on shift, so setup happens once per device and each scan takes no more than
+          pointing the reader.
+        </p>
+        <ol class="steps">
+          {
+            flow.map((s, i) => (
+              <li class="step">
+                <span class="step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="architecture" eyebrow="04" title="Architecture">
+        <p class="section-intro muted">
+          An Expo app over the ERP's existing services. The domain, the decoders and the record lifecycle are plain
+          TypeScript, with React Native at the edges.
+        </p>
+        <div class="arch" role="list" aria-label="App layers">
+          {
+            architecture.map((row) => (
+              <div class="arch-row" role="listitem">
+                <h3 class="arch-layer">{row.layer}</h3>
+                <ul class="arch-nodes">
+                  {row.nodes.map((n) => (
+                    <li class="arch-node">
+                      <strong>{n.name}</strong>
+                      <span>{n.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+        <ul class="feature-grid">
+          {
+            engineering.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="history" eyebrow="06" title="Releases">
+        <p class="section-intro muted">
+          Built alone from the first commit, and grown one operation at a time as customers asked for them.
+        </p>
+        <ol class="steps">
+          {
+            history.map((h) => (
+              <li class="step">
+                <span class="step-num history-date">{h.date}</span>
+                <div>
+                  <p>{h.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="stack" eyebrow="07" title="Stack">
+        <div class="other-skills">
+          {
+            stackGroups.map((g) => (
+              <div>
+                <h4>{g.name}</h4>
+                <ul class="tags small">
+                  {g.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Want to know more about how Toth ERP Mobile was built, or build something like it?</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/#projects">See other projects</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>

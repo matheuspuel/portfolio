@@ -147,12 +147,13 @@ export const profile = {
       end: "Jan 2024",
       highlights: [
         "Built Toth WMS, a warehouse management app for manufacturers and freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
+        "Built Toth ERP Mobile, the Toth ERP's barcode app for the factory floor, whose scans survive network drops.",
         "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
         "Built Broker Partner, a real estate app for realtors (React Native on Android and iOS, English and Portuguese) with a Node.js + Express backend in a monorepo.",
         "Migrated a legacy backend's data from MySQL to a redesigned PostgreSQL schema for better organization and performance.",
         "Maintained Toth Rep Maroma, the sales representatives' app for Maroma Sorvetes, and gradually migrated it from JavaScript to TypeScript.",
       ],
-      stack: ["TypeScript", "React Native", "Node.js", "Express", "PostgreSQL", "MySQL", "Domain-Driven Design"],
+      stack: ["TypeScript", "React Native", "Expo", "Redux Toolkit", "fp-ts", "Node.js", "Express", "PostgreSQL", "MySQL", "Domain-Driven Design"],
     },
   ] satisfies Experience[] as Experience[],
 
@@ -289,11 +290,11 @@ export const profile = {
       name: "Toth ERP Mobile",
       logo: { src: "/projects/toth-erp-mobile.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
-      // TODO: placeholder written from the screenshots; replace with real details.
       description:
-        "Factory floor companion to the Toth ERP. Operators scan barcodes to record production by sector and shift, count stock, receive volumes and transfer them between locations, with instant feedback on each scan, such as codes already recorded or not enough stock. Works with the camera, external or built-in scanners, and terminals are registered by scanning a QR code.",
-      stack: ["React Native", "TypeScript"],
+        "Factory floor app for the Toth ERP: operators scan barcodes to record production, count stock and receive or transfer volumes, with the ERP's answer on every scan. Scans are saved on the device and resent when the server is back, so a Wi-Fi drop loses nothing. Camera, external or built-in scanners; React Native + Expo with RTK Query, fp-ts and io-ts.",
+      stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "fp-ts", "io-ts"],
       links: [],
+      page: "/projects/toth-erp-mobile",
       screenshots: [
         { src: "/projects/toth-erp-mobile/terminal-registration.webp", alt: "Registering the terminal by scanning a QR code", width: 600, height: 1298 },
         { src: "/projects/toth-erp-mobile/menu.webp", alt: "Menu: production records, stock count, volume receiving and transfer, settings", width: 600, height: 1298 },
