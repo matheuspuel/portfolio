@@ -132,7 +132,7 @@ export const profile = {
   experience: [
     {
       company: "IKNOW 360",
-      role: "Full Stack Software Engineer (TypeScript + Rust)",
+      role: "Full Stack Software Engineer",
       start: "Feb 2024",
       highlights: [
         "Building Global SIM, a marketplace of virtual phone numbers: React + Tailwind front end in English and Portuguese, light and dark modes, integrated with payment processors, which I migrated from Next.js to React + Vite.",
@@ -145,7 +145,7 @@ export const profile = {
     },
     {
       company: "SCL Engenharia de Software",
-      role: "TypeScript Full Stack Software Engineer (Node.js + React Native)",
+      role: "Full Stack Software Engineer",
       start: "Jan 2020",
       end: "Jan 2024",
       highlights: [
