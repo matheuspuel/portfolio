@@ -8,8 +8,8 @@ interface Props {
   shots: NonNullable<Project["screenshots"]>;
   /** "card": one large cover screenshot and a link to the rest. "grid": captioned thumbnails that wrap (project pages). */
   layout?: "card" | "grid";
-  /** Card only: index of the screenshot to show. The default slot (the card's stack chips) goes
-   * beside a phone screenshot, or below a landscape one. */
+  /** Card only: index of the screenshot to show. The default slot (the card's description) goes
+   * to the left of a phone screenshot, or above a landscape one. */
   cover?: number;
 }
 const { name, shots, layout = "card", cover = 0 } = Astro.props;
@@ -22,6 +22,9 @@ const coverIndex = coverShot ? shots.indexOf(coverShot) : 0;
 <div class="shots" data-shots>
   {coverShot ? (
     <div class:list={["shot-cover", { "shot-cover-wide": coverShot.width >= coverShot.height }]}>
+      <div class="shot-cover-side">
+        <slot />
+      </div>
       <div class="shot-cover-main">
         <a href={coverShot.src} target="_blank" rel="noopener" data-shot={coverIndex} aria-label={`Open screenshot: ${coverShot.alt}`}>
           <img src={coverShot.src} width={coverShot.width} height={coverShot.height} alt="" loading="lazy" decoding="async" />
@@ -32,9 +35,6 @@ const coverIndex = coverShot ? shots.indexOf(coverShot) : 0;
             <Icon name="arrow" size={14} />
           </button>
         )}
-      </div>
-      <div class="shot-cover-side">
-        <slot />
       </div>
     </div>
   ) : (

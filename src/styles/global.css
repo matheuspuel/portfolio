@@ -829,11 +829,19 @@ ol {
   height: 4.5rem;
   width: auto;
 }
-/* Phone apps on cards: one large screenshot with "view all" below it, and the stack chips beside it. */
+/* Cards: one large screenshot with "view all" below it. A phone screenshot sits to the right
+   of the description; a landscape one goes below it at full width. The block grows so the
+   chips and links line up across cards in a row. */
+.card .shots {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
 .shot-cover {
+  flex: 1;
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  gap: 1.25rem;
 }
 .shot-cover-main {
   flex: none;
@@ -858,12 +866,13 @@ ol {
   width: auto;
 }
 .shot-cover-side {
+  flex: 1;
   min-width: 0;
 }
-/* Landscape screenshots take the card's full width, with the chips below. */
 .shot-cover-wide {
   flex-direction: column;
   align-items: stretch;
+  gap: 0.9rem;
 }
 .shot-cover-wide .shot-cover-main a {
   width: 100%;
