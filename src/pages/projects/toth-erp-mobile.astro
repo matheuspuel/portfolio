@@ -5,6 +5,7 @@ import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
 import Base from "../../layouts/Base.astro";
+import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
 
 const project = profile.projects.find((p) => p.name === "Toth ERP Mobile")!;
@@ -141,7 +142,7 @@ const description =
   "Case study of Toth ERP Mobile, a React Native app for the factory floor that records production, stock counts and volume movements by barcode, and keeps working when the network drops.";
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} image={projectOgImage(project.name)}>
   <Header />
   <main id="main">
     <article>

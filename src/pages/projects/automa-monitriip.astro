@@ -5,6 +5,7 @@ import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
 import Base from "../../layouts/Base.astro";
+import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
 
 const project = profile.projects.find((p) => p.name === "Automa Monitriip")!;
@@ -146,7 +147,7 @@ const description =
   "Case study of Automa Monitriip, an offline-first React Native app for interstate bus trips: ticket scanning, background GPS and reports to Brazil's land transport agency, with an admin dashboard and a Rust and Deno backend.";
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} image={projectOgImage(project.name)}>
   <Header />
   <main id="main">
     <article>

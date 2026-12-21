@@ -10,6 +10,8 @@ import * as Layer from "effect/Layer";
 export const PROD_DOMAIN = "matheus.puel.dev";
 /** Hostnames that 301 (path and query preserved) to {@link PROD_DOMAIN}. */
 export const REDIRECT_DOMAINS = ["puel.dev"];
+/** The Cloudflare account's `workers.dev` subdomain, where non-production stages are served. */
+export const WORKERS_SUBDOMAIN = "matheuspuel";
 
 /**
  * `ALCHEMY_LOCAL_STATE=1` keeps stack state on disk in `.alchemy/` instead
@@ -48,9 +50,12 @@ export const Website = Cloudflare.Website.Astro(
       assets: { notFoundHandling: "404-page" as const },
       astro: {
         output: "static" as const,
-        // Previews build with a non-production `site`, which makes the
-        // layout emit `noindex` so preview URLs never get indexed.
-        site: isProd ? `https://${PROD_DOMAIN}` : "https://preview.invalid",
+        // Previews build with their own workers.dev URL as `site`: the layout
+        // then emits `noindex`, so preview URLs never get indexed, and points
+        // Open Graph images at the preview, where new images already exist.
+        site: isProd
+          ? `https://${PROD_DOMAIN}`
+          : `https://${workerName(stage)}.${WORKERS_SUBDOMAIN}.workers.dev`,
       },
       ...(isProd
         ? { domain: { name: PROD_DOMAIN, redirects: REDIRECT_DOMAINS } }

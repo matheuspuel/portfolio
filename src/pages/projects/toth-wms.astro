@@ -5,6 +5,7 @@ import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
 import Base from "../../layouts/Base.astro";
+import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
 
 const project = profile.projects.find((p) => p.name === "Toth WMS")!;
@@ -147,7 +148,7 @@ const description =
   "Case study of Toth WMS, a warehouse management app for Android handheld scanners: receiving, storage, picking, checking, replenishment and truck loading, with many devices working on the same shipment.";
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} image={projectOgImage(project.name)}>
   <Header />
   <main id="main">
     <article>
