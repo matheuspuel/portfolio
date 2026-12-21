@@ -7,10 +7,7 @@
 - 📱 Solo author of [Teams Generator](https://matheus.puel.dev/projects/teams-generator/), a React Native + Effect app with 50K+ downloads
 - 🌎 Remote, UTC−3 (overlaps US East hours), as contractor or employee. **Open to new opportunities**
 
-[![Website](https://img.shields.io/badge/matheus.puel.dev-111?style=flat-square&logo=googlechrome&logoColor=white)](https://matheus.puel.dev)
-[![Résumé](https://img.shields.io/badge/R%C3%A9sum%C3%A9-PDF-111?style=flat-square&logo=googledocs&logoColor=white)](https://matheus.puel.dev/matheus-puel-resume.pdf)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square)](https://www.linkedin.com/in/matheuspuel)
-[![Email](https://img.shields.io/badge/Email-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:matheuspuel@gmail.com)
+🌐 [**matheus.puel.dev**](https://matheus.puel.dev) &nbsp;·&nbsp; 📄 [**Résumé (PDF)**](https://matheus.puel.dev/matheus-puel-resume.pdf) &nbsp;·&nbsp; 💼 [**LinkedIn**](https://www.linkedin.com/in/matheuspuel) &nbsp;·&nbsp; ✉️ [**matheuspuel@gmail.com**](mailto:matheuspuel@gmail.com)
 
 ---
 
