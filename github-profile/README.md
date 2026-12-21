@@ -1,6 +1,6 @@
 ### Hi, I'm Matheus 👋
 
-**TypeScript full stack software engineer** in Santa Catarina, Brazil. I build type-safe products with **TypeScript, Effect and React Native**, from offline-first mobile apps to observable, production-grade backends.
+**TypeScript full stack software engineer** from Brazil. I build type-safe products with **TypeScript, Effect and React Native**, from offline-first mobile apps to observable, production-grade backends.
 
 - 🛠️ 7+ years shipping production TypeScript: apps used every day in warehouses, by sales teams and by bus fleets, and backends built on Effect, Postgres and Rust
 - 🧩 Contributor to [Effect](https://github.com/Effect-TS/effect), with [11 merged pull requests](https://github.com/Effect-TS/effect/pulls?q=is%3Apr+author%3Amatheuspuel+is%3Amerged) (Schema, HttpApi, AI, MCP server and more)
