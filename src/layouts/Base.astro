@@ -5,14 +5,14 @@ import { profile, SITE_URL } from "../data/profile";
 interface Props {
   title?: string;
   description?: string;
-  /** Site path of the Open Graph image; defaults to the site-wide /og.png. */
-  image?: string;
+  /** Open Graph image: site path and size; defaults to the site-wide 1200×630 /og.png. */
+  image?: { src: string; width: number; height: number };
 }
 
 const {
   title = `${profile.name} — ${profile.role}`,
   description = `${profile.name}, ${profile.role}. ${profile.tagline}`,
-  image = "/og.png",
+  image = { src: "/og.png", width: 1200, height: 630 },
 } = Astro.props;
 
 const site = Astro.site?.origin;
@@ -20,7 +20,9 @@ const isProduction = site === SITE_URL;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
 // Absolute URL on the site being built, not production: a preview's share
 // images only exist on the preview until it is merged and deployed.
-const ogImage = new URL(image, site ?? SITE_URL).href;
+const ogImage = new URL(image.src, site ?? SITE_URL).href;
+// Square images (project logos) get the small card; wide ones the large banner.
+const twitterCard = image.width === image.height ? "summary" : "summary_large_image";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -70,10 +72,10 @@ const jsonLd = {
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
     <meta property="og:site_name" content={profile.name} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={twitterCard} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />

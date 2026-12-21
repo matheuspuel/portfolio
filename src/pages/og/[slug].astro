@@ -1,24 +1,18 @@
 ---
 /**
- * 1200×630 Open Graph card of one project, in the style of public/og.png. The build screenshots
- * it to /og/<slug>.png and deletes this page (src/integrations/og-images.ts); open
- * /og/<slug>/ in `bun run dev` to preview it.
+ * Share image of one project: its logo alone, as a 512×512 square. The build screenshots it to
+ * /og/<slug>.png and deletes this page (src/integrations/og-images.ts); open /og/<slug>/ in
+ * `bun run dev` to preview it. The logos are 160px WebP, too small and too unevenly supported
+ * for link previews (WhatsApp skips small images), hence a larger PNG.
  */
-import "@fontsource-variable/inter";
 import { ogProjects, projectSlug } from "../../data/og";
-import { profile, SITE_URL } from "../../data/profile";
 
 export function getStaticPaths() {
   return ogProjects.map((project) => ({ params: { slug: projectSlug(project) }, props: { project } }));
 }
 
 const { project } = Astro.props;
-const host = new URL(SITE_URL).host;
-const initials = profile.name
-  .split(" ")
-  .map((p) => p[0])
-  .join("");
-const logo = "src" in project.logo ? project.logo : undefined;
+const { logo } = project;
 ---
 
 <!doctype html>
@@ -26,7 +20,7 @@ const logo = "src" in project.logo ? project.logo : undefined;
   <head>
     <meta charset="utf-8" />
     <meta name="robots" content="noindex, nofollow" />
-    <title>{project.name} — Open Graph image</title>
+    <title>{project.name} — share image</title>
     <style>
       * {
         box-sizing: border-box;
@@ -34,106 +28,31 @@ const logo = "src" in project.logo ? project.logo : undefined;
       }
       html,
       body {
-        width: 1200px;
-        height: 630px;
+        width: 512px;
+        height: 512px;
         overflow: hidden;
-      }
-      body {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        gap: 56px;
-        padding: 0 96px;
-        background: #0b0d12;
-        color: #e7e9ee;
-        font-family: "Inter Variable", "Inter", sans-serif;
-      }
-      .site {
-        display: flex;
-        align-items: center;
-        gap: 22px;
-      }
-      .mark {
-        display: grid;
-        place-items: center;
-        width: 72px;
-        height: 72px;
-        border-radius: 18px;
-        background: #e7e9ee;
-        color: #0b0d12;
-        font-weight: 700;
-        font-size: 28px;
-      }
-      .url {
-        font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
-        font-size: 28px;
-        color: #8b8cf8;
-      }
-      .project {
-        display: flex;
-        align-items: center;
-        gap: 48px;
-      }
-      .logo {
-        flex: none;
-        display: grid;
-        place-items: center;
-        width: 200px;
-        height: 200px;
-        padding: 28px;
-        border-radius: 44px;
         background: #ffffff;
-        overflow: hidden;
       }
-      .logo.fill {
+      /* Same framing as the logo on the project card: padded on white, or edge to edge when `fill`. */
+      body {
+        display: grid;
+        place-items: center;
+        padding: 64px;
+      }
+      body.fill {
         padding: 0;
       }
-      .logo img {
+      img {
         width: 100%;
         height: 100%;
         object-fit: contain;
       }
-      .logo.fill img {
+      body.fill img {
         object-fit: cover;
-      }
-      .eyebrow {
-        font-size: 30px;
-        font-weight: 600;
-        color: #9aa1ad;
-        margin-bottom: 8px;
-      }
-      h1 {
-        font-size: 96px;
-        font-weight: 800;
-        letter-spacing: -0.035em;
-        line-height: 1.05;
-      }
-      .kind {
-        margin-top: 14px;
-        font-size: 30px;
-        font-weight: 600;
-        color: #9aa1ad;
       }
     </style>
   </head>
-  <body>
-    <div class="site">
-      <span class="mark">{initials}</span>
-      <span class="url">{host}{project.page.replace(/\/$/, "")}</span>
-    </div>
-    <div class="project">
-      {
-        logo && (
-          <div class:list={["logo", { fill: logo.fill }]}>
-            <img src={logo.src} alt="" />
-          </div>
-        )
-      }
-      <div>
-        {project.tagline && <p class="eyebrow">{project.tagline}</p>}
-        <h1>{project.name}</h1>
-        <p class="kind">Case study by {profile.name}</p>
-      </div>
-    </div>
+  <body class:list={{ fill: logo.fill }}>
+    <img src={logo.src} alt="" />
   </body>
 </html>

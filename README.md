@@ -16,7 +16,7 @@ stacks/github.ts        Admin stack: CI token + GitHub Actions secrets/variables
 src/data/profile.ts     All homepage and résumé content (edit this to update the site and the PDF)
 src/pages/resume.astro  Print layout of the résumé, printed to /matheus-puel-resume.pdf on every build
 src/integrations/       Build hooks that, with headless Chromium, print the résumé to PDF and render
-                        each case study's Open Graph image (src/pages/og/[slug].astro → /og/<slug>.png)
+                        each case study's share image, its logo (src/pages/og/[slug].astro → /og/<slug>.png)
 src/components/         Homepage sections
 src/layouts/Base.astro  SEO meta, Open Graph, JSON-LD
 .github/workflows/      Deploy / preview / cleanup workflow
@@ -39,7 +39,7 @@ The résumé is not a file in the repo: `bun run build` (and so every deploy) re
 buttons. To change it, edit `profile.ts` and preview live at http://localhost:4321/resume with `bun run dev`.
 Resume-only tweaks go in `profile.resume` (summary, which projects) and `resumeHighlights` on a job.
 
-Every case study also gets its own 1200×630 share image, `/og/<slug>.png` (app icon, name and URL),
+Every case study shares its project logo as its link preview image: a 512×512 PNG, `/og/<slug>.png`,
 screenshotted from `src/pages/og/[slug].astro` on each build; preview one at http://localhost:4321/og/global-sim/.
 
 The build needs Chromium once per machine: `bunx playwright install chromium`, or point

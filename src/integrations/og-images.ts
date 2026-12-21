@@ -3,12 +3,12 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
 import { chromium } from "playwright";
-import { ogImagePath, ogProjects, ogSourcePath, projectSlug } from "../data/og";
+import { OG_PROJECT_SIZE, ogImagePath, ogProjects, ogSourcePath, projectSlug } from "../data/og";
 import { serveDir } from "./serve-dir";
 
 /**
- * After `astro build`, screenshots each project's card at /og/<slug>/ (src/pages/og/[slug].astro)
- * into /og/<slug>.png, the 1200×630 Open Graph image of its case study, then deletes the source page
+ * After `astro build`, screenshots each project's logo at /og/<slug>/ (src/pages/og/[slug].astro)
+ * into /og/<slug>.png, the square Open Graph image of its case study, then deletes the source page
  * so only the PNG ships. Fails the build if an image cannot be produced.
  */
 export default function ogImages(): AstroIntegration {
@@ -21,7 +21,7 @@ export default function ogImages(): AstroIntegration {
         // Same override as the résumé: an existing Chrome/Chromium instead of Playwright's download.
         const browser = await chromium.launch({ executablePath: process.env.RESUME_CHROMIUM_PATH || undefined });
         try {
-          const tab = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+          const tab = await browser.newPage({ viewport: { width: OG_PROJECT_SIZE, height: OG_PROJECT_SIZE } });
           for (const project of ogProjects) {
             const slug = projectSlug(project);
             await tab.goto(`${server.origin}${ogSourcePath(slug)}`, { waitUntil: "networkidle" });
