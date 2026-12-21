@@ -16,7 +16,7 @@ const projects = profile.resume.projects
       return p;
     })
   : profile.projects;
-const skills = [
+const skills = profile.resume.skills ?? [
   { name: "Core", items: profile.preferredStack.map((s) => s.name) },
   ...profile.otherSkills,
 ];
@@ -47,6 +47,8 @@ const contacts = [
         <ul class="contacts">
           <li>{profile.location}</li>
           <li>{profile.workTerms}</li>
+        </ul>
+        <ul class="contacts">
           {contacts.map((c) => <li><a href={c.href}>{c.label}</a></li>)}
         </ul>
       </header>
@@ -76,78 +78,75 @@ const contacts = [
                   <li>{h}</li>
                 ))}
               </ul>
-              <p class="stack">{job.stack.join(" · ")}</p>
             </article>
           ))
         }
-      </section>
-
-      <section>
-        <h2>Skills</h2>
-        <dl class="skills">
-          {
-            skills.map((g) => (
-              <>
-                <dt>{g.name}</dt>
-                <dd>{g.items.join(", ")}</dd>
-              </>
-            ))
-          }
-        </dl>
+        <p class="case-studies">
+          Case studies for every project at <a href={SITE_URL}>{site.host}</a>
+        </p>
       </section>
 
       {
         projects.length > 0 && (
           <section>
-            <h2>Projects</h2>
+            <h2>Other projects</h2>
             {projects.map((p) => (
-              <article class="item">
-                <div class="item-head">
-                  <h3>
-                    {p.name}
-                    {p.tagline && <span class="org"> · {p.tagline}</span>}
-                  </h3>
-                </div>
-                <p>{p.resumeDescription ?? p.description}</p>
+              <p class="project">
+                <strong>{p.name}</strong>
+                {p.tagline && <span class="muted"> · {p.tagline}</span>} — {p.resumeLine ?? p.description}
                 {p.links.length > 0 && (
-                  <p class="links">
+                  <span class="links">
+                    {(p.resumeLine ?? p.description) && " "}
                     {p.links.map((l, i) => (
                       <>
                         {i > 0 && " · "}
                         <a href={l.href}>{l.label}</a>
                       </>
                     ))}
-                  </p>
+                  </span>
                 )}
-              </article>
+              </p>
             ))}
           </section>
         )
       }
 
-      <div class="columns">
-        <section>
-          <h2>Education</h2>
+      <section>
+        <h2>Skills</h2>
+        <div class="skills">
           {
-            profile.education.map((e) => (
-              <p class="line">
+            skills.map((g) => (
+              <p>
+                <strong>{g.name}:</strong> {g.items.join(", ")}
+              </p>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="keep">
+        <h2>Education &amp; languages</h2>
+        {
+          profile.education.map((e) => (
+            <p class="line item-head">
+              <span>
                 <strong>{e.degree}</strong> — {e.school}
-                <span class="period"> {e.start}–{e.end}</span>
-              </p>
-            ))
-          }
-        </section>
-        <section>
-          <h2>Languages</h2>
-          {
-            profile.spokenLanguages.map((l) => (
-              <p class="line">
-                <strong>{l.language}</strong> — {l.level}
-              </p>
-            ))
-          }
-        </section>
-      </div>
+              </span>
+              <span class="period">
+                {e.start}–{e.end}
+              </span>
+            </p>
+          ))
+        }
+        <p class="line">
+          {profile.spokenLanguages.map((l, i) => (
+            <>
+              {i > 0 && " · "}
+              <strong>{l.language}</strong> — {l.level}
+            </>
+          ))}
+        </p>
+      </section>
     </main>
   </body>
 </html>
@@ -155,7 +154,7 @@ const contacts = [
 <style is:global>
   @page {
     size: Letter;
-    margin: 12mm 14mm;
+    margin: 0.75in 0.7in;
   }
   *,
   *::before,
@@ -171,7 +170,7 @@ const contacts = [
   }
   html {
     font-family: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
-    font-size: 9.5pt;
+    font-size: 10.5pt;
     line-height: 1.4;
     color: var(--fg);
     background: #fff;
@@ -191,7 +190,7 @@ const contacts = [
       width: 8.5in;
       min-height: 11in;
       margin: 0 auto;
-      padding: 12mm 14mm;
+      padding: 0.75in 0.7in;
       background: #fff;
       box-shadow: 0 2px 16px rgb(0 0 0 / 0.12);
     }
@@ -210,10 +209,10 @@ const contacts = [
     line-height: 1.2;
   }
   header {
-    margin-bottom: 0.9rem;
+    margin-bottom: 1.15rem;
   }
   h1 {
-    font-size: 2.1rem;
+    font-size: 1.9rem;
     font-weight: 700;
     letter-spacing: -0.02em;
   }
@@ -223,23 +222,31 @@ const contacts = [
     color: var(--accent);
     margin-top: 0.15rem;
   }
+  /* Line 1: who and where; line 2: how to reach. Items separated by a middle dot. */
   .contacts {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 0.9rem;
-    margin: 0.4rem 0 0;
+    margin: 0.15rem 0 0;
     padding: 0;
     list-style: none;
     color: var(--muted);
   }
+  .contacts:first-of-type {
+    margin-top: 0.35rem;
+  }
+  .contacts li + li::before {
+    content: "·";
+    padding: 0 0.3rem;
+    color: var(--muted);
+  }
   .contacts a {
-    color: var(--fg);
+    color: var(--accent);
   }
   section {
-    margin-top: 0.85rem;
+    margin-top: 1.15rem;
   }
   h2 {
-    font-size: 0.8rem;
+    font-size: 0.85rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -249,8 +256,24 @@ const contacts = [
     border-bottom: 1px solid var(--border);
     break-after: avoid;
   }
-  .item {
+  /* A job may span a page break, but a bullet or a project line may not. */
+  .bullets li,
+  .item-head,
+  .project {
     break-inside: avoid;
+  }
+  .item-head {
+    break-after: avoid;
+  }
+  .case-studies {
+    margin-top: 0.45rem;
+    font-weight: 600;
+  }
+  .case-studies a {
+    color: var(--accent);
+  }
+  .project + .project {
+    margin-top: 0.3rem;
   }
   .item + .item {
     margin-top: 0.65rem;
@@ -266,9 +289,10 @@ const contacts = [
     font-size: 1.05rem;
     font-weight: 600;
   }
+  /* Recruiters scan for the company: same weight and color as the title. */
   .org {
-    font-weight: 500;
-    color: var(--muted);
+    font-weight: inherit;
+    color: inherit;
   }
   .period {
     flex: none;
@@ -288,36 +312,19 @@ const contacts = [
   .bullets li::marker {
     color: var(--muted);
   }
-  .stack {
-    margin-top: 0.25rem;
-    font-size: 0.9rem;
-    color: var(--muted);
-  }
   .links {
-    margin-top: 0.15rem;
     font-size: 0.9rem;
     color: var(--muted);
   }
   .links a {
     color: var(--accent);
   }
-  .skills {
-    display: grid;
-    grid-template-columns: max-content 1fr;
-    gap: 0.15rem 0.9rem;
-    margin: 0;
-  }
-  .skills dt {
-    font-weight: 600;
-  }
-  .skills dd {
-    margin: 0;
-  }
-  .columns {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1.5rem;
+  .skills,
+  .keep {
     break-inside: avoid;
+  }
+  .skills p + p {
+    margin-top: 0.12rem;
   }
   .line + .line {
     margin-top: 0.15rem;
