@@ -18,7 +18,7 @@
 
 <table>
   <tr>
-    <td width="64"><img src="https://matheus.puel.dev/projects/global-sim.webp" width="48" height="48" alt="Global SIM logo"></td>
+    <td width="64"><img src="assets/global-sim.png" width="48" height="48" alt="Global SIM logo"></td>
     <td>
       <a href="https://matheus.puel.dev/projects/global-sim/"><b>Global SIM</b></a>: marketplace of virtual phone numbers for SMS verification.
       Effect-TS backend with one typed API contract shared with the React app, Rust workers over NATS, OpenTelemetry traces from the browser to each SQL query, AI refund analysis and an OAuth-secured MCP server for buying numbers from AI chats.
