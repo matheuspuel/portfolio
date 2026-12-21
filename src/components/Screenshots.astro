@@ -8,7 +8,8 @@ interface Props {
   shots: NonNullable<Project["screenshots"]>;
   /** "strip": small thumbnails in one scrollable row (cards). "grid": larger thumbnails that wrap (project pages). */
   layout?: "strip" | "grid";
-  /** Strip only: index of a phone screenshot to show large instead of the row of thumbnails. */
+  /** Strip only: index of a phone screenshot to show large instead of the row of thumbnails.
+   * The default slot (the card's stack chips) goes beside that screenshot, or below the thumbnails. */
   cover?: number;
 }
 const { name, shots, layout = "strip", cover = 0 } = Astro.props;
@@ -21,17 +22,19 @@ const coverShot = layout === "strip" && shots[cover] && shots[cover].height > sh
 <div class="shots" data-shots>
   {coverShot ? (
     <div class="shot-cover">
-      <a href={coverShot.src} target="_blank" rel="noopener" data-shot={cover} aria-label={`Open screenshot: ${coverShot.alt}`}>
-        <img src={coverShot.src} width={coverShot.width} height={coverShot.height} alt="" loading="lazy" decoding="async" />
-      </a>
-      <div class="shot-cover-info">
-        <span class="shot-caption">{coverShot.alt}</span>
+      <div class="shot-cover-main">
+        <a href={coverShot.src} target="_blank" rel="noopener" data-shot={cover} aria-label={`Open screenshot: ${coverShot.alt}`}>
+          <img src={coverShot.src} width={coverShot.width} height={coverShot.height} alt="" loading="lazy" decoding="async" />
+        </a>
         {shots.length > 1 && (
-          <button type="button" class="shot-cover-all" data-shot={0}>
-            View all {shots.length} screenshots
+          <button type="button" class="shot-cover-all" data-shot={0} aria-label={`View all ${shots.length} screenshots`}>
+            View all {shots.length}
             <Icon name="arrow" size={14} />
           </button>
         )}
+      </div>
+      <div class="shot-cover-side">
+        <slot />
       </div>
     </div>
   ) : (
@@ -48,6 +51,7 @@ const coverShot = layout === "strip" && shots[cover] && shots[cover].height > sh
     }
   </ul>
   )}
+  {!coverShot && <slot />}
   <dialog class="carousel" aria-label={`${name} screenshots`}>
     <div class="carousel-track" data-track>
       {
