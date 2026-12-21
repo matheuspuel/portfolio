@@ -26,15 +26,22 @@ import Section from "./Section.astro";
           {p.screenshots && p.screenshots.length > 0 ? (
             <Screenshots name={p.name} shots={p.screenshots} cover={p.cover}>
               <p>{p.description}</p>
+              <ul slot="chips" class="tags small" aria-label="Technologies">
+                {p.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
             </Screenshots>
           ) : (
-            <p>{p.description}</p>
+            <>
+              <p>{p.description}</p>
+              <ul class="tags small" aria-label="Technologies">
+                {p.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            </>
           )}
-          <ul class="tags small" aria-label="Technologies">
-            {p.stack.map((s) => (
-              <li>{s}</li>
-            ))}
-          </ul>
           {(p.page || p.links.length > 0) && (
             <ul class="card-links" aria-label={`${p.name} links`}>
               {p.page && (
