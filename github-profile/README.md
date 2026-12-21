@@ -60,7 +60,7 @@ More case studies on [matheus.puel.dev/projects](https://matheus.puel.dev/projec
 
 #### 🧰 What I reach for
 
-**TypeScript · Effect · React · React Native · Expo · Bun · Vite · Tailwind CSS · Cloudflare · Alchemy**
+**TypeScript · Effect · Alchemy · Cloudflare · Bun · React · Vite · Tailwind CSS · React Native · Expo**
 
 Also in production: Rust, Node.js, PostgreSQL, Prisma, Drizzle, Next.js, TanStack Query, Vitest, Playwright, OpenTelemetry, Docker.
 
