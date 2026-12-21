@@ -141,10 +141,6 @@ export const profile = {
         name: "Testing & ops",
         items: ["Vitest", "Playwright", "Testing Library", "OpenTelemetry", "Docker", "Cloudflare", "Alchemy"],
       },
-      {
-        name: "Practices",
-        items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first"],
-      },
     ],
   } satisfies ResumeOverrides as ResumeOverrides,
 
