@@ -1007,6 +1007,12 @@ ol {
   object-fit: cover;
   object-position: top;
 }
+.card-shots.shots-grid.shots-portrait {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+}
+.shots-portrait img {
+  aspect-ratio: auto;
+}
 .shot-caption {
   font-size: 0.85rem;
   line-height: 1.4;
@@ -1059,6 +1065,13 @@ ol {
 }
 .step h3 {
   margin-bottom: 0.4rem;
+}
+/* Dated steps (project history): a wider column for "Mon YYYY". */
+.step:has(.history-date) {
+  grid-template-columns: 5.5rem 1fr;
+}
+.step:has(.history-date) p {
+  color: var(--fg);
 }
 .step p {
   margin: 0;

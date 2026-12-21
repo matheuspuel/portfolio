@@ -1,0 +1,323 @@
+---
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Screenshots from "../../components/Screenshots.astro";
+import Section from "../../components/Section.astro";
+import Base from "../../layouts/Base.astro";
+import { profile } from "../../data/profile";
+
+const project = profile.projects.find((p) => p.name === "Teams Generator")!;
+
+const facts = ["2022 – present", "Solo: design, code, releases", "Android and iOS", "English and Portuguese"];
+
+const features = [
+  {
+    title: "Groups and players",
+    text: "Keep one group per weekly game, each with its own sport and players. Every player has a position and a rating from 0 to 10 in half steps, set with a slider. Before each game, tick who showed up, or select everyone at once, and sort the list by name, position, rating, attendance or date added.",
+  },
+  {
+    title: "Any sport",
+    text: "Soccer, futsal, volleyball and basketball come with their positions built in. Anything else becomes a custom sport with its own positions and abbreviations. Changing a group's sport, or renaming a sport's positions, carries each player's position over instead of wiping it.",
+  },
+  {
+    title: "Teams in one tap",
+    text: "Choose how many teams to make, or how many players each team needs, and whether to balance by position, by rating or both. Each team shows its player count and its average and total rating, which can be hidden before showing the screen to the players. Generate again for a different draw.",
+  },
+  {
+    title: "Share and move groups",
+    text: "Share the teams as plain text to the group chat, without the ratings, so nobody's feelings get hurt. Export a whole group as a file and open it on another phone, on Android or iOS, to import it there.",
+  },
+];
+
+const algorithm = [
+  {
+    title: "Shuffle",
+    text: "The players who are present are shuffled with Effect's Random, so every tap gives a different, but still balanced, result.",
+  },
+  {
+    title: "Split",
+    text: "The shuffled list is cut into the requested number of teams, whose sizes differ by at most one, or into teams of a fixed size with whoever is left over in the last one.",
+  },
+  {
+    title: "Score",
+    text: "A split is scored by how far it is from perfect. For each position, how far each team's count of that position strays from the average per team; for ratings, how far each team's average strays from the average of everyone. Deviations are squared, so one lopsided team costs more than several small differences. The two scores combine into one ordering, with positions first and ratings breaking ties, and only the criteria the user picked take part.",
+  },
+  {
+    title: "Swap until it's balanced",
+    text: "The generator tries swapping every pair of players between every pair of teams. As soon as a swap improves the score it keeps it and starts over, and it stops when no single swap helps. Team sizes never change, since every move is a swap.",
+  },
+];
+
+const architecture = [
+  {
+    layer: "Screens",
+    nodes: [
+      { name: "Expo Router", detail: "File-based routes with typed links; group, player and modality IDs come from the route" },
+      { name: "UI components", detail: "A small layer over React Native with style props and light and dark themes" },
+      { name: "Native toolbar and keyboard", detail: "Native header buttons, gesture handler, keyboard controller, safe areas" },
+    ],
+  },
+  {
+    layer: "State",
+    nodes: [
+      { name: "State machine", detail: "My own @matheuspuel/state-machine library: one typed tree of groups, sports, parameters and preferences with its actions" },
+      { name: "Team generation", detail: "Runs as an Effect fiber that the result screen can interrupt" },
+    ],
+  },
+  {
+    layer: "Services",
+    nodes: [
+      { name: "Effect layers", detail: "File system, document picker, deep links, sharing, alerts, splash screen, ID generator, storage" },
+      { name: "Repositories", detail: "Groups, sports, parameters, preferences and sort order, each with its own schema" },
+    ],
+  },
+  {
+    layer: "Device",
+    nodes: [
+      { name: "AsyncStorage", detail: "Everything stays on the phone: no account, no server" },
+      { name: "Files", detail: "Versioned JSON files for export and import, through the system share sheet" },
+    ],
+  },
+];
+
+const engineering = [
+  {
+    title: "Effect from the domain to the device",
+    text: "The app started on fp-ts and moved to Effect in 2023, while Effect was still young. Every outside dependency is an Effect service provided by a layer in one managed runtime, so tests swap in their own implementations. Players, ratings, positions, sports and groups are Effect Schemas: a rating can only be 0 to 10 in half steps, and a position abbreviation is a branded, lowercase string of up to three characters.",
+  },
+  {
+    title: "Property-based tests for the generator",
+    text: "Vitest with fast-check feeds the generator random players and settings and checks that it gives every player back exactly once, makes the right number of teams of the right sizes, never lets two teams differ by more than one player of a position, and balances the teams. A brute-force generator that tries every possible split is the reference for the tests and the benchmark.",
+  },
+  {
+    title: "Fast, and honest about it",
+    text: "Against that brute force, swapping players is about three times faster with only 8 players (2,231 against 742 runs a second), and the gap widens quickly with every player, since the number of possible splits grows combinatorially. Swapping finds a split that no single swap can improve, which is not always the best possible one: a property test comparing it with the brute force found a counterexample, and it is kept in the suite to document that trade-off.",
+  },
+  {
+    title: "Never blocks the screen",
+    text: "The generator yields to the runtime between candidate swaps, so the UI keeps responding while it works. It runs in its own fiber: leaving the result screen or asking for a new draw interrupts the old one instead of letting it finish in the background.",
+  },
+  {
+    title: "Data that survives every update",
+    text: "Groups are saved on the phone a second after the last change and read back through their schemas on startup. A storage version and migrations upgrade data saved by older versions: the first migration turned the original soccer-only groups into the multi-sport model, mapping old positions to the new soccer positions and filling in creation dates the old format lacked.",
+  },
+  {
+    title: "A file format with a version",
+    text: "Exported groups are JSON with an envelope naming the app, the content type and a format version, and custom sports travel with their group. On import the app says whether the file came from a newer or an older version, refuses files over 10 MB and matches custom sports already on the phone. Android intent filters and iOS document types let people open a shared file straight into the app.",
+  },
+  {
+    title: "Four variants, one codebase",
+    text: "EAS builds development, preview, staging and production variants, each with its own app ID, name and icon, so they install side by side on one phone. Preview builds get over-the-air updates, versions are managed with Changesets, and production builds go to Google Play and the App Store automatically.",
+  },
+  {
+    title: "Checked on every push",
+    text: "GitHub Actions runs type-checking, oxlint and Prettier, and the Vitest suite on every push to main, with React Native and Expo modules mocked so the domain and services run in Node. A spell checker covers the code in English and Brazilian Portuguese.",
+  },
+];
+
+const history = [
+  { date: "Sep 2022", text: "First commit: a simple team randomizer." },
+  { date: "Nov 2022", text: "Balancing by position and rating, and the first release on Google Play." },
+  { date: "Mar 2023", text: "Version 1.0: ratings in half steps with a slider, and Redux replaced by a small state store of my own." },
+  { date: "2023", text: "Moved from fp-ts to Effect. Added group export and import, custom sports, then soccer, futsal, volleyball and basketball, a dark theme and an English translation." },
+  { date: "Jan 2024", text: "Released on the App Store for iPhone and iPad." },
+  { date: "Aug 2025", text: "Version 1.6: team generation became interruptible and no longer recursive." },
+  { date: "Jul 2026", text: "Version 1.7: Expo SDK 57, Expo Router, the state machine library, oxlint, Expo's new file system API and limits on imported files." },
+];
+
+const stackGroups = [
+  { name: "App", items: ["React Native", "Expo", "Expo Router", "TypeScript", "React 19"] },
+  { name: "Logic and state", items: ["Effect", "Effect Schema", "@effect/platform", "@matheuspuel/state-machine", "AsyncStorage"] },
+  { name: "Native modules", items: ["Reanimated", "Gesture Handler", "Keyboard Controller", "expo-sharing", "expo-document-picker", "expo-localization", "Google Mobile Ads"] },
+  { name: "Quality and releases", items: ["Vitest", "fast-check", "oxlint", "Prettier", "cspell", "Changesets", "EAS Build", "EAS Update", "GitHub Actions"] },
+];
+
+const title = `Teams Generator — ${profile.name}`;
+const description =
+  "Case study of Teams Generator, a React Native app with 50K+ downloads that splits players into balanced teams by position and rating, written in TypeScript with Effect.";
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class="card-logo project-logo" aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline} · Case study</p>
+            <h1>{project.name}</h1>
+          </div>
+        </div>
+        <p class="lead">
+          My own app for the weekly pickup game: list who showed up, tap once, and get teams that are fair by position and
+          by skill. Built alone, from the first commit to the store releases, and installed more than 50,000 times.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="cta">
+          {
+            project.links.map((l) => (
+              <a class="btn btn-primary" href={l.href} target="_blank" rel="noopener">
+                Get it on {l.label}
+                <Icon name="external" size={16} />
+              </a>
+            ))
+          }
+          <a class="btn" href="https://github.com/matheuspuel/teams-generator" target="_blank" rel="noopener">
+            <Icon name="github" size={18} />
+            Source code
+          </a>
+        </div>
+        <ul class="tags small project-stack" aria-label="Technologies">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </header>
+
+      <Section id="screenshots" eyebrow="01" title="Screenshots">
+        {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
+      </Section>
+
+      <Section id="product" eyebrow="02" title="The app">
+        <div class="prose">
+          <p>
+            Every pickup game starts with the same argument: who plays on which team. Picking captains is slow, and a
+            random draw puts all the good players, or both goalkeepers, on one side. Teams Generator makes the draw random
+            and fair at once.
+          </p>
+          <p>
+            It works offline, with no account: everything lives on the phone. The whole app is in English and Portuguese,
+            following the phone's language and number format, in light and dark modes.
+          </p>
+        </div>
+        <ul class="feature-grid">
+          {
+            features.map((s) => (
+              <li class="feature">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="algorithm" eyebrow="03" title="How the teams are balanced">
+        <p class="section-intro muted">
+          Trying every possible split is exact but grows combinatorially with the number of players. The generator gets
+          close to the best split in a fraction of the time with a local search.
+        </p>
+        <ol class="steps">
+          {
+            algorithm.map((s, i) => (
+              <li class="step">
+                <span class="step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="architecture" eyebrow="04" title="Architecture">
+        <p class="section-intro muted">
+          A local-first Expo app with no backend. The domain and the team generator are plain TypeScript and Effect, with
+          React Native only at the edges, so most of the code runs and is tested in Node.
+        </p>
+        <div class="arch" role="list" aria-label="App layers">
+          {
+            architecture.map((row) => (
+              <div class="arch-row" role="listitem">
+                <h3 class="arch-layer">{row.layer}</h3>
+                <ul class="arch-nodes">
+                  {row.nodes.map((n) => (
+                    <li class="arch-node">
+                      <strong>{n.name}</strong>
+                      <span>{n.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+        <ul class="feature-grid">
+          {
+            engineering.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="history" eyebrow="06" title="Four years of releases">
+        <p class="section-intro muted">
+          From a simple randomizer to a multi-sport app on two stores, kept up to date through Expo SDK and Effect
+          releases.
+        </p>
+        <ol class="steps">
+          {
+            history.map((h) => (
+              <li class="step">
+                <span class="step-num history-date">{h.date}</span>
+                <div>
+                  <p>{h.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="stack" eyebrow="07" title="Stack">
+        <div class="other-skills">
+          {
+            stackGroups.map((g) => (
+              <div>
+                <h4>{g.name}</h4>
+                <ul class="tags small">
+                  {g.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Want to talk about Teams Generator, or build a mobile app like it?</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/#projects">See other projects</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>

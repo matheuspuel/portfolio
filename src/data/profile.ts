@@ -209,12 +209,13 @@ export const profile = {
       logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
       tagline: "50K+ downloads",
       description:
-        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect; light and dark modes, English and Portuguese.",
-      stack: ["React Native", "TypeScript", "Effect"],
+        "My own app, built and released solo since 2022, that splits players into teams balanced by position and skill rating, using a local search that swaps players between teams until no swap improves the balance. Soccer, futsal, volleyball, basketball or custom sports, multiple groups, results shared as text, and groups moved between phones as versioned files. Local-first React Native + Expo app written with Effect, with stored data migrated across versions and property-based tests for the generator; light and dark modes, English and Portuguese.",
+      stack: ["React Native", "Expo", "TypeScript", "Effect", "fast-check"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
         { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
       ],
+      page: "/projects/teams-generator",
       screenshots: [
         { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
         { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
