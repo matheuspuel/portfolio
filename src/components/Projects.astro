@@ -3,9 +3,15 @@ import { profile } from "../data/profile";
 import Icon from "./Icon.astro";
 import Screenshots from "./Screenshots.astro";
 import Section from "./Section.astro";
+
+interface Props {
+  /** On its own page (/projects/): the title is the page's h1 and the homepage's section number is dropped. */
+  standalone?: boolean;
+}
+const { standalone = false } = Astro.props;
 ---
 
-<Section id="projects" eyebrow="05" title="Selected projects">
+<Section id="projects" eyebrow={standalone ? undefined : "05"} title="Selected projects" level={standalone ? 1 : 2}>
   <ul class="projects">
     {
       profile.projects.map((p) => (
