@@ -16,7 +16,8 @@ stacks/github.ts        Admin stack: CI token + GitHub Actions secrets/variables
 src/data/profile.ts     All homepage and résumé content (edit this to update the site and the PDF)
 src/pages/resume.astro  Print layout of the résumé, printed to /matheus-puel-resume.pdf on every build
 src/integrations/       Build hooks that, with headless Chromium, print the résumé to PDF and render
-                        each case study's share image, its logo (src/pages/og/[slug].astro → /og/<slug>.png)
+                        the square share images: the homepage card (src/pages/og/site.astro → /og.png)
+                        and each case study's logo (src/pages/og/[slug].astro → /og/<slug>.png)
 src/components/         Homepage sections
 src/layouts/Base.astro  SEO meta, Open Graph, JSON-LD
 .github/workflows/      Deploy / preview / cleanup workflow
@@ -39,8 +40,10 @@ The résumé is not a file in the repo: `bun run build` (and so every deploy) re
 buttons. To change it, edit `profile.ts` and preview live at http://localhost:4321/resume with `bun run dev`.
 Resume-only tweaks go in `profile.resume` (summary, which projects) and `resumeHighlights` on a job.
 
-Every case study shares its project logo as its link preview image: a 512×512 PNG, `/og/<slug>.png`,
-screenshotted from `src/pages/og/[slug].astro` on each build; preview one at http://localhost:4321/og/global-sim/.
+Link preview images are rendered on each build too, all square because WhatsApp crops previews to a
+square: the homepage's `/og.png` (1200×1200, from `src/pages/og/site.astro`, preview at
+http://localhost:4321/og/site/) and each case study's logo as a 512×512 `/og/<slug>.png` (from
+`src/pages/og/[slug].astro`, preview at http://localhost:4321/og/global-sim/).
 
 The build needs Chromium once per machine: `bunx playwright install chromium`, or point
 `RESUME_CHROMIUM_PATH` at an existing Chrome/Chromium binary.

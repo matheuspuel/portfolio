@@ -1,18 +1,19 @@
 ---
 import "../styles/global.css";
+import { siteOgImage } from "../data/og";
 import { profile, SITE_URL } from "../data/profile";
 
 interface Props {
   title?: string;
   description?: string;
-  /** Open Graph image: site path and size; defaults to the site-wide 1200×630 /og.png. */
+  /** Open Graph image: site path and size; defaults to the site-wide square /og.png. */
   image?: { src: string; width: number; height: number };
 }
 
 const {
   title = `${profile.name} — ${profile.role}`,
   description = `${profile.name}, ${profile.role}. ${profile.tagline}`,
-  image = { src: "/og.png", width: 1200, height: 630 },
+  image = siteOgImage,
 } = Astro.props;
 
 const site = Astro.site?.origin;

@@ -3,13 +3,13 @@ import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
 import { chromium } from "playwright";
-import { OG_PROJECT_SIZE, ogImagePath, ogProjects, ogSourcePath, projectSlug } from "../data/og";
+import { ogRenders } from "../data/og";
 import { serveDir } from "./serve-dir";
 
 /**
- * After `astro build`, screenshots each project's logo at /og/<slug>/ (src/pages/og/[slug].astro)
- * into /og/<slug>.png, the square Open Graph image of its case study, then deletes the source page
- * so only the PNG ships. Fails the build if an image cannot be produced.
+ * After `astro build`, screenshots the source pages of the share images (src/pages/og/) in square
+ * windows: the homepage card to /og.png and each project's logo to /og/<slug>.png. Then deletes
+ * the source pages so only the PNGs ship. Fails the build if an image cannot be produced.
  */
 export default function ogImages(): AstroIntegration {
   return {
@@ -21,15 +21,15 @@ export default function ogImages(): AstroIntegration {
         // Same override as the résumé: an existing Chrome/Chromium instead of Playwright's download.
         const browser = await chromium.launch({ executablePath: process.env.RESUME_CHROMIUM_PATH || undefined });
         try {
-          const tab = await browser.newPage({ viewport: { width: OG_PROJECT_SIZE, height: OG_PROJECT_SIZE } });
-          for (const project of ogProjects) {
-            const slug = projectSlug(project);
-            await tab.goto(`${server.origin}${ogSourcePath(slug)}`, { waitUntil: "networkidle" });
+          const tab = await browser.newPage();
+          for (const { source, output, size } of ogRenders) {
+            await tab.setViewportSize({ width: size, height: size });
+            await tab.goto(`${server.origin}${source}`, { waitUntil: "networkidle" });
             await tab.evaluate(() => document.fonts.ready);
-            await tab.screenshot({ path: join(root, ogImagePath(slug)), type: "png" });
-            await rm(join(root, ogSourcePath(slug)), { recursive: true });
+            await tab.screenshot({ path: join(root, output), type: "png" });
+            await rm(join(root, source), { recursive: true });
           }
-          logger.info(`wrote ${ogProjects.length} Open Graph images to /og/`);
+          logger.info(`wrote ${ogRenders.length} Open Graph images`);
         } finally {
           await browser.close();
           server.close();
