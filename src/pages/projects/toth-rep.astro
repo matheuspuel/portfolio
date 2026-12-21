@@ -18,7 +18,7 @@ const features = [
   },
   {
     title: "Orders with real prices",
-    text: "On a visit the rep builds up to three orders at once: the sale itself and two kinds of bonus products. Every product is priced from the customer's special, own or default price table, with tax substitution (ST) and IPI added, and the app won't add an item without a price or beyond the stock on hand. Totals, the customer's credit limit and the payment plan update as the order grows.",
+    text: "On a visit the rep builds up to three orders at once: the sale itself and two kinds of bonus products. Every product is priced from the customer's special, own or default price table, with Brazil's tax substitution (ST) and federal excise tax (IPI) added, and the app won't add an item without a price or beyond the stock on hand. Totals, the customer's credit limit and the payment plan update as the order grows.",
   },
   {
     title: "Proof of every visit",
@@ -26,7 +26,7 @@ const features = [
   },
   {
     title: "New customers and prospects",
-    text: "Sign up a new customer in steps, as a company or a person: registration data checked against CPF and CNPJ rules, addresses, contacts, partners with their own documents, freezers and payment preferences, with photos of each document. Headquarters approves or rejects them, and rejected ones come back with the reason. Prospects get their own visits, with the contact's name, samples left and notes.",
+    text: "Sign up a new customer in steps, as a company or a person: registration data checked against the rules of Brazil's individual and company tax IDs (CPF and CNPJ), addresses, contacts, partners with their own documents, freezers and payment preferences, with photos of each document. Headquarters approves or rejects them, and rejected ones come back with the reason. Prospects get their own visits, with the contact's name, samples left and notes.",
   },
   {
     title: "Chat with headquarters",
@@ -49,7 +49,7 @@ const syncSteps = [
   },
   {
     title: "Reconcile local records",
-    text: "Customers and prospects created on the phone have no server ID yet. When the server sends them back, they are matched by state registration, CPF or CNPJ, keeping the local ID and the rep's photos, and a rejection reason marks them as refused.",
+    text: "Customers and prospects created on the phone have no server ID yet. When the server sends them back, they are matched by their state tax registration or tax ID, keeping the local ID and the rep's photos, and a rejection reason marks them as refused.",
   },
   {
     title: "Send yesterday's work",
@@ -107,7 +107,7 @@ const engineering = [
   },
   {
     title: "Payment rules with property-based tests",
-    text: "Which payment plans a customer may choose depends on their default plan and the order total: cash only for cash customers, terms no longer than the default, and an average installment of at least R$300. I wrote these rules as small fp-ts predicates and tested them with Jest and fast-check, feeding them random plans and totals.",
+    text: "Which payment plans a customer may choose depends on their default plan and the order total: cash only for cash customers, terms no longer than the default, and an average installment of at least R$300 (Brazilian reais). I wrote these rules as small fp-ts predicates and tested them with Jest and fast-check, feeding them random plans and totals.",
   },
   {
     title: "Checks before anything leaves the phone",

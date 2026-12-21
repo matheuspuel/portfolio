@@ -148,11 +148,11 @@ export const profile = {
       highlights: [
         "Built Toth WMS, a warehouse management app for manufacturers and freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
         "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
-        "Built Broker Partner, a real estate app for realtors (React Native on Android and iOS, English and Portuguese) with a Node.js + Express backend in a monorepo.",
-        "Migrated a legacy backend's data from MySQL to a redesigned PostgreSQL schema for better organization and performance.",
+        "Built Broker Partner nearly single-handedly, a real estate app for an agency's partner realtors (React Native on Android and iOS, English and Portuguese): listings, a sales funnel and e-signed sales authorizations, with a Node.js + Effect backend sharing typed routes and schemas with the app.",
+        "Migrated Broker Partner's legacy data from MySQL to a redesigned PostgreSQL schema, photos included, for better organization and performance.",
         "Sole developer of Toth Rep, the field sales app of Maroma Sorvetes, for three years: migrated it from JavaScript on React Native 0.59 to TypeScript on Expo, and built its declarative sync engine.",
       ],
-      stack: ["TypeScript", "React Native", "Expo", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "Domain-Driven Design"],
+      stack: ["TypeScript", "React Native", "Expo", "Effect", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "Domain-Driven Design"],
     },
   ] satisfies Experience[] as Experience[],
 
@@ -162,7 +162,7 @@ export const profile = {
       logo: { src: "/projects/global-sim.webp", width: 160, height: 160 },
       tagline: "IKNOW 360",
       description:
-        "Marketplace of virtual phone numbers for receiving SMS verification codes: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through PIX and USDT. Effect-TS backend sharing typed API schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has an AI-assisted refund pipeline, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose interactive apps let customers buy numbers and pay without leaving their AI chat.",
+        "Marketplace of virtual phone numbers for receiving SMS verification codes: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through Brazil's PIX instant payments and USDT. Effect-TS backend sharing typed schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has AI-assisted refunds, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose apps let customers buy numbers and pay in their AI chat.",
       stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
       page: "/projects/global-sim",
@@ -231,9 +231,10 @@ export const profile = {
       logo: { src: "/projects/broker-partner.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
       description:
-        "Real estate app for realtors: a sales funnel of opportunities from first contact to after-sale, property listings with photos and sharing, and SMS sign-in. React Native on Android and iOS in English and Portuguese, with a Node.js + Express backend in a monorepo.",
-      stack: ["React Native", "TypeScript", "Node.js", "Express", "PostgreSQL"],
+        "Real estate app for realtors who partner with an agency: a shared catalog of listings with photos, a map and offers for sale or rent, a funnel that follows each client from first contact to after-sale, and sales authorizations generated as PDFs and signed by the owner online. React Native on Android and iOS in English and Portuguese, written with Effect, with SMS sign-in and a listing queue that uploads in the background. The Node.js backend shares one typed definition of every route with the app, which also generates its OpenAPI docs, and came with a migration of the agency's legacy MySQL data to PostgreSQL.",
+      stack: ["React Native", "Expo", "Effect", "Node.js", "PostgreSQL", "Drizzle ORM", "Typesense"],
       links: [],
+      page: "/projects/broker-partner",
       screenshots: [
         { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
         { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
