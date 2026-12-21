@@ -34,7 +34,7 @@ import Section from "./Section.astro";
             <ul class="card-links" aria-label={`${p.name} links`}>
               {p.page && (
                 <li>
-                  <a href={p.page} class="card-page-link">
+                  <a href={p.page} class="card-page-link" aria-label={`Read the ${p.name} case study`}>
                     Read the full case study
                     <Icon name="arrow" size={14} />
                   </a>

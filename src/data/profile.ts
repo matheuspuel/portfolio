@@ -36,7 +36,10 @@ export interface Project {
   description: string;
   stack: string[];
   links: { label: string; href: string }[];
-  /** Path of the project's own page on this site, linked from its card. */
+  /**
+   * Path of the project's own page on this site, linked from its card. End it with a slash
+   * ("/projects/foo/"): that is the URL the static build serves, so links skip a redirect.
+   */
   page?: string;
   /** App screenshots under public/, shown as a scrollable strip on the card. */
   screenshots?: { src: string; alt: string; width: number; height: number }[];
@@ -166,7 +169,7 @@ export const profile = {
         "Marketplace of virtual phone numbers for receiving SMS verification codes: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through Brazil's PIX instant payments and USDT. Effect-TS backend sharing typed schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has AI-assisted refunds, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose apps let customers buy numbers and pay in their AI chat.",
       stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
-      page: "/projects/global-sim",
+      page: "/projects/global-sim/",
       screenshots: [
         { src: "/projects/global-sim/landing-light.webp", alt: "Landing page in light mode", width: 1008, height: 596 },
         { src: "/projects/global-sim/landing-dark.webp", alt: "Landing page in dark mode", width: 1008, height: 596 },
@@ -192,7 +195,7 @@ export const profile = {
         "Offline-first Android app for interstate bus trips in Brazil: drivers board passengers by scanning their electronic tickets, report events and track the bus in the background, with or without signal. Every action waits in a persistent queue and syncs in order when the connection returns, and a Rust and Deno backend over NATS reports each trip to ANTT, the national transport regulator. Written with Effect, with an admin dashboard on React Native Web that maps each trip's GPS track, and OpenTelemetry traces that follow a boarding from the phone to the regulator.",
       stack: ["React Native", "Expo", "Effect", "React Native Web", "Rust", "NATS", "OpenTelemetry", "Vitest"],
       links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=monitriip.automa.pro" }],
-      page: "/projects/automa-monitriip",
+      page: "/projects/automa-monitriip/",
       screenshots: [
         { src: "/projects/automa-monitriip/login.webp", alt: "Driver login", width: 600, height: 1300 },
         { src: "/projects/automa-monitriip/trip-search.webp", alt: "Trip search by vehicle and line, with sync progress to the server", width: 600, height: 1300 },
@@ -216,7 +219,7 @@ export const profile = {
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
         { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
       ],
-      page: "/projects/teams-generator",
+      page: "/projects/teams-generator/",
       screenshots: [
         { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
         { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
@@ -235,7 +238,7 @@ export const profile = {
         "Real estate app for realtors who partner with an agency: a shared catalog of listings with photos, a map and offers for sale or rent, a funnel that follows each client from first contact to after-sale, and sales authorizations generated as PDFs and signed by the owner online. React Native on Android and iOS in English and Portuguese, written with Effect, with SMS sign-in and a listing queue that uploads in the background. The Node.js backend shares one typed definition of every route with the app, which also generates its OpenAPI docs, and came with a migration of the agency's legacy MySQL data to PostgreSQL.",
       stack: ["React Native", "Expo", "Effect", "Node.js", "PostgreSQL", "Drizzle ORM", "Typesense"],
       links: [],
-      page: "/projects/broker-partner",
+      page: "/projects/broker-partner/",
       screenshots: [
         { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
         { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
@@ -255,7 +258,7 @@ export const profile = {
         "Warehouse management app for Android handheld scanners that I built alone: receiving, storage, replenishment, picking, checking and truck loading, one scan at a time, with a beep and a vibration for every wrong scan. Workers claim warehouse streets on the server so many devices pick one shipment without overlapping, and supervisors approve exceptions on the worker's device. Written with Effect, over SOAP and REST ERPs, and shipped as over-the-air updates in close loop with a domain expert.",
       stack: ["React Native", "Expo", "TypeScript", "Effect", "Effect Schema", "SOAP"],
       links: [],
-      page: "/projects/toth-wms",
+      page: "/projects/toth-wms/",
       screenshots: [
         { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
         { src: "/projects/toth-wms/menu.webp", alt: "Menu of warehouse operations: picking, checking, receiving, storage, moving, addressing and replenishment", width: 600, height: 1299 },
@@ -277,7 +280,7 @@ export const profile = {
         "Offline-first field sales app for Maroma Sorvetes, an ice cream maker, which I developed alone for three years. Reps follow their routes, take orders priced by each customer's price table with taxes and stock, collect bills, scan and photograph freezers, sign up customers and prospects, and chat with headquarters. A declarative sync engine keeps 32 entities in SQLite up to date over the ERP's SOAP services. Migrated from JavaScript on React Native 0.59 to TypeScript on Expo, with over-the-air updates.",
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
       links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
-      page: "/projects/toth-rep",
+      page: "/projects/toth-rep/",
       screenshots: [
         { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
         { src: "/projects/toth-rep/menu.webp", alt: "Navigation menu", width: 600, height: 1290 },
@@ -297,7 +300,7 @@ export const profile = {
         "Factory floor app for the Toth ERP: operators scan barcodes to record production, count stock and receive or transfer volumes, with the ERP's answer on every scan. Scans are saved on the device and resent when the server is back, so a Wi-Fi drop loses nothing. Camera, external or built-in scanners; React Native + Expo with RTK Query, fp-ts and io-ts.",
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "fp-ts", "io-ts"],
       links: [],
-      page: "/projects/toth-erp-mobile",
+      page: "/projects/toth-erp-mobile/",
       screenshots: [
         { src: "/projects/toth-erp-mobile/terminal-registration.webp", alt: "Registering the terminal by scanning a QR code", width: 600, height: 1298 },
         { src: "/projects/toth-erp-mobile/menu.webp", alt: "Menu: production records, stock count, volume receiving and transfer, settings", width: 600, height: 1298 },

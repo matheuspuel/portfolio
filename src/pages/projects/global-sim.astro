@@ -5,6 +5,7 @@ import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
 import Base from "../../layouts/Base.astro";
+import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
 
 const project = profile.projects.find((p) => p.name === "Global SIM")!;
@@ -150,7 +151,7 @@ const description =
   "Case study of Global SIM, a marketplace of virtual phone numbers for SMS verification: Effect-TS and Rust backend, PIX (Brazilian instant payments) and USDT, AI refund analysis and an MCP server.";
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} image={projectOgImage(project.name)}>
   <Header />
   <main id="main">
     <article>

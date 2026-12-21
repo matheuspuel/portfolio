@@ -178,6 +178,10 @@ ol {
   gap: clamp(0.75rem, 3vw, 2rem);
 }
 .site-header nav a {
+  /* At least 24px tall to meet the WCAG 2.2 minimum target size, also in the no-script fallback. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   text-decoration: none;
   font-size: 0.95rem;
   color: var(--muted);
