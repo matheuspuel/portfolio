@@ -1,6 +1,13 @@
 ---
 import { profile } from "../data/profile";
 import Section from "./Section.astro";
+
+// Case study pages of the projects built in each job, in the job's own order.
+const caseStudies = (names: string[] = []) =>
+  names.flatMap((name) => {
+    const page = profile.projects.find((p) => p.name === name)?.page;
+    return page ? [{ name, page }] : [];
+  });
 ---
 
 <Section id="experience" eyebrow="03" title="Experience">
@@ -29,6 +36,17 @@ import Section from "./Section.astro";
                 <li>{h}</li>
               ))}
             </ul>
+            {caseStudies(job.projects).length > 0 && (
+              <p class="case-studies">
+                <span class="muted">Case studies:</span>{" "}
+                {caseStudies(job.projects).map((c, i) => (
+                  <>
+                    {i > 0 && " · "}
+                    <a href={c.page}>{c.name}</a>
+                  </>
+                ))}
+              </p>
+            )}
             <ul class="tags small" aria-label="Technologies">
               {job.stack.map((s) => (
                 <li>{s}</li>
@@ -39,5 +57,4 @@ import Section from "./Section.astro";
       ))
     }
   </ol>
-
 </Section>

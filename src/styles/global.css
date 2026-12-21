@@ -655,6 +655,13 @@ ol {
   border-radius: 2px;
   background: var(--accent);
 }
+.case-studies {
+  font-size: 0.9rem;
+}
+.case-studies a {
+  color: var(--accent);
+  font-weight: 600;
+}
 
 /* Projects */
 .projects {
