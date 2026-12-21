@@ -24,7 +24,7 @@ const sides = [
   },
   {
     title: "Sellers",
-    text: "Connect devices full of SIM cards and earn a commission on every code their numbers receive. The dashboard shows each device's ports, SIM status, time online and sales, lets them block services on their numbers, and pays out their earnings through PIX or USDT.",
+    text: "Connect devices full of SIM cards and earn a commission on every code their numbers receive. The dashboard shows each device's ports, SIM status, time online and sales, lets them block services on their numbers, and pays out their earnings through PIX, Brazil's instant payment system, or USDT.",
   },
   {
     title: "Admins and support",
@@ -92,13 +92,13 @@ const integrations = [
   "Amazon S3",
   "WhatsApp messaging",
   "Currency exchange rates",
-  "Brazilian postal code (CEP) lookup",
+  "Postal code lookup",
 ];
 
 const engineering = [
   {
     title: "One typed contract for client and server",
-    text: "A shared workspace package holds the HTTP API definitions and domain types as Effect Schemas: money as BigDecimal with its currency, CPF and CNPJ, PIX keys, phone numbers, timestamps. The server implements those definitions and the client derives its API client from them, so a breaking change fails type-checking on both sides instead of in production.",
+    text: "A shared workspace package holds the HTTP API definitions and domain types as Effect Schemas: money as BigDecimal with its currency, Brazilian tax IDs for people and companies (CPF and CNPJ), PIX keys, phone numbers, timestamps. The server implements those definitions and the client derives its API client from them, so a breaking change fails type-checking on both sides instead of in production.",
   },
   {
     title: "From Next.js to React + Vite",
@@ -147,7 +147,7 @@ const stackGroups = [
 
 const title = `Global SIM — ${profile.name}`;
 const description =
-  "Case study of Global SIM, a marketplace of virtual phone numbers for SMS verification: Effect-TS and Rust backend, PIX and USDT payments, AI refund analysis and an MCP server.";
+  "Case study of Global SIM, a marketplace of virtual phone numbers for SMS verification: Effect-TS and Rust backend, PIX (Brazilian instant payments) and USDT, AI refund analysis and an MCP server.";
 ---
 
 <Base title={title} description={description}>
@@ -331,7 +331,7 @@ const description =
             <h3>Money in, money out</h3>
             <p>
               Recharges go through PIX with Mercado Pago, or USDT with NowPayments or Binance, and each gateway confirms
-              payments with its own webhook. Withdrawals go out through PIX, to a CPF, CNPJ, email, phone or random key, all
+              payments with its own webhook. Withdrawals go out through PIX, to a tax ID, email, phone or random key, all
               validated by schemas, or through USDT, and admins approve them. Buyers who pay by bank transfer can upload a
               receipt for an admin to check. Every movement is a transaction in the ledger.
             </p>
