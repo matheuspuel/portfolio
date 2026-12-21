@@ -40,7 +40,7 @@ export interface Project {
   page?: string;
   /** App screenshots under public/, shown as a scrollable strip on the card. */
   screenshots?: { src: string; alt: string; width: number; height: number }[];
-  /** Index of the screenshot a card shows large when the app is a phone app (default 0). */
+  /** Index of the screenshot the project's card shows (default 0). */
   cover?: number;
 }
 
@@ -169,6 +169,7 @@ export const profile = {
       stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
       page: "/projects/global-sim",
+      cover: 3,
       screenshots: [
         { src: "/projects/global-sim/landing-light.webp", alt: "Landing page in light mode", width: 1008, height: 596 },
         { src: "/projects/global-sim/landing-dark.webp", alt: "Landing page in dark mode", width: 1008, height: 596 },

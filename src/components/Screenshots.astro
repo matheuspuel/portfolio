@@ -6,24 +6,24 @@ interface Props {
   /** Project name, for accessible labels. */
   name: string;
   shots: NonNullable<Project["screenshots"]>;
-  /** "strip": small thumbnails in one scrollable row (cards). "grid": larger thumbnails that wrap (project pages). */
-  layout?: "strip" | "grid";
-  /** Strip only: index of a phone screenshot to show large instead of the row of thumbnails.
-   * The default slot (the card's stack chips) goes beside that screenshot, or below the thumbnails. */
+  /** "card": one large cover screenshot and a link to the rest. "grid": captioned thumbnails that wrap (project pages). */
+  layout?: "card" | "grid";
+  /** Card only: index of the screenshot to show. The default slot (the card's stack chips) goes
+   * beside a phone screenshot, or below a landscape one. */
   cover?: number;
 }
-const { name, shots, layout = "strip", cover = 0 } = Astro.props;
+const { name, shots, layout = "card", cover = 0 } = Astro.props;
 // Phone screenshots get narrower, uncropped grid cells.
 const portrait = shots.every((s) => s.height > s.width);
-// On cards, a phone screenshot is too small to read as a thumbnail, so phone apps show one large cover shot.
-const coverShot = layout === "strip" && shots[cover] && shots[cover].height > shots[cover].width ? shots[cover] : undefined;
+const coverShot = layout === "card" ? (shots[cover] ?? shots[0]) : undefined;
+const coverIndex = coverShot ? shots.indexOf(coverShot) : 0;
 ---
 
 <div class="shots" data-shots>
   {coverShot ? (
-    <div class="shot-cover">
+    <div class:list={["shot-cover", { "shot-cover-wide": coverShot.width >= coverShot.height }]}>
       <div class="shot-cover-main">
-        <a href={coverShot.src} target="_blank" rel="noopener" data-shot={cover} aria-label={`Open screenshot: ${coverShot.alt}`}>
+        <a href={coverShot.src} target="_blank" rel="noopener" data-shot={coverIndex} aria-label={`Open screenshot: ${coverShot.alt}`}>
           <img src={coverShot.src} width={coverShot.width} height={coverShot.height} alt="" loading="lazy" decoding="async" />
         </a>
         {shots.length > 1 && (
@@ -38,20 +38,19 @@ const coverShot = layout === "strip" && shots[cover] && shots[cover].height > sh
       </div>
     </div>
   ) : (
-  <ul class:list={["card-shots", { "shots-grid": layout === "grid", "shots-portrait": layout === "grid" && portrait }]} aria-label={`${name} screenshots`}>
+  <ul class:list={["card-shots", "shots-grid", { "shots-portrait": portrait }]} aria-label={`${name} screenshots`}>
     {
       shots.map((shot, i) => (
         <li>
           <a href={shot.src} target="_blank" rel="noopener" data-shot={i} aria-label={`Open screenshot: ${shot.alt}`}>
             <img src={shot.src} width={shot.width} height={shot.height} alt="" loading="lazy" decoding="async" />
           </a>
-          {layout === "grid" && <span class="shot-caption">{shot.alt}</span>}
+          <span class="shot-caption">{shot.alt}</span>
         </li>
       ))
     }
   </ul>
   )}
-  {!coverShot && <slot />}
   <dialog class="carousel" aria-label={`${name} screenshots`}>
     <div class="carousel-track" data-track>
       {
