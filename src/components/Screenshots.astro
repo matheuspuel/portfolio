@@ -56,7 +56,8 @@ const coverIndex = coverShot ? shots.indexOf(coverShot) : 0;
       {
         shots.map((shot, i) => (
           <figure class="carousel-slide" aria-label={`${i + 1} of ${shots.length}`}>
-            <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" />
+            <img src={shot.src} width={shot.width} height={shot.height} alt="" loading="lazy" decoding="async" />
+            <figcaption class="carousel-caption">{shot.alt}</figcaption>
           </figure>
         ))
       }

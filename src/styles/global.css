@@ -655,6 +655,13 @@ ol {
   border-radius: 2px;
   background: var(--accent);
 }
+.case-studies {
+  font-size: 0.9rem;
+}
+.case-studies a {
+  color: var(--accent);
+  font-weight: 600;
+}
 
 /* Projects */
 .projects {
@@ -913,6 +920,8 @@ ol {
 .carousel-slide {
   flex: 0 0 100%;
   display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
   align-items: center;
   justify-content: center;
   margin: 0;
@@ -923,10 +932,18 @@ ol {
 .carousel-slide img {
   display: block;
   max-width: 100%;
-  max-height: calc(100dvh - 7rem);
+  max-height: calc(100dvh - 10rem);
   width: auto;
   height: auto;
+  min-height: 0;
   border-radius: 12px;
+}
+.carousel-caption {
+  max-width: 48rem;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  text-align: center;
+  color: rgb(255 255 255 / 0.85);
 }
 .carousel-btn {
   position: absolute;
