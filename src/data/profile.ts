@@ -146,7 +146,7 @@ export const profile = {
       start: "Jan 2020",
       end: "Jan 2024",
       highlights: [
-        "Built Toth WMS, a warehouse management app for manufacturers and freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
+        "Built Toth WMS alone (520 of 526 commits), a warehouse management app for Android handheld scanners covering nine operations from receiving to truck loading, with sounds and haptics on every scan, supervisor approval in the aisle and many devices picking the same shipment without conflicts.",
         "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
         "Built Broker Partner nearly single-handedly, a real estate app for an agency's partner realtors (React Native on Android and iOS, English and Portuguese): listings, a sales funnel and e-signed sales authorizations, with a Node.js + Effect backend sharing typed routes and schemas with the app.",
         "Migrated Broker Partner's legacy data from MySQL to a redesigned PostgreSQL schema, photos included, for better organization and performance.",
@@ -251,9 +251,10 @@ export const profile = {
       logo: { src: "/projects/toth-wms.webp", width: 160, height: 160, fill: true },
       tagline: "SCL Engenharia de Software",
       description:
-        "Warehouse management app for manufacturers and freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once, with coordination to avoid conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
-      stack: ["React Native", "TypeScript"],
+        "Warehouse management app for Android handheld scanners that I built alone: receiving, storage, replenishment, picking, checking and truck loading, one scan at a time, with a beep and a vibration for every wrong scan. Workers claim warehouse streets on the server so many devices pick one shipment without overlapping, and supervisors approve exceptions on the worker's device. Written with Effect, over SOAP and REST ERPs, and shipped as over-the-air updates in close loop with a domain expert.",
+      stack: ["React Native", "Expo", "TypeScript", "Effect", "Effect Schema", "SOAP"],
       links: [],
+      page: "/projects/toth-wms",
       screenshots: [
         { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
         { src: "/projects/toth-wms/menu.webp", alt: "Menu of warehouse operations: picking, checking, receiving, storage, moving, addressing and replenishment", width: 600, height: 1299 },
