@@ -165,7 +165,7 @@ export const profile = {
         "Designed the Effect-TS backend with Prisma and PostgreSQL around one typed API contract shared with the front end, alongside Rust workers over NATS — traced end to end with OpenTelemetry, from the browser down to each SQL query, and shipped as Docker images.",
         "Made SIM card allocation safe under concurrent requests with a single SQL query and a partial unique index, and recorded every balance change in a typed ledger, so commissions and refunds always add up.",
         "Built AI analysis of refund requests, and an OAuth-secured MCP server that lets customers buy numbers and admins run operations straight from AI chats.",
-        "Worked straight from the product owner's requests and usually had them running the same day or the next. Asked which of my changes made the biggest difference, the product owner named that speed of delivery.",
+        "Worked straight from the product owner's requests and usually had them running the same day or the next. That speed let the business move fast and react quickly to changes, metrics and feedback.",
         "Built the app and admin dashboard of Automa Monitriip, which reports interstate bus trips to ANTT, Brazil's transport regulator: drivers board passengers by scanning electronic tickets, with or without signal, while a persistent queue syncs every action in order. The dashboard shares logic and UI through React Native Web.",
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
