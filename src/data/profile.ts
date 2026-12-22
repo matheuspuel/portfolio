@@ -225,6 +225,7 @@ export const profile = {
         { src: "/projects/global-sim/sign-up.webp", alt: "Sign-up form", width: 1600, height: 1000 },
         { src: "/projects/global-sim/dashboard-light.webp", alt: "Customer dashboard in light mode", width: 1600, height: 1000 },
         { src: "/projects/global-sim/dashboard-dark.webp", alt: "Customer dashboard in dark mode", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/ai-chat.webp", alt: "AI chat in the customer dashboard, still under development", width: 1600, height: 1000 },
         { src: "/projects/global-sim/request-number.webp", alt: "Requesting a new virtual number, with pending activations", width: 1600, height: 1000 },
         { src: "/projects/global-sim/activations.webp", alt: "Activation history with daily digest and filters", width: 1600, height: 1000 },
         { src: "/projects/global-sim/device.webp", alt: "Seller device view with SIM card ports, sales and status", width: 1600, height: 1000 },
