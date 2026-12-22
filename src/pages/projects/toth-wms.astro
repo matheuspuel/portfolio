@@ -1,0 +1,338 @@
+---
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Screenshots from "../../components/Screenshots.astro";
+import Section from "../../components/Section.astro";
+import Base from "../../layouts/Base.astro";
+import { projectOgImage } from "../../data/og";
+import { profile } from "../../data/profile";
+
+const project = profile.projects.find((p) => p.name === "Toth WMS")!;
+
+const facts = ["2023 – 2024", "Sole developer", "40 releases in 8 months", "Android handheld scanners"];
+
+const people = [
+  {
+    title: "Warehouse workers",
+    text: "Carry a rugged Android handheld with a built-in barcode scanner. They sign in, pick an operation from the menu and are walked through it one scan at a time: the shelf address, the product, the quantity. The app tells them right away, with a beep and a vibration, when they scanned the wrong thing.",
+  },
+  {
+    title: "Supervisors",
+    text: "Use the same app with more power: they pick which street of the warehouse to work on, skip items that can't be found, and can see the quantities on the invoice. When a worker needs one of those, the supervisor signs in on the worker's device, right there in the aisle, and the worker carries on.",
+  },
+  {
+    title: "Loading crews",
+    text: "Load the trucks that leave the warehouse. They open the shipment by the truck's plate, scan each invoice and its products as they go into the truck, and close each invoice as complete or with a restriction. The phone's location is recorded in the background and sent with the shipment's activity log.",
+  },
+];
+
+const flow = [
+  {
+    title: "Receive",
+    text: "A receiving is opened by the code of the incoming load, or generated on the spot by scanning the products that arrived. Workers count each product by box or unit without seeing what the invoice says, so they count what is really there. A receiving that doesn't match the invoice needs a supervisor to finish.",
+  },
+  {
+    title: "Address and store",
+    text: "To store a pallet, the worker scans its label, then the address it goes to, written as street, module, level and position (A.1.0.1); an address that is already taken, or a pallet already stored, is refused. Addressing links each product to the picking address it is taken from.",
+  },
+  {
+    title: "Move and replenish",
+    text: "Any product can be moved from one address to another by scanning both. Replenishment lists, street by street, the picking addresses that are running low, either for the day's shipments or for general stock, and guides the worker to bring stock down from the reserve.",
+  },
+  {
+    title: "Pick",
+    text: "Picking follows a map: the list of products a shipment needs. The app walks the worker through it in route order, street by street, asking for the address, the product barcode and the quantity at each stop. Products are picked by the box or by the unit into a numbered cart, and the shipment ends at a loading dock.",
+  },
+  {
+    title: "Check",
+    text: "A second worker checks the picked map, scanning each product and counting it, again without seeing the expected quantity unless a supervisor allows it. The map closes as complete, or with a restriction approved by a supervisor.",
+  },
+  {
+    title: "Load",
+    text: "The loading crew opens the truck's shipment, scans each invoice's access key, then each product going into the truck, invoice after invoice. When the day is over, they finish it and the shipment's status goes back to the company's system.",
+  },
+];
+
+const architecture = [
+  {
+    layer: "Device",
+    nodes: [
+      { name: "Android handheld", detail: "Rugged scanner whose built-in reader types each barcode into the focused field" },
+      { name: "Device services", detail: "Sounds, haptics, background location, network state, storage, back button and splash screen, each behind an interface" },
+    ],
+  },
+  {
+    layer: "App",
+    nodes: [
+      { name: "Effect runtime", detail: "The whole app is one Effect program, built from layers of services at start-up" },
+      { name: "State", detail: "One immutable state tree in an Effect Ref, read and updated through optics and saved on every change" },
+      { name: "Modules", detail: "Nine operations, each with its own state, routes, events, API and storage" },
+      { name: "UI", detail: "React Native components written as typed functions instead of JSX, light and dark themes" },
+    ],
+  },
+  {
+    layer: "Backends",
+    nodes: [
+      { name: "Company ERP", detail: "SOAP web service with Base64-encoded XML payloads, 30 operations" },
+      { name: "Toth API", detail: "REST endpoints of SCL's own ERP: sign-in, picking, moving and shipment loading" },
+    ],
+  },
+  {
+    layer: "Ops",
+    nodes: [
+      { name: "Telemetry", detail: "Logs kept on the device and sent in batches to a log server" },
+      { name: "EAS", detail: "Android builds per variant and over-the-air updates per channel" },
+      { name: "GitHub Actions", detail: "Type check, lint with automatic fixes and tests on every push" },
+    ],
+  },
+];
+
+const modules = [
+  "Picking",
+  "Checking",
+  "Receiving",
+  "Generate receiving",
+  "Storage",
+  "Moving",
+  "Addressing",
+  "Replenishment",
+  "Shipment loading",
+];
+
+const engineering = [
+  {
+    title: "Many workers, one shipment",
+    text: "A large shipment is picked by several workers at once. Before a worker enters a street, the app asks the server to claim it; if another device already holds it, the app moves on to the next free street, so two people never pick the same shelf. A shipment closes only when the server confirms every street is done, users can't be signed in on two devices, and a worker who leaves halfway releases the shipment for the others.",
+  },
+  {
+    title: "Back where you left off",
+    text: "Handhelds get dropped, run out of battery and kill apps. The state is saved on the device a second after each change, and on start-up the app rebuilds the screen stack of the operation in progress: the street, the item, the box or unit mode, the cart. A worker who restarts the app mid-picking lands on the same item they were scanning.",
+  },
+  {
+    title: "Legacy formats behind typed schemas",
+    text: "One ERP speaks SOAP, with the real payload as XML encoded in Base64 inside the envelope; the other answers with records split by # characters, S and N for booleans and dates as day/month/year text. Effect Schema decodes all of them into the same domain types, such as branded positive integers, barcodes and storage addresses, and every failure becomes a message in Portuguese that says what went wrong.",
+  },
+  {
+    title: "One app, two backends",
+    text: "The app served two companies whose systems work differently. The API is an Effect service with one implementation per backend, chosen from the server the device is configured for, and the profile it brings turns modules on or off. Picking has two models behind one flow: by customer delivery for one company, by street and dock for the other, including a separate flow for domestic market shipments.",
+  },
+  {
+    title: "Feedback made for a noisy warehouse",
+    text: "Workers keep their eyes on the shelves, not the screen. Each step focuses the field the scanner types into; a wrong address, barcode or quantity plays an error beep, vibrates, clears the field and waits for the next scan. Too many or too few units are both rejected, and when checking, the quantity can be pinned to one to count item by item.",
+  },
+  {
+    title: "Supervisor approval in the aisle",
+    text: "Skipping an item, finishing a count that doesn't match, and revealing the invoice's quantities all need a supervisor. Instead of a trip to the office, the supervisor types their credentials in a form over the worker's screen; the server checks them and the original action resumes. Supervisors skip the form for their own work.",
+  },
+  {
+    title: "Services that can be swapped",
+    text: "Sounds, haptics, location, network, storage, the API and telemetry are all Effect services provided as layers, so a module never touches a native API directly. Integration tests run each module's live API against a staging server and compare the answers with recorded responses, and the same interfaces have mock implementations for working without a server.",
+  },
+  {
+    title: "Small releases, straight to the floor",
+    text: "Each change comes with a changeset. Patches go out as over-the-air updates with EAS Update, applied the next time the app opens, while the runtime version pins major and minor so native changes ship as a new APK. Development, preview, staging and production builds install side by side, each on its own update channel.",
+  },
+];
+
+const stackGroups = [
+  { name: "App", items: ["React Native", "Expo", "TypeScript", "Effect", "Effect Schema", "@effect/platform", "@fp-ts/optic"] },
+  { name: "Device", items: ["expo-location", "expo-task-manager", "expo-av", "expo-haptics", "AsyncStorage", "NetInfo"] },
+  { name: "Integration", items: ["SOAP", "XML (xml-js)", "Base64", "REST"] },
+  { name: "Quality", items: ["Vitest", "ESLint (functional)", "Prettier", "cspell", "GitHub Actions"] },
+  { name: "Releases", items: ["EAS Build", "EAS Update", "Changesets"] },
+];
+
+const title = `Toth WMS — ${profile.name}`;
+const description =
+  "Case study of Toth WMS, a warehouse management app for Android handheld scanners: receiving, storage, picking, checking, replenishment and truck loading, with many devices working on the same shipment.";
+---
+
+<Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class:list={["card-logo", "project-logo", { "card-logo-fill": project.logo.fill }]} aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline} · Case study</p>
+            <h1>{project.name}</h1>
+          </div>
+        </div>
+        <p class="lead">
+          A warehouse management app for Android handheld scanners. It takes goods from the supplier's truck to the
+          customer's, one scan at a time: receiving, storage, picking, checking, replenishment and loading, with many
+          workers on the same shipment at once.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <ul class="tags small project-stack" aria-label="Technologies">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </header>
+
+      <Section id="screenshots" eyebrow="01" title="Screenshots">
+        {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
+      </Section>
+
+      <Section id="product" eyebrow="02" title="The product">
+        <div class="prose">
+          <p>
+            Toth WMS is the warehouse side of Toth, the ERP made by SCL Engenharia de Software. In a warehouse every product, shelf address and pallet carries a barcode, and
+            every movement has to be recorded as it happens, or the stock in the system drifts away from the stock on the
+            shelves.
+          </p>
+          <p>
+            The app runs on rugged Android handhelds and replaces an older Free Pascal app written for Windows CE
+            collectors. It started in May 2023 as a shipment loading app and grew, release after release, into nine
+            warehouse operations, used by two companies with very different systems behind them. The app is in
+            Portuguese.
+          </p>
+          <p>
+            I was its only developer: I wrote 520 of its 526 commits, from the first screen to version 1.6.26, working
+            next to a domain expert who knew the warehouses and shipping new versions as soon as each change was ready.
+          </p>
+        </div>
+        <ul class="feature-grid">
+          {
+            people.map((s) => (
+              <li class="feature">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="flow" eyebrow="03" title="From dock to dock">
+        <p class="section-intro muted">
+          Each operation is a module of the app, and together they follow a product through the warehouse.
+        </p>
+        <ol class="steps">
+          {
+            flow.map((s, i) => (
+              <li class="step">
+                <span class="step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="architecture" eyebrow="04" title="Architecture">
+        <p class="section-intro muted">
+          A React Native app written as one Effect program, talking to whichever ERP the warehouse runs on its own
+          network.
+        </p>
+        <div class="arch" role="list" aria-label="System layers">
+          {
+            architecture.map((row) => (
+              <div class="arch-row" role="listitem">
+                <h3 class="arch-layer">{row.layer}</h3>
+                <ul class="arch-nodes">
+                  {row.nodes.map((n) => (
+                    <li class="arch-node">
+                      <strong>{n.name}</strong>
+                      <span>{n.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <h3 class="label integrations-label">Modules</h3>
+        <ul class="tags">
+          {modules.map((m) => <li>{m}</li>)}
+        </ul>
+      </Section>
+
+      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+        <ul class="feature-grid">
+          {
+            engineering.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="picking" eyebrow="06" title="A closer look at picking">
+        <div class="two-col">
+          <div class="prose">
+            <h3>Street by street</h3>
+            <p>
+              Picking was the busiest module and changed the most. A map arrives with each product's address, barcodes
+              for the box and the unit, and the quantity on the invoice. The app sorts the work by street and walks it in
+              order, so the worker never doubles back, and records how long each product took to pick. When a street is
+              done, the next one is claimed on the server before the worker walks to it.
+            </p>
+            <p>
+              Supervisors choose the street themselves instead, and see the list of what is left. At the end, the
+              worker scans the loading dock the shipment goes to, and the map is closed only if every street is
+              finished.
+            </p>
+          </div>
+          <div class="prose">
+            <h3>Boxes, units and carts</h3>
+            <p>
+              Products leave the shelf in closed boxes or as loose units, and the same shipment can need both. The
+              worker chooses which kind to pick; loose units go into a numbered cart, scanned at the start and changed
+              whenever it fills up. The barcode decides what was scanned: a box barcode counts boxes, a unit barcode
+              counts units, and each only while there is still some of that kind left to pick.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="stack" eyebrow="07" title="Stack">
+        <div class="other-skills">
+          {
+            stackGroups.map((g) => (
+              <div>
+                <h4>{g.name}</h4>
+                <ul class="tags small">
+                  {g.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Want to know more about how Toth WMS was built, or build something like it?</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/#projects">See other projects</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>

@@ -23,6 +23,8 @@ export interface Experience {
   /** Résumé PDF only: replaces `highlights` when the page limit bites. */
   resumeHighlights?: string[];
   stack: string[];
+  /** Names of `projects` built in this job; those with a `page` are linked as case studies. */
+  projects?: string[];
 }
 
 export interface Project {
@@ -33,13 +35,21 @@ export interface Project {
    */
   logo: { src: string; width: number; height: number; fill?: boolean } | { icon: IconName };
   tagline?: string;
+  /** Short text for the homepage card; the case study page has the details. */
   description: string;
+  /** Résumé PDF only: one short line before the links ("" for links only); the case study page has the details. */
+  resumeLine?: string;
   stack: string[];
   links: { label: string; href: string }[];
-  /** Path of the project's own page on this site, linked from its card. */
+  /**
+   * Path of the project's own page on this site, linked from its card. End it with a slash
+   * ("/projects/foo/"): that is the URL the static build serves, so links skip a redirect.
+   */
   page?: string;
   /** App screenshots under public/, shown as a scrollable strip on the card. */
   screenshots?: { src: string; alt: string; width: number; height: number }[];
+  /** Index of the screenshot the project's card shows (default 0). */
+  cover?: number;
 }
 
 export type StackIconName =
@@ -76,8 +86,10 @@ export interface Education {
 export interface ResumeOverrides {
   /** Summary paragraph; defaults to `tagline`. */
   summary?: string;
-  /** Project names to include, in order; defaults to all projects. */
+  /** Project names to include, one line each, in order; defaults to all projects. */
   projects?: string[];
+  /** Skill groups, each meant to fit on one line; defaults to the preferred stack plus `otherSkills`. */
+  skills?: SkillGroup[];
 }
 
 export interface SpokenLanguage {
@@ -98,13 +110,13 @@ export const profile = {
   location: "Santa Catarina, Brazil",
   // Seniority and hiring logistics, shown up front in the hero.
   facts: [
-    "6+ years in production",
+    "7+ years in production",
     "Santa Catarina, Brazil (UTC−3)",
     "Overlaps US East hours",
     "Remote, as contractor or employee",
   ],
   // Hiring terms in one line, for the résumé header.
-  workTerms: "Remote · UTC−3 · contractor or employee",
+  workTerms: "Remote · UTC−3 · Contractor or employee",
   availability: "Open to new opportunities",
   email: "matheuspuel@gmail.com",
   // Generated from this file on every build (see src/integrations/resume-pdf.ts).
@@ -112,7 +124,24 @@ export const profile = {
   resume: {
     // Leads with the Effect contributions: they're the least common credential here.
     summary:
-      "I build type-safe, full stack products with TypeScript, Effect and React Native — from offline-first mobile apps to observable, production-grade backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
+      "I build type-safe, full stack products with TypeScript, Effect and React Native, from offline-first mobile apps to observable backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
+    // The work projects are already in the Experience bullets; the site's case studies hold the detail.
+    projects: ["Teams Generator", "Open source"],
+    // The site's preferred stack spread over these groups, keeping only the most relevant items.
+    skills: [
+      {
+        name: "Backend & data",
+        items: ["TypeScript", "Effect", "Node.js", "Bun", "Rust", "PostgreSQL", "Prisma", "Drizzle ORM", "SQL"],
+      },
+      {
+        name: "Frontend & mobile",
+        items: ["React", "React Native", "Expo", "Vite", "Tailwind CSS", "Next.js", "TanStack Query"],
+      },
+      {
+        name: "Testing & ops",
+        items: ["Vitest", "Playwright", "Testing Library", "OpenTelemetry", "Docker", "Cloudflare", "Alchemy"],
+      },
+    ],
   } satisfies ResumeOverrides as ResumeOverrides,
 
   about: [
@@ -129,30 +158,52 @@ export const profile = {
   experience: [
     {
       company: "IKNOW 360",
-      role: "Full Stack Software Engineer (TypeScript + Rust)",
+      role: "Full Stack Software Engineer",
       start: "Feb 2024",
       highlights: [
-        "Building Global SIM, a marketplace of virtual phone numbers: React + Tailwind front end in English and Portuguese, light and dark modes, integrated with payment processors, which I migrated from Next.js to React + Vite.",
-        "Designed the backend with Effect-TS, Prisma and PostgreSQL to keep a large system's complexity under control, alongside Rust microservices — all traced end to end with OpenTelemetry and shipped as Docker images.",
-        "Built a refund pipeline with AI analysis of refund requests, and an MCP server that lets the team query data and run operations straight from AI chat interfaces.",
-        "Built Automa Monitriip, a local-first React Native + Expo app for public transport fleets: ticket scanning and vehicle tracking that keep working offline and sync to government agencies for regulatory compliance, plus an admin dashboard sharing logic and UI through React Native Web.",
+        "Building Global SIM, a marketplace of virtual phone numbers for SMS verification: buyers rent numbers by service and country, sellers earn from their SIM cards, and both pay or withdraw through PIX (Brazil's instant payments) and USDT. Migrated its React + Tailwind dashboard from Next.js to React + Vite.",
+        "Designed the Effect-TS backend with Prisma and PostgreSQL around one typed API contract shared with the front end, alongside Rust workers over NATS — traced end to end with OpenTelemetry, from the browser down to each SQL query, and shipped as Docker images.",
+        "Made SIM card allocation safe under concurrent requests with a single SQL query and a partial unique index, and recorded every balance change in a typed ledger, so commissions and refunds always add up.",
+        "Built AI analysis of refund requests, and an OAuth-secured MCP server that lets customers buy numbers and admins run operations straight from AI chats.",
+        "Built the app and admin dashboard of Automa Monitriip, which reports interstate bus trips to ANTT, Brazil's transport regulator: drivers board passengers by scanning electronic tickets, with or without signal, while a persistent queue syncs every action in order. The dashboard shares logic and UI through React Native Web.",
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
-      stack: ["TypeScript", "Effect", "Rust", "React", "Vite", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "OpenTelemetry", "Docker", "Testing Library"],
+      resumeHighlights: [
+        "Building Global SIM, a virtual number marketplace for SMS verification, paid via PIX and USDT.",
+        "Designed its Effect-TS backend around one typed API contract shared with the React app.",
+        "Added Rust workers over NATS, and OpenTelemetry traces from the browser to each SQL query.",
+        "Made SIM allocation safe under concurrency with one SQL query and a partial unique index.",
+        "Kept every balance change in a typed ledger, so commissions and refunds always add up.",
+        "Launched AI refund analysis and an OAuth-secured MCP server for buying numbers in AI chats.",
+        "Developed Automa Monitriip, reporting bus trips to ANTT, with offline scans synced in order.",
+        "Covered critical paths, offline sync included, with Vitest, Testing Library and Playwright.",
+      ],
+      projects: ["Global SIM", "Automa Monitriip"],
+      stack: ["TypeScript", "Effect", "Rust", "React", "Vite", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "NATS", "OpenTelemetry", "Docker", "Testing Library"],
     },
     {
       company: "SCL Engenharia de Software",
-      role: "TypeScript Full Stack Software Engineer (Node.js + React Native)",
+      role: "Full Stack Software Engineer",
       start: "Jan 2020",
       end: "Jan 2024",
       highlights: [
-        "Built Toth WMS, a warehouse management app for manufacturers and freight companies using camera, barcode scanning, location, sounds and haptics, with supervisor-only authorization and many devices coordinating on the same invoice for fast, conflict-free shipment loading.",
-        "Shipped small releases about twice a day in close loop with a domain expert, leading to very satisfied customers.",
-        "Built Broker Partner, a real estate app for realtors (React Native on Android and iOS, English and Portuguese) with a Node.js + Express backend in a monorepo.",
-        "Migrated a legacy backend's data from MySQL to a redesigned PostgreSQL schema for better organization and performance.",
-        "Maintained Toth Rep Maroma, the sales representatives' app for Maroma Sorvetes, and gradually migrated it from JavaScript to TypeScript.",
+        "Built Toth WMS alone (520 of 526 commits), a warehouse app for Android handheld scanners from receiving to truck loading: workers claim warehouse streets on the server so many devices pick one shipment without overlap, and supervisors approve exceptions in the aisle.",
+        "Built Broker Partner nearly single-handedly (831 of 871 commits), a real estate app for an agency's partner realtors on Android and iOS: listings, a sales funnel and e-signed sales authorizations, with a Node.js + Effect backend that shares one typed definition of every route with the app.",
+        "Migrated Broker Partner's legacy MySQL data, photos included, to a redesigned PostgreSQL schema with a migration program written in Effect.",
+        "Sole developer of Toth Rep, the offline-first field sales app of Maroma Sorvetes, for three years: moved it from JavaScript on React Native 0.59 to TypeScript on Expo, and replaced per-table sync code with a declarative engine for 32 entities.",
+        "Built Toth ERP Mobile alone, the Toth ERP's barcode app for the factory floor, whose scans are saved on the device and resent when the network drops.",
+        "Shipped small releases about twice a day, mostly as over-the-air updates, in close loop with a domain expert.",
       ],
-      stack: ["TypeScript", "React Native", "Node.js", "Express", "PostgreSQL", "MySQL", "Domain-Driven Design"],
+      resumeHighlights: [
+        "Owned Toth WMS (520 of 526 commits), a handheld scanner app from receiving to loading.",
+        "Built Broker Partner (831 of 871 commits), a real estate app for iOS and Android, on Effect.",
+        "Migrated its legacy MySQL data to a redesigned PostgreSQL schema with an Effect program.",
+        "Ran Toth Rep alone for three years: ported it to TypeScript, wrote a 32-entity sync engine.",
+        "Created Toth ERP Mobile alone, a factory barcode app whose scans survive network drops.",
+        "Shipped small releases about twice a day, mostly over the air, with a domain expert.",
+      ],
+      projects: ["Toth WMS", "Broker Partner", "Toth Rep", "Toth ERP Mobile"],
+      stack: ["TypeScript", "React Native", "Expo", "Effect", "Redux Toolkit", "fp-ts", "Node.js", "Express", "PostgreSQL", "MySQL", "SQLite", "Drizzle ORM", "Domain-Driven Design"],
     },
   ] satisfies Experience[] as Experience[],
 
@@ -162,10 +213,11 @@ export const profile = {
       logo: { src: "/projects/global-sim.webp", width: 160, height: 160 },
       tagline: "IKNOW 360",
       description:
-        "Marketplace of virtual phone numbers for receiving SMS verification codes: sellers connect devices full of SIM cards, buyers rent numbers per service and country, and both pay or withdraw through PIX and USDT. Effect-TS backend sharing typed API schemas with the React front end, Rust microservices over NATS, and OpenTelemetry traces from the browser to the database. Also has an AI-assisted refund pipeline, a public REST API with OpenAPI docs, and an OAuth-secured MCP server whose interactive apps let customers buy numbers and pay without leaving their AI chat.",
+        "Marketplace of virtual phone numbers for receiving SMS verification codes, for privacy, QA testing or signing up without a local number: buyers rent numbers, sellers earn from their SIM cards. Effect-TS and Rust backend, AI-assisted refunds and an MCP server for buying numbers from AI chats.",
       stack: ["React", "Vite", "Effect", "Prisma", "PostgreSQL", "Rust", "NATS", "OpenTelemetry", "MCP"],
       links: [{ label: "globalsim.xyz", href: "https://globalsim.xyz" }],
-      page: "/projects/global-sim",
+      page: "/projects/global-sim/",
+      cover: 3,
       screenshots: [
         { src: "/projects/global-sim/landing-light.webp", alt: "Landing page in light mode", width: 1008, height: 596 },
         { src: "/projects/global-sim/landing-dark.webp", alt: "Landing page in dark mode", width: 1008, height: 596 },
@@ -188,9 +240,11 @@ export const profile = {
       logo: { src: "/projects/automa-monitriip.webp", width: 160, height: 160, fill: true },
       tagline: "IKNOW 360",
       description:
-        "Local-first fleet tracking app for public transport companies. Drivers scan tickets and track location even without internet; data syncs when the connection returns and is reported to government agencies.",
-      stack: ["React Native", "Expo", "React Native Web", "Vitest", "Testing Library"],
-      links: [],
+        "Offline-first Android app for interstate bus drivers in Brazil: they board passengers by scanning tickets and track the trip with or without signal, and every trip is reported to the national transport regulator.",
+      stack: ["React Native", "Expo", "Effect", "React Native Web", "Rust", "NATS", "OpenTelemetry", "Vitest"],
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=monitriip.automa.pro" }],
+      page: "/projects/automa-monitriip/",
+      cover: 2,
       screenshots: [
         { src: "/projects/automa-monitriip/login.webp", alt: "Driver login", width: 600, height: 1300 },
         { src: "/projects/automa-monitriip/trip-search.webp", alt: "Trip search by vehicle and line, with sync progress to the server", width: 600, height: 1300 },
@@ -208,12 +262,15 @@ export const profile = {
       logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
       tagline: "50K+ downloads",
       description:
-        "My own app that splits players into balanced teams using each player's position and skill level. Supports soccer, futsal, volleyball, basketball or custom modalities, multiple groups, sharing results and exporting data. Written in TypeScript with Effect; light and dark modes, English and Portuguese.",
-      stack: ["React Native", "TypeScript", "Effect"],
+        "My own app, built and released solo since 2022, with 50K+ downloads on Google Play and the App Store. It splits players into teams balanced by position and skill rating, for any sport. Local-first React Native + Expo app written with Effect.",
+      resumeLine: "My own React Native + Effect app.",
+      stack: ["React Native", "Expo", "TypeScript", "Effect", "fast-check"],
       links: [
         { label: "Google Play", href: "https://play.google.com/store/apps/details?id=dev.matheuspuel.sorteiotimes" },
         { label: "App Store", href: "https://apps.apple.com/us/app/teams-generator/id6476064177" },
       ],
+      page: "/projects/teams-generator/",
+      cover: 2,
       screenshots: [
         { src: "/projects/teams-generator/groups.webp", alt: "Groups screen listing groups by sport", width: 648, height: 1304 },
         { src: "/projects/teams-generator/group.webp", alt: "Group screen with players, their positions and ratings", width: 648, height: 1304 },
@@ -229,9 +286,11 @@ export const profile = {
       logo: { src: "/projects/broker-partner.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
       description:
-        "Real estate app for realtors: a sales funnel of opportunities from first contact to after-sale, property listings with photos and sharing, and SMS sign-in. React Native on Android and iOS in English and Portuguese, with a Node.js + Express backend in a monorepo.",
-      stack: ["React Native", "TypeScript", "Node.js", "Express", "PostgreSQL"],
+        "Real estate app for an agency's partner realtors on Android and iOS: shared listings, a sales funnel and sales authorizations signed online, backed by a Node.js + Effect API.",
+      stack: ["React Native", "Expo", "Effect", "Node.js", "PostgreSQL", "Drizzle ORM", "Typesense"],
       links: [],
+      page: "/projects/broker-partner/",
+      cover: 4,
       screenshots: [
         { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
         { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
@@ -248,9 +307,11 @@ export const profile = {
       logo: { src: "/projects/toth-wms.webp", width: 160, height: 160, fill: true },
       tagline: "SCL Engenharia de Software",
       description:
-        "Warehouse management app for manufacturers and freight companies, covering receiving, storage, picking, checking, replenishment and shipment loading. Workers scan barcodes with the camera, guided by sounds and haptics; sensitive steps need a supervisor's authorization, and many devices work on the same invoice at once, with coordination to avoid conflicts. Shipped in small releases about twice a day, in close loop with a domain expert.",
-      stack: ["React Native", "TypeScript"],
+        "Warehouse management app for Android handheld scanners that I built alone: receiving to truck loading, one scan at a time, with many devices picking the same shipment.",
+      stack: ["React Native", "Expo", "TypeScript", "Effect", "Effect Schema", "SOAP"],
       links: [],
+      page: "/projects/toth-wms/",
+      cover: 2,
       screenshots: [
         { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
         { src: "/projects/toth-wms/menu.webp", alt: "Menu of warehouse operations: picking, checking, receiving, storage, moving, addressing and replenishment", width: 600, height: 1299 },
@@ -269,9 +330,10 @@ export const profile = {
       logo: { src: "/projects/toth-rep.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
       description:
-        "Sales representatives' app for Maroma Sorvetes, an ice cream maker. Reps follow their route of customers, take orders with taxes and credit limits, photograph freezers and storefronts on each visit, sign up new customers, chat with headquarters about each customer and track their sales targets. Works offline on the road and syncs with the company's system when back online. I maintained it and gradually migrated it from JavaScript to TypeScript.",
-      stack: ["React Native", "TypeScript", "JavaScript"],
-      links: [],
+        "Offline-first field sales app for an ice cream maker's reps, which I developed alone for three years: routes, orders, bills and freezers, synced with the ERP.",
+      stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
+      links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
+      page: "/projects/toth-rep/",
       screenshots: [
         { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
         { src: "/projects/toth-rep/menu.webp", alt: "Navigation menu", width: 600, height: 1290 },
@@ -287,11 +349,12 @@ export const profile = {
       name: "Toth ERP Mobile",
       logo: { src: "/projects/toth-erp-mobile.webp", width: 160, height: 160 },
       tagline: "SCL Engenharia de Software",
-      // TODO: placeholder written from the screenshots; replace with real details.
       description:
-        "Factory floor companion to the Toth ERP. Operators scan barcodes to record production by sector and shift, count stock, receive volumes and transfer them between locations, with instant feedback on each scan, such as codes already recorded or not enough stock. Works with the camera, external or built-in scanners, and terminals are registered by scanning a QR code.",
-      stack: ["React Native", "TypeScript"],
+        "Factory floor barcode app for the Toth ERP: production records, stock counts and volume transfers, with scans that survive Wi-Fi drops.",
+      stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "fp-ts", "io-ts"],
       links: [],
+      page: "/projects/toth-erp-mobile/",
+      cover: 2,
       screenshots: [
         { src: "/projects/toth-erp-mobile/terminal-registration.webp", alt: "Registering the terminal by scanning a QR code", width: 600, height: 1298 },
         { src: "/projects/toth-erp-mobile/menu.webp", alt: "Menu: production records, stock count, volume receiving and transfer, settings", width: 600, height: 1298 },
@@ -306,6 +369,7 @@ export const profile = {
       tagline: "Libraries & contributions",
       description:
         "Small TypeScript libraries for state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
+      resumeLine: "",
       stack: ["TypeScript", "Effect"],
       links: [
         { label: "query-state", href: "https://github.com/matheuspuel/query-state" },

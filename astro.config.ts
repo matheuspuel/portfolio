@@ -1,6 +1,7 @@
 import sitemap from "@astrojs/sitemap";
 import { defineConfig } from "astro/config";
 import { RESUME_PATH } from "./src/data/profile";
+import ogImages from "./src/integrations/og-images";
 import resumePdf from "./src/integrations/resume-pdf";
 
 // No `adapter` here: Alchemy's Cloudflare.Website.Astro injects its own
@@ -10,8 +11,9 @@ export default defineConfig({
   output: "static",
   trailingSlash: "ignore",
   integrations: [
-    // /resume is only the print source of the PDF; keep it out of the sitemap.
-    sitemap({ filter: (page) => !new URL(page).pathname.startsWith("/resume") }),
+    // /resume and /og/* are only the sources of the PDF and the Open Graph images; keep them out of the sitemap.
+    sitemap({ filter: (page) => !/^\/(resume|og)\//.test(new URL(page).pathname) }),
     resumePdf({ page: "/resume/", output: RESUME_PATH }),
+    ogImages(),
   ],
 });

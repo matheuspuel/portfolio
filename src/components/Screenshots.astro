@@ -6,31 +6,63 @@ interface Props {
   /** Project name, for accessible labels. */
   name: string;
   shots: NonNullable<Project["screenshots"]>;
-  /** "strip": small thumbnails in one scrollable row (cards). "grid": larger thumbnails that wrap (project pages). */
-  layout?: "strip" | "grid";
+  /** "card": one large cover screenshot and a link to the rest. "grid": captioned thumbnails that wrap (project pages). */
+  layout?: "card" | "grid";
+  /** Card only: index of the screenshot to show. The default slot (the card's description) and the
+   * "chips" slot go to the left of a phone screenshot, or above and below a landscape one. */
+  cover?: number;
 }
-const { name, shots, layout = "strip" } = Astro.props;
+const { name, shots, layout = "card", cover = 0 } = Astro.props;
+// Phone screenshots get narrower, uncropped grid cells.
+const portrait = shots.every((s) => s.height > s.width);
+const coverShot = layout === "card" ? (shots[cover] ?? shots[0]) : undefined;
+const coverIndex = coverShot ? shots.indexOf(coverShot) : 0;
+const wide = coverShot ? coverShot.width >= coverShot.height : false;
+// The description, screenshot and chips are siblings so CSS grid areas can place them per card width.
 ---
 
 <div class="shots" data-shots>
-  <ul class:list={["card-shots", { "shots-grid": layout === "grid" }]} aria-label={`${name} screenshots`}>
+  {coverShot ? (
+    <div class:list={["shot-cover", { "shot-cover-wide": wide }]}>
+      <div class="shot-cover-text">
+        <slot />
+      </div>
+      <div class="shot-cover-main">
+        <a href={coverShot.src} target="_blank" rel="noopener" data-shot={coverIndex} aria-label={`Open screenshot: ${coverShot.alt}`}>
+          <img src={coverShot.src} width={coverShot.width} height={coverShot.height} alt="" loading="lazy" decoding="async" />
+        </a>
+        {shots.length > 1 && (
+          <button type="button" class="shot-cover-all" data-shot={0} aria-label={`View all ${shots.length} screenshots`}>
+            View all {shots.length}
+            <Icon name="arrow" size={14} />
+          </button>
+        )}
+      </div>
+      <div class="shot-cover-chips">
+        <slot name="chips" />
+      </div>
+    </div>
+  ) : (
+  <ul class:list={["card-shots", "shots-grid", { "shots-portrait": portrait }]} aria-label={`${name} screenshots`}>
     {
       shots.map((shot, i) => (
         <li>
           <a href={shot.src} target="_blank" rel="noopener" data-shot={i} aria-label={`Open screenshot: ${shot.alt}`}>
             <img src={shot.src} width={shot.width} height={shot.height} alt="" loading="lazy" decoding="async" />
           </a>
-          {layout === "grid" && <span class="shot-caption">{shot.alt}</span>}
+          <span class="shot-caption">{shot.alt}</span>
         </li>
       ))
     }
   </ul>
+  )}
   <dialog class="carousel" aria-label={`${name} screenshots`}>
     <div class="carousel-track" data-track>
       {
         shots.map((shot, i) => (
           <figure class="carousel-slide" aria-label={`${i + 1} of ${shots.length}`}>
-            <img src={shot.src} width={shot.width} height={shot.height} alt={shot.alt} loading="lazy" decoding="async" />
+            <img src={shot.src} width={shot.width} height={shot.height} alt="" loading="lazy" decoding="async" />
+            <figcaption class="carousel-caption">{shot.alt}</figcaption>
           </figure>
         ))
       }
@@ -100,7 +132,7 @@ const { name, shots, layout = "strip" } = Astro.props;
       next.disabled = i === slides - 1;
     };
 
-    for (const a of root.querySelectorAll<HTMLAnchorElement>("[data-shot]")) {
+    for (const a of root.querySelectorAll<HTMLElement>("[data-shot]")) {
       a.addEventListener("click", (e) => {
         e.preventDefault();
         dialog.showModal();

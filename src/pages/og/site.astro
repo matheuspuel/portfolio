@@ -1,0 +1,92 @@
+---
+/**
+ * The homepage's share image: a 1200×1200 card with name, role and domain. Square, because
+ * WhatsApp crops link previews to a centered square and cut the name off the old wide image.
+ * The build screenshots it to /og.png and deletes this page (src/integrations/og-images.ts);
+ * open /og/site/ in `bun run dev` to preview it.
+ */
+import "@fontsource-variable/inter";
+import { profile, SITE_URL } from "../../data/profile";
+
+const host = new URL(SITE_URL).host;
+const initials = profile.name
+  .split(" ")
+  .map((p) => p[0])
+  .join("");
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{profile.name} — share image</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 1200px;
+        height: 1200px;
+        overflow: hidden;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 72px;
+        padding: 0 120px;
+        background: #0b0d12;
+        color: #e7e9ee;
+        font-family: "Inter Variable", "Inter", sans-serif;
+      }
+      .site {
+        display: flex;
+        align-items: center;
+        gap: 32px;
+      }
+      .mark {
+        display: grid;
+        place-items: center;
+        width: 120px;
+        height: 120px;
+        border-radius: 30px;
+        background: #e7e9ee;
+        color: #0b0d12;
+        font-weight: 700;
+        font-size: 48px;
+      }
+      .url {
+        font-family: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+        font-size: 48px;
+        color: #8b8cf8;
+      }
+      h1 {
+        font-size: 168px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .role {
+        margin-top: 32px;
+        font-size: 72px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.15;
+        color: #9aa1ad;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site">
+      <span class="mark">{initials}</span>
+      <span class="url">{host}</span>
+    </div>
+    <div>
+      <h1>{profile.name}</h1>
+      <p class="role">{profile.role}</p>
+    </div>
+  </body>
+</html>

@@ -3,9 +3,15 @@ import { profile } from "../data/profile";
 import Icon from "./Icon.astro";
 import Screenshots from "./Screenshots.astro";
 import Section from "./Section.astro";
+
+interface Props {
+  /** On its own page (/projects/): the title is the page's h1 and the homepage's section number is dropped. */
+  standalone?: boolean;
+}
+const { standalone = false } = Astro.props;
 ---
 
-<Section id="projects" eyebrow="05" title="Selected projects">
+<Section id="projects" eyebrow={standalone ? undefined : "05"} title="Selected projects" level={standalone ? 1 : 2}>
   <ul class="projects">
     {
       profile.projects.map((p) => (
@@ -23,18 +29,30 @@ import Section from "./Section.astro";
               <h3>{p.name}</h3>
             </div>
           </div>
-          <p>{p.description}</p>
-          {p.screenshots && p.screenshots.length > 0 && <Screenshots name={p.name} shots={p.screenshots} />}
-          <ul class="tags small" aria-label="Technologies">
-            {p.stack.map((s) => (
-              <li>{s}</li>
-            ))}
-          </ul>
+          {p.screenshots && p.screenshots.length > 0 ? (
+            <Screenshots name={p.name} shots={p.screenshots} cover={p.cover}>
+              <p>{p.description}</p>
+              <ul slot="chips" class="tags small" aria-label="Technologies">
+                {p.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            </Screenshots>
+          ) : (
+            <>
+              <p>{p.description}</p>
+              <ul class="tags small" aria-label="Technologies">
+                {p.stack.map((s) => (
+                  <li>{s}</li>
+                ))}
+              </ul>
+            </>
+          )}
           {(p.page || p.links.length > 0) && (
             <ul class="card-links" aria-label={`${p.name} links`}>
               {p.page && (
                 <li>
-                  <a href={p.page} class="card-page-link">
+                  <a href={p.page} class="card-page-link" aria-label={`Read the ${p.name} case study`}>
                     Read the full case study
                     <Icon name="arrow" size={14} />
                   </a>

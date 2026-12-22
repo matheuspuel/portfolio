@@ -15,7 +15,9 @@ alchemy.run.ts          App stack: Astro website, prod custom domain + puel.dev 
 stacks/github.ts        Admin stack: CI token + GitHub Actions secrets/variables
 src/data/profile.ts     All homepage and résumé content (edit this to update the site and the PDF)
 src/pages/resume.astro  Print layout of the résumé, printed to /matheus-puel-resume.pdf on every build
-src/integrations/       Build hook that prints the résumé page to PDF with headless Chromium
+src/integrations/       Build hooks that, with headless Chromium, print the résumé to PDF and render
+                        the square share images: the homepage card (src/pages/og/site.astro → /og.png)
+                        and each case study's logo (src/pages/og/[slug].astro → /og/<slug>.png)
 src/components/         Homepage sections
 src/layouts/Base.astro  SEO meta, Open Graph, JSON-LD
 .github/workflows/      Deploy / preview / cleanup workflow
@@ -36,7 +38,14 @@ bun run check      # astro check + tsc
 The résumé is not a file in the repo: `bun run build` (and so every deploy) renders `/resume` from
 `src/data/profile.ts` and prints it to `dist/matheus-puel-resume.pdf`, linked from the hero and contact
 buttons. To change it, edit `profile.ts` and preview live at http://localhost:4321/resume with `bun run dev`.
-Resume-only tweaks go in `profile.resume` (summary, which projects) and `resumeHighlights` on a job.
+Resume-only tweaks go in `profile.resume` (summary, which projects), `resumeHighlights` on a job and
+`resumeLine` on a project. Keep it to one page: the detail belongs in the site's case studies, which the
+résumé links to.
+
+Link preview images are rendered on each build too, all square because WhatsApp crops previews to a
+square: the homepage's `/og.png` (1200×1200, from `src/pages/og/site.astro`, preview at
+http://localhost:4321/og/site/) and each case study's logo as a 512×512 `/og/<slug>.png` (from
+`src/pages/og/[slug].astro`, preview at http://localhost:4321/og/global-sim/).
 
 The build needs Chromium once per machine: `bunx playwright install chromium`, or point
 `RESUME_CHROMIUM_PATH` at an existing Chrome/Chromium binary.

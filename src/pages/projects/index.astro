@@ -1,0 +1,25 @@
+---
+/**
+ * The projects alone, so /projects/ is a real page: it has its own title and
+ * description, and shares the site-wide /og.png like any page without an image of its own.
+ */
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Projects from "../../components/Projects.astro";
+import Base from "../../layouts/Base.astro";
+import { profile } from "../../data/profile";
+
+const title = `Projects — ${profile.name}`;
+const description = `Selected projects by ${profile.name}, ${profile.role}: ${profile.projects
+  .filter((p) => p.page)
+  .map((p) => p.name)
+  .join(", ")}, and open source libraries.`;
+---
+
+<Base title={title} description={description}>
+  <Header />
+  <main id="main">
+    <Projects standalone />
+  </main>
+  <Footer />
+</Base>

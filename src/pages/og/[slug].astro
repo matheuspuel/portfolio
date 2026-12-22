@@ -1,0 +1,58 @@
+---
+/**
+ * Share image of one project: its logo alone, as a 512×512 square. The build screenshots it to
+ * /og/<slug>.png and deletes this page (src/integrations/og-images.ts); open /og/<slug>/ in
+ * `bun run dev` to preview it. The logos are 160px WebP, too small and too unevenly supported
+ * for link previews (WhatsApp skips small images), hence a larger PNG.
+ */
+import { ogProjects, projectSlug } from "../../data/og";
+
+export function getStaticPaths() {
+  return ogProjects.map((project) => ({ params: { slug: projectSlug(project) }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const { logo } = project;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>{project.name} — share image</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+      }
+      html,
+      body {
+        width: 512px;
+        height: 512px;
+        overflow: hidden;
+        background: #ffffff;
+      }
+      /* Same framing as the logo on the project card: padded on white, or edge to edge when `fill`. */
+      body {
+        display: grid;
+        place-items: center;
+        padding: 64px;
+      }
+      body.fill {
+        padding: 0;
+      }
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      body.fill img {
+        object-fit: cover;
+      }
+    </style>
+  </head>
+  <body class:list={{ fill: logo.fill }}>
+    <img src={logo.src} alt="" />
+  </body>
+</html>

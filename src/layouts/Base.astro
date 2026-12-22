@@ -1,21 +1,32 @@
 ---
 import "../styles/global.css";
+import { siteOgImage } from "../data/og";
 import { profile, SITE_URL } from "../data/profile";
 
 interface Props {
   title?: string;
   description?: string;
+  /** Open Graph image: site path and size; defaults to the site-wide square /og.png. */
+  image?: { src: string; width: number; height: number };
+  /** Open Graph type: "article" for a case study; defaults to "profile". */
+  ogType?: "profile" | "article";
 }
 
 const {
   title = `${profile.name} — ${profile.role}`,
   description = `${profile.name}, ${profile.role}. ${profile.tagline}`,
+  image = siteOgImage,
+  ogType = "profile",
 } = Astro.props;
 
 const site = Astro.site?.origin;
 const isProduction = site === SITE_URL;
 const canonical = new URL(Astro.url.pathname, SITE_URL).href;
-const ogImage = new URL("/og.png", SITE_URL).href;
+// Absolute URL on the site being built, not production: a preview's share
+// images only exist on the preview until it is merged and deployed.
+const ogImage = new URL(image.src, site ?? SITE_URL).href;
+// Square images (project logos) get the small card; wide ones the large banner.
+const twitterCard = image.width === image.height ? "summary" : "summary_large_image";
 
 const jsonLd = {
   "@context": "https://schema.org",
@@ -58,15 +69,25 @@ const jsonLd = {
         const t = localStorage.getItem("theme");
         if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
       } catch {}
+      // Opening a page at #section (from another page, or a reload): jump straight there
+      // instead of smooth-scrolling the whole page. Clicks within the page stay smooth.
+      // Not done in CSS with html:focus-within: Chromium clears the link's focus before scrolling.
+      if (location.hash) {
+        const html = document.documentElement;
+        html.style.scrollBehavior = "auto";
+        addEventListener("load", () => setTimeout(() => html.style.removeProperty("scroll-behavior")), { once: true });
+      }
     </script>
 
-    <meta property="og:type" content="profile" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
     <meta property="og:site_name" content={profile.name} />
-    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content={twitterCard} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />

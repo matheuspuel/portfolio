@@ -1,0 +1,344 @@
+---
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Screenshots from "../../components/Screenshots.astro";
+import Section from "../../components/Section.astro";
+import Base from "../../layouts/Base.astro";
+import { projectOgImage } from "../../data/og";
+import { profile } from "../../data/profile";
+
+const project = profile.projects.find((p) => p.name === "Automa Monitriip")!;
+
+const facts = ["2025 – 2026", "Mobile and front end", "Android app on Google Play", "Reports to the federal regulator"];
+
+const sides = [
+  {
+    title: "Drivers",
+    text: "Use the Android app on a phone in the cab. They sign in with their fleet account, pick the vehicle and the trip, board passengers by scanning their tickets, report events on the road and close the trip with a rating and notes. The phone collects the bus's location in the background for the whole trip.",
+  },
+  {
+    title: "Bus companies",
+    text: "Follow every trip in the admin dashboard: its status, driver and vehicle, the passengers who boarded at each stop and when, the GPS track and events on a map, and any error the regulator returned. Company admins manage their own users.",
+  },
+  {
+    title: "The regulator",
+    text: "Brazil's land transport agency, ANTT, requires interstate bus companies to report each trip through Monitriip, its trip monitoring system: when it starts and ends, speed and location along the way, stops, and every ticket boarded or not used. The backend turns what the app collects into those reports and sends them within the agency's deadline.",
+  },
+];
+
+const lifecycle = [
+  {
+    title: "Sign in and pick the trip",
+    text: "The driver signs in with their fleet account, on a phone registered by its IMEI, and only gets the trip list once location permissions are granted. They search trips by vehicle plate and service code; a trip can't start more than 30 minutes before its departure. Starting it pulls the stops and passenger list from the ticketing system, opens the trip with the ANTT reporter and returns a token scoped to that trip.",
+  },
+  {
+    title: "Board passengers",
+    text: "Each passenger shows a Brazilian electronic bus ticket (BP-e) with a QR code. The app decodes the ticket's access key from the QR code and finds the passenger in the list it already downloaded, so boarding works with no signal. A ticket sold after the download triggers a sync of the passenger list and one more try; a ticket already on board is flagged.",
+  },
+  {
+    title: "Depart from each stop",
+    text: "Leaving a stop marks the passengers who didn't show up, and leaving the first stop starts the trip for the regulator. The screen shows the passengers expected at each stop, so the driver knows who is still missing.",
+  },
+  {
+    title: "On the road",
+    text: "A foreground service records the location every 30 seconds at navigation accuracy, even with the app in the background, and the app shows how much of the trip it managed to cover. The driver reports events from a list of eleven: scheduled stops, driver changes, transfers, requests from passengers or inspectors, accidents and vehicle defects, each with an optional comment.",
+  },
+  {
+    title: "Finish and send",
+    text: "The driver ends the trip with a rating and notes. Everything recorded offline is still queued on the phone, so a progress bar shows what is left to send and the app reminds the driver to finish. The data keeps going out after they sign out.",
+  },
+  {
+    title: "Report to ANTT",
+    text: "The backend sends the trip's start and end, locations with computed speed and distance, stops and boardings to ANTT in order, retrying until each is accepted. A trip moves from pending to boarding, in transit, reporting and finished, or to error if the agency rejects it or the deadline passes.",
+  },
+];
+
+const architecture = [
+  {
+    layer: "Clients",
+    nodes: [
+      { name: "Driver app", detail: "React Native + Expo on Android, written with Effect; works offline and syncs in the background" },
+      { name: "Admin dashboard", detail: "Expo Router + React Native Web, Leaflet maps on OpenStreetMap" },
+    ],
+  },
+  {
+    layer: "Gateway",
+    nodes: [
+      { name: "HTTP gateway", detail: "Rust (hyper): turns each path and method into a NATS subject and JSON into MessagePack, checks tokens" },
+      { name: "NATS", detail: "Request-reply messaging between every service" },
+    ],
+  },
+  {
+    layer: "Services",
+    nodes: [
+      { name: "Trip service", detail: "Deno + TypeScript: trips, stops, passengers, events and tracking" },
+      { name: "Ticketing sync", detail: "Rust: pulls services and tickets from the ticketing system every hour" },
+      { name: "ANTT reporter", detail: "Rust: per-trip report queues, OAuth token refresh, trip and GPS data for the dashboard" },
+      { name: "Auth and accounts", detail: "Deno: driver sign-in through the fleet platform, companies and users for the dashboard" },
+    ],
+  },
+  {
+    layer: "Data and ops",
+    nodes: [
+      { name: "SQLite", detail: "One database per service, with versioned migrations (SQLx in Rust)" },
+      { name: "OpenTelemetry", detail: "Traces from the phone through the gateway and workers to Grafana Cloud" },
+      { name: "Docker Compose", detail: "Rust and Deno images, plus NATS, on one host" },
+    ],
+  },
+];
+
+const integrations = [
+  "ANTT Monitriip API",
+  "Ticketing system (BP-e electronic tickets)",
+  "Automa fleet platform (drivers and vehicles)",
+  "Official city codes from the national statistics office (IBGE)",
+  "Google Play in-app updates",
+  "OpenStreetMap",
+  "Grafana Cloud",
+];
+
+const engineering = [
+  {
+    title: "A queue that never loses a boarding",
+    text: "Every action the driver takes (a boarding, a departure, an event, a location, the end of the trip) becomes an entry in one persistent queue: a tagged union checked by an Effect Schema and saved on the phone. A single worker sends entries in order, with jittered exponential retries, and only removes one once the server has it. Each entry carries its own sign-in token, so a trip's data keeps flowing after the driver signs out, and older app versions' separate stores are migrated into the queue on update.",
+  },
+  {
+    title: "Errors that tell the driver what to do",
+    text: "When a request fails, the app checks the device's network state to tell \"not connected\" from \"no internet\" from \"server unreachable\". A 5xx is traced to the backend service that failed through a header the gateway adds, so a ticketing system outage reads as one instead of as the app's fault. Every message is in Portuguese and says whether to retry or call support.",
+  },
+  {
+    title: "One typed contract with the API",
+    text: "The API is declared once with Effect's HttpApi, with schemas for every payload and branded types for CPF (the Brazilian individual taxpayer ID), vehicle plates, IMEI and trip IDs, and the client is derived from it. Tokens stay redacted in logs. Integration tests run the definition against a staging server, and the dashboard has a test server built from the same definition for local development.",
+  },
+  {
+    title: "State shared across app and dashboard",
+    text: "A shared workspace package holds the domain types and a small, framework-agnostic state machine: a store that can zoom into part of the state through optics, a QueryState type for loading, progress and errors, and a React binding on use-sync-external-store. The driver app's whole flow is tested at that level with @effect/vitest: sign-in, trip search, boarding, departures, events, locations, finishing, submission and persistence.",
+  },
+  {
+    title: "Traces that survive a bad signal",
+    text: "Phones on a highway lose connection often, so a custom OpenTelemetry span processor saves each finished span on the device before exporting it in batches, retries until the export succeeds, and only then deletes it. Spans carry the trip and the queued action, and the W3C trace context travels in NATS headers through the Rust and Deno workers, so one trace in Grafana follows a boarding from the phone to the regulator.",
+  },
+  {
+    title: "Shipping without waiting for the store",
+    text: "Development, preview and production builds install side by side with their own package IDs and update channels. The runtime version pins major and minor, so patch releases go out as over-the-air updates with EAS Update, while native changes go through Google Play, with an in-app prompt to update. A review mode with sample data lets store reviewers go through the whole flow without real credentials.",
+  },
+];
+
+const dashboard = [
+  "Trips filtered by departure date and status",
+  "Vehicle, driver and trip times",
+  "Passengers by stop, with boarding times",
+  "GPS track and events on a map",
+  "Errors returned by ANTT",
+  "Companies and users, with roles",
+];
+
+const stackGroups = [
+  { name: "Driver app", items: ["React Native", "Expo", "Expo Router", "EAS Build and Update", "expo-location", "expo-task-manager", "expo-camera", "react-native-maps"] },
+  { name: "Admin dashboard", items: ["React Native Web", "Expo Router", "Leaflet", "OpenStreetMap"] },
+  { name: "Shared", items: ["TypeScript", "Effect", "Effect Schema", "HttpApi", "use-sync-external-store"] },
+  { name: "Backend", items: ["Rust", "Tokio", "hyper", "SQLx", "Deno", "Zod", "NATS", "MessagePack", "SQLite"] },
+  { name: "Ops and quality", items: ["OpenTelemetry", "Grafana Cloud", "Docker Compose", "Vitest", "@effect/vitest", "ESLint", "Prettier"] },
+];
+
+const title = `Automa Monitriip — ${profile.name}`;
+const description =
+  "Case study of Automa Monitriip, an offline-first React Native app for interstate bus trips: ticket scanning, background GPS and reports to Brazil's land transport agency, with an admin dashboard and a Rust and Deno backend.";
+---
+
+<Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class:list={["card-logo", "project-logo", { "card-logo-fill": project.logo.fill }]} aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline} · Case study</p>
+            <h1>{project.name}</h1>
+          </div>
+        </div>
+        <p class="lead">
+          An app for interstate bus trips in Brazil. Drivers board passengers by scanning their tickets and the phone tracks
+          the bus, with or without signal; everything syncs when the connection returns and is reported to the national
+          transport agency.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="cta">
+          {
+            project.links.map((l) => (
+              <a class="btn btn-primary" href={l.href} target="_blank" rel="noopener">
+                Get it on {l.label}
+                <Icon name="external" size={16} />
+              </a>
+            ))
+          }
+        </div>
+        <ul class="tags small project-stack" aria-label="Technologies">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+      </header>
+
+      <Section id="screenshots" eyebrow="01" title="Screenshots">
+        {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
+      </Section>
+
+      <Section id="product" eyebrow="02" title="The product">
+        <div class="prose">
+          <p>
+            Interstate bus companies in Brazil have to tell the regulator, in near real time, who boarded each bus, where
+            the bus went and how fast, where it stopped and why. Automa Monitriip does that from the driver's phone: no
+            hardware to install in the bus, and no paperwork after the trip.
+          </p>
+          <p>
+            The catch is the road. Buses cross long stretches with no signal, and boarding can't wait for a connection, so
+            the app is built offline first: it downloads the trip before departure, records everything on the phone and
+            sends it in order whenever it can. The app is in Portuguese and ships on Google Play.
+          </p>
+          <p>
+            I built the Android app, the admin dashboard and the package they share, the companies and users service, and
+            the tracing across the backend services. The rest of the backend was built by a teammate.
+          </p>
+        </div>
+        <ul class="feature-grid">
+          {
+            sides.map((s) => (
+              <li class="feature">
+                <h3>{s.title}</h3>
+                <p>{s.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="lifecycle" eyebrow="03" title="Life of a trip">
+        <p class="section-intro muted">
+          From the garage to the regulator, a trip has to hold up through dead zones, late ticket sales and app restarts.
+        </p>
+        <ol class="steps">
+          {
+            lifecycle.map((s, i) => (
+              <li class="step">
+                <span class="step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section id="architecture" eyebrow="04" title="Architecture">
+        <p class="section-intro muted">
+          A monorepo with the driver app, the admin dashboard and a shared TypeScript package, next to a backend of small
+          Rust and Deno services that talk over NATS behind one HTTP gateway.
+        </p>
+        <div class="arch" role="list" aria-label="System layers">
+          {
+            architecture.map((row) => (
+              <div class="arch-row" role="listitem">
+                <h3 class="arch-layer">{row.layer}</h3>
+                <ul class="arch-nodes">
+                  {row.nodes.map((n) => (
+                    <li class="arch-node">
+                      <strong>{n.name}</strong>
+                      <span>{n.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <h3 class="label integrations-label">Integrations</h3>
+        <ul class="tags">
+          {integrations.map((i) => <li>{i}</li>)}
+        </ul>
+      </Section>
+
+      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+        <ul class="feature-grid">
+          {
+            engineering.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="dashboard" eyebrow="06" title="The admin dashboard">
+        <div class="two-col">
+          <div class="prose">
+            <h3>Every trip, at a glance</h3>
+            <p>
+              Built with Expo Router and React Native Web, the dashboard uses the same Effect and state patterns as the
+              driver app and the shared domain types. The trip page puts the GPS track on an OpenStreetMap map with
+              Leaflet, with an icon for each event and the time of any point on click, next to the passenger list and
+              whatever ANTT answered.
+            </p>
+            <ul class="tags small">
+              {dashboard.map((d) => <li>{d}</li>)}
+            </ul>
+          </div>
+          <div class="prose">
+            <h3>Accounts per company</h3>
+            <p>
+              The platform serves several bus companies. A super admin registers companies and their admins; a company
+              admin can only create plain users inside their own company, and everyone can change their own password.
+              The accounts service behind it is a Deno worker on NATS, with passwords hashed with bcrypt and signed
+              tokens.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="stack" eyebrow="07" title="Stack">
+        <div class="other-skills">
+          {
+            stackGroups.map((g) => (
+              <div>
+                <h4>{g.name}</h4>
+                <ul class="tags small">
+                  {g.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Want to know more about how Automa Monitriip was built, or build something like it?</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/#projects">See other projects</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>
