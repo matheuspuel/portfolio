@@ -18,6 +18,7 @@ src/pages/resume.astro  Print layout of the résumé, printed to /matheus-puel-r
 src/integrations/       Build hooks that, with headless Chromium, print the résumé to PDF and render
                         the square share images: the homepage card (src/pages/og/site.astro → /og.png)
                         and each case study's logo (src/pages/og/[slug].astro → /og/<slug>.png)
+public/_redirects       Short links, e.g. /effect-prs → my merged Effect pull requests on GitHub
 src/components/         Homepage sections
 src/layouts/Base.astro  SEO meta, Open Graph, JSON-LD
 .github/workflows/      Deploy / preview / cleanup workflow
