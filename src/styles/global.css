@@ -1297,3 +1297,28 @@ ol {
   line-height: 1.4;
   color: var(--muted);
 }
+
+/* Callout inside a case study section */
+.callout {
+  display: grid;
+  gap: 0.6rem;
+  max-width: 52rem;
+  margin-bottom: 2rem;
+  padding: 1.3rem 1.5rem;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--bg-elev);
+}
+.callout p {
+  margin: 0;
+  color: var(--muted);
+}
+.callout ul {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding-left: 1.2rem;
+  list-style: disc;
+  color: var(--muted);
+}
