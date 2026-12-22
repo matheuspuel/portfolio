@@ -4,9 +4,11 @@ import Header from "../../components/Header.astro";
 import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
 import Base from "../../layouts/Base.astro";
 import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
+import { numberSections } from "../../data/sections";
 
 const project = profile.projects.find((p) => p.name === "Teams Generator")!;
 
@@ -137,6 +139,16 @@ const stackGroups = [
 const title = `Teams Generator — ${profile.name}`;
 const description =
   "Case study of Teams Generator, a React Native app with 50K+ downloads that splits players into balanced teams by position and rating, written in TypeScript with Effect.";
+
+const sections = numberSections({
+  screenshots: "Screenshots",
+  product: "The app",
+  algorithm: "How the teams are balanced",
+  architecture: "Architecture",
+  engineering: "Engineering highlights",
+  history: "Four years of releases",
+  stack: "Stack",
+});
 ---
 
 <Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
@@ -185,13 +197,14 @@ const description =
         <ul class="tags small project-stack" aria-label="Technologies">
           {project.stack.map((s) => <li>{s}</li>)}
         </ul>
+        <TableOfContents sections={Object.values(sections)} />
       </header>
 
-      <Section id="screenshots" eyebrow="01" title="Screenshots">
+      <Section {...sections.screenshots}>
         {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
       </Section>
 
-      <Section id="product" eyebrow="02" title="The app">
+      <Section {...sections.product}>
         <div class="prose">
           <p>
             Every pickup game starts with the same argument: who plays on which team. Picking captains is slow, and a
@@ -215,7 +228,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="algorithm" eyebrow="03" title="How the teams are balanced">
+      <Section {...sections.algorithm}>
         <p class="section-intro muted">
           Trying every possible split is exact but grows combinatorially with the number of players. The generator gets
           close to the best split in a fraction of the time with a local search.
@@ -237,7 +250,7 @@ const description =
         </ol>
       </Section>
 
-      <Section id="architecture" eyebrow="04" title="Architecture">
+      <Section {...sections.architecture}>
         <p class="section-intro muted">
           A local-first Expo app with no backend. The domain and the team generator are plain TypeScript and Effect, with
           React Native only at the edges, so most of the code runs and is tested in Node.
@@ -261,7 +274,7 @@ const description =
         </div>
       </Section>
 
-      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+      <Section {...sections.engineering}>
         <ul class="feature-grid">
           {
             engineering.map((e) => (
@@ -274,7 +287,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="history" eyebrow="06" title="Four years of releases">
+      <Section {...sections.history}>
         <p class="section-intro muted">
           From a simple randomizer to a multi-sport app on two stores, kept up to date through Expo SDK and Effect
           releases.
@@ -293,7 +306,7 @@ const description =
         </ol>
       </Section>
 
-      <Section id="stack" eyebrow="07" title="Stack">
+      <Section {...sections.stack}>
         <div class="other-skills">
           {
             stackGroups.map((g) => (

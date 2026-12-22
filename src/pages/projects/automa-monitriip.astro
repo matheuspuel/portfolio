@@ -4,9 +4,11 @@ import Header from "../../components/Header.astro";
 import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
 import Base from "../../layouts/Base.astro";
 import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
+import { numberSections } from "../../data/sections";
 
 const project = profile.projects.find((p) => p.name === "Automa Monitriip")!;
 
@@ -145,6 +147,16 @@ const stackGroups = [
 const title = `Automa Monitriip — ${profile.name}`;
 const description =
   "Case study of Automa Monitriip, an offline-first React Native app for interstate bus trips: ticket scanning, background GPS and reports to Brazil's land transport agency, with an admin dashboard and a Rust and Deno backend.";
+
+const sections = numberSections({
+  screenshots: "Screenshots",
+  product: "The product",
+  lifecycle: "Life of a trip",
+  architecture: "Architecture",
+  engineering: "Engineering highlights",
+  dashboard: "The admin dashboard",
+  stack: "Stack",
+});
 ---
 
 <Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
@@ -190,13 +202,14 @@ const description =
         <ul class="tags small project-stack" aria-label="Technologies">
           {project.stack.map((s) => <li>{s}</li>)}
         </ul>
+        <TableOfContents sections={Object.values(sections)} />
       </header>
 
-      <Section id="screenshots" eyebrow="01" title="Screenshots">
+      <Section {...sections.screenshots}>
         {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
       </Section>
 
-      <Section id="product" eyebrow="02" title="The product">
+      <Section {...sections.product}>
         <div class="prose">
           <p>
             Interstate bus companies in Brazil have to tell the regulator, in near real time, who boarded each bus, where
@@ -225,7 +238,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="lifecycle" eyebrow="03" title="Life of a trip">
+      <Section {...sections.lifecycle}>
         <p class="section-intro muted">
           From the garage to the regulator, a trip has to hold up through dead zones, late ticket sales and app restarts.
         </p>
@@ -246,7 +259,7 @@ const description =
         </ol>
       </Section>
 
-      <Section id="architecture" eyebrow="04" title="Architecture">
+      <Section {...sections.architecture}>
         <p class="section-intro muted">
           A monorepo with the driver app, the admin dashboard and a shared TypeScript package, next to a backend of small
           Rust and Deno services that talk over NATS behind one HTTP gateway.
@@ -274,7 +287,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+      <Section {...sections.engineering}>
         <ul class="feature-grid">
           {
             engineering.map((e) => (
@@ -287,7 +300,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="dashboard" eyebrow="06" title="The admin dashboard">
+      <Section {...sections.dashboard}>
         <div class="two-col">
           <div class="prose">
             <h3>Every trip, at a glance</h3>
@@ -313,7 +326,7 @@ const description =
         </div>
       </Section>
 
-      <Section id="stack" eyebrow="07" title="Stack">
+      <Section {...sections.stack}>
         <div class="other-skills">
           {
             stackGroups.map((g) => (

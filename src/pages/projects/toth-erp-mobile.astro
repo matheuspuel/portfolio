@@ -4,9 +4,11 @@ import Header from "../../components/Header.astro";
 import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
 import Base from "../../layouts/Base.astro";
 import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
+import { numberSections } from "../../data/sections";
 
 const project = profile.projects.find((p) => p.name === "Toth ERP Mobile")!;
 
@@ -140,6 +142,16 @@ const stackGroups = [
 const title = `Toth ERP Mobile — ${profile.name}`;
 const description =
   "Case study of Toth ERP Mobile, a React Native app for the factory floor that records production, stock counts and volume movements by barcode, and keeps working when the network drops.";
+
+const sections = numberSections({
+  screenshots: "Screenshots",
+  product: "The app",
+  flow: "From QR code to recorded scan",
+  architecture: "Architecture",
+  engineering: "Engineering highlights",
+  history: "Releases",
+  stack: "Stack",
+});
 ---
 
 <Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
@@ -175,13 +187,14 @@ const description =
         <ul class="tags small project-stack" aria-label="Technologies">
           {project.stack.map((s) => <li>{s}</li>)}
         </ul>
+        <TableOfContents sections={Object.values(sections)} />
       </header>
 
-      <Section id="screenshots" eyebrow="01" title="Screenshots">
+      <Section {...sections.screenshots}>
         {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
       </Section>
 
-      <Section id="product" eyebrow="02" title="The app">
+      <Section {...sections.product}>
         <div class="prose">
           <p>
             Toth is SCL Engenharia de Software's ERP for manufacturers. Its desktop screens live in the office,
@@ -206,7 +219,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="flow" eyebrow="03" title="From QR code to recorded scan">
+      <Section {...sections.flow}>
         <p class="section-intro muted">
           Terminals are shared by whoever is on shift, so setup happens once per device and each scan takes no more than
           pointing the reader.
@@ -228,7 +241,7 @@ const description =
         </ol>
       </Section>
 
-      <Section id="architecture" eyebrow="04" title="Architecture">
+      <Section {...sections.architecture}>
         <p class="section-intro muted">
           An Expo app over the ERP's existing services. The domain, the decoders and the record lifecycle are plain
           TypeScript, with React Native at the edges.
@@ -252,7 +265,7 @@ const description =
         </div>
       </Section>
 
-      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+      <Section {...sections.engineering}>
         <ul class="feature-grid">
           {
             engineering.map((e) => (
@@ -265,7 +278,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="history" eyebrow="06" title="Releases">
+      <Section {...sections.history}>
         <p class="section-intro muted">
           Built alone from the first commit, and grown one operation at a time as customers asked for them.
         </p>
@@ -283,7 +296,7 @@ const description =
         </ol>
       </Section>
 
-      <Section id="stack" eyebrow="07" title="Stack">
+      <Section {...sections.stack}>
         <div class="other-skills">
           {
             stackGroups.map((g) => (

@@ -1,0 +1,24 @@
+---
+import type { PageSection } from "../data/sections";
+
+interface Props {
+  sections: PageSection[];
+}
+const { sections } = Astro.props;
+---
+
+<nav class="toc" aria-labelledby="toc-title">
+  <h2 id="toc-title" class="toc-title">On this page</h2>
+  <ol>
+    {
+      sections.map((s) => (
+        <li>
+          <a href={`#${s.id}`}>
+            <span class="toc-num" aria-hidden="true">{s.eyebrow}</span>
+            {s.title}
+          </a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>
