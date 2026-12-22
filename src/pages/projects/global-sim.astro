@@ -161,6 +161,15 @@ const stories = [
     lesson: "When you can't reproduce a bug, instrument it.",
   },
   {
+    kicker: "Apr 2026 · Migration",
+    title: "Leaving Next.js, and what the move uncovered",
+    problem:
+      "Next.js suits public sites that need server rendering, but Global SIM is a dashboard behind a login, which gains little from it and still pays for its complexity. Its blurred boundary between server and client had caused real bugs, such as a summary card showing two different times because one part rendered on the server in UTC and another in the browser in local time. Its built-in caching also sometimes showed users stale data, and in development every change took long to recompile, which slowed down all the work. By 2026 the Next.js server was also using a lot of CPU in production.",
+    action:
+      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came: plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and the translation crash above.",
+    lesson: "A migration changes behaviour you didn't know you depended on, so plan observability for the rollout.",
+  },
+  {
     kicker: "May 2024 · Performance",
     title: "When compile-time checks made the database slow",
     problem: "The admin list of activations, over millions of rows, timed out. Counting the rows alone took 14 seconds.",
@@ -168,15 +177,6 @@ const stories = [
       "I had written the Rust queries as fixed SQL so that SQLx could check them at compile time, and handled optional filters and sorting with conditions like ($1 IS NULL OR …) and long CASE expressions in ORDER BY. Going through EXPLAIN ANALYZE with the product owner showed PostgreSQL couldn't use indexes through them, nor through a phone number cast to text. We moved every query with dynamic filters or sorting to SQL built at runtime, sorted by the indexed id instead of the creation date, and I wrote a small composable query builder in Rust that keeps every value a bound parameter, then moved all list screens to it.",
     lesson:
       "Compile-time checking is a trade-off. The safety moved into integration tests that run each query against a real database.",
-  },
-  {
-    kicker: "May 2024 · Data modelling",
-    title: "Counting what's for sale",
-    problem:
-      "The buy screen counted the free numbers for each of about 70 services with a separate query, and the count still swung between 300 ms and 8 seconds.",
-    action:
-      "I collapsed the loop into one grouped query. The swings came from the \"last seen online\" column: it was indexed and updated every few seconds for every SIM card. We moved that hot data out into a small table of online SIM cards and a per-service availability table refreshed in the background, which the dashboard now reads directly.",
-    lesson: "For a hot write path, a precomputed read model can beat any amount of query tuning.",
   },
   {
     kicker: "May 2024 · Consistency",
@@ -188,13 +188,13 @@ const stories = [
     lesson: "Agree on what \"atomic\" means for the business before choosing the transaction boundary.",
   },
   {
-    kicker: "Apr 2026 · Migration",
-    title: "Leaving Next.js, and what the move uncovered",
+    kicker: "May 2024 · Data modelling",
+    title: "Counting what's for sale",
     problem:
-      "Next.js suits public sites that need server rendering, but Global SIM is a dashboard behind a login, which gains little from it and still pays for its complexity. Its blurred boundary between server and client had caused real bugs, such as a summary card showing two different times because one part rendered on the server in UTC and another in the browser in local time. Its built-in caching also sometimes showed users stale data, and in development every change took long to recompile, which slowed down all the work. By 2026 the Next.js server was also using a lot of CPU in production.",
+      "The buy screen counted the free numbers for each of about 70 services with a separate query, and the count still swung between 300 ms and 8 seconds.",
     action:
-      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came: plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and the translation crash above.",
-    lesson: "A migration changes behaviour you didn't know you depended on, so plan observability for the rollout.",
+      "I collapsed the loop into one grouped query. The swings came from the \"last seen online\" column: it was indexed and updated every few seconds for every SIM card. We moved that hot data out into a small table of online SIM cards and a per-service availability table refreshed in the background, which the dashboard now reads directly.",
+    lesson: "For a hot write path, a precomputed read model can beat any amount of query tuning.",
   },
 ];
 
