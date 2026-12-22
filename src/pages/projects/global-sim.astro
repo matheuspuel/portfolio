@@ -170,6 +170,17 @@ const stories = [
     lesson: "A migration changes behaviour you didn't know you depended on, so plan observability for the rollout.",
   },
   {
+    kicker: "May 2026 · Open source",
+    title: "A bug in Effect behind a pair of quotes",
+    problem:
+      "The public API answers in plain text, such as NO_NUMBERS, in the format other SMS activation services use, and customers' integrations compare that text exactly. I noticed it was answering \"NO_NUMBERS\", in quotes, which would break them.",
+    action:
+      "Each possible error was a schema with plain-text encoding and an HTTP status, grouped into a union. I traced the quotes into Effect's HttpApi: when it combined union schemas, it rebuilt the union and dropped its annotations, so the response fell back to JSON, which wraps a string in quotes. The same bug could also lose declared status codes and OpenAPI titles. I shipped a workaround in the project, declaring the encoding and status on each member of the union, and reported it upstream with a pull request that keeps the union's annotations. Another developer then found a related bug, a status leaking between endpoints that share a schema, so I extended the fix to cover their test case, and the Effect team merged it.",
+    lesson:
+      "When a dependency misbehaves, a workaround keeps production safe, and an upstream fix with tests saves the next team the same hunt.",
+    link: { label: "Pull request on Effect", href: "https://github.com/Effect-TS/effect/pull/6246" },
+  },
+  {
     kicker: "May 2024 · Performance",
     title: "When compile-time checks made the database slow",
     problem: "The admin list of activations, over millions of rows, timed out. Counting the rows alone took 14 seconds.",
@@ -447,6 +458,14 @@ const description =
                 <p>
                   <strong>What I learned.</strong> {s.lesson}
                 </p>
+                {
+                  s.link && (
+                    <a class="card-page-link" href={s.link.href} target="_blank" rel="noopener">
+                      {s.link.label}
+                      <Icon name="external" size={14} />
+                    </a>
+                  )
+                }
               </li>
             ))
           }
