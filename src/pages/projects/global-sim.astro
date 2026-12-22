@@ -157,7 +157,7 @@ const stories = [
     problem:
       "Next.js suits public sites that need server rendering, but Global SIM is a dashboard behind a login, which gains little from it and still pays for its complexity. Its blurred boundary between server and client had caused real bugs, such as a summary card showing two different times because one part rendered on the server in UTC and another in the browser in local time. Its built-in caching also sometimes showed users stale data, and in development every change took long to recompile, which slowed down all the work. By 2026 the Next.js server was also using a lot of CPU in production.",
     action:
-      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came: plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and the translation crash below.",
+      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came, both told below: plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and a translation crash.",
     lesson: "A migration changes behaviour you didn't know you depended on, so plan observability for the rollout.",
   },
   {
