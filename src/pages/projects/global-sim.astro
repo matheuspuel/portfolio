@@ -152,21 +152,12 @@ const stories = [
     lesson: "Running inside a transaction doesn't make a read followed by a write safe.",
   },
   {
-    kicker: "Jun 2026 · Observability",
-    title: "The blank screen nobody could reproduce",
-    problem:
-      "Some customers got a blank page when picking a service. The server logs showed nothing, and it never happened on our machines.",
-    action:
-      "I started sending browser traces and errors to Grafana Cloud. The next report came with the error: React failing to insert a DOM node, on Chrome for Windows. Chrome's translator rewrites text that React still controls, so translating the page crashed React even when a user chose to, and that was already true before the migration. The move to a single-page app made it happen on its own: the HTML now arrived without the page's language, so Chrome took the Portuguese page for English and translated it unasked. Turning off translation fixed it, since the app already ships its own English and Portuguese, and a new error screen means a crash never leaves a blank page again.",
-    lesson: "When you can't reproduce a bug, instrument it.",
-  },
-  {
     kicker: "Apr 2026 · Migration",
     title: "Leaving Next.js, and what the move uncovered",
     problem:
       "Next.js suits public sites that need server rendering, but Global SIM is a dashboard behind a login, which gains little from it and still pays for its complexity. Its blurred boundary between server and client had caused real bugs, such as a summary card showing two different times because one part rendered on the server in UTC and another in the browser in local time. Its built-in caching also sometimes showed users stale data, and in development every change took long to recompile, which slowed down all the work. By 2026 the Next.js server was also using a lot of CPU in production.",
     action:
-      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came: plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and the translation crash above.",
+      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came: plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and the translation crash below.",
     lesson: "A migration changes behaviour you didn't know you depended on, so plan observability for the rollout.",
   },
   {
@@ -181,13 +172,13 @@ const stories = [
     link: { label: "Pull request on Effect", href: "https://github.com/Effect-TS/effect/pull/6246" },
   },
   {
-    kicker: "May 2024 · Performance",
-    title: "When compile-time checks made the database slow",
-    problem: "The admin list of activations, over millions of rows, timed out. Counting the rows alone took 14 seconds.",
+    kicker: "Jun 2026 · Observability",
+    title: "The blank screen nobody could reproduce",
+    problem:
+      "Some customers got a blank page when picking a service. The server logs showed nothing, and it never happened on our machines.",
     action:
-      "I had written the Rust queries as fixed SQL so that SQLx could check them at compile time, and handled optional filters and sorting with conditions like ($1 IS NULL OR …) and long CASE expressions in ORDER BY. Going through EXPLAIN ANALYZE with the product owner showed PostgreSQL couldn't use indexes through them, nor through a phone number cast to text. We moved every query with dynamic filters or sorting to SQL built at runtime, sorted by the indexed id instead of the creation date, and I wrote a small composable query builder in Rust that keeps every value a bound parameter, then moved all list screens to it.",
-    lesson:
-      "Compile-time checking is a trade-off. The safety moved into integration tests that run each query against a real database.",
+      "I started sending browser traces and errors to Grafana Cloud. The next report came with the error: React failing to insert a DOM node, on Chrome for Windows. Chrome's translator rewrites text that React still controls, so translating the page crashed React even when a user chose to, and that was already true before the migration. The move to a single-page app made it happen on its own: the HTML now arrived without the page's language, so Chrome took the Portuguese page for English and translated it unasked. Turning off translation fixed it, since the app already ships its own English and Portuguese, and a new error screen means a crash never leaves a blank page again.",
+    lesson: "When you can't reproduce a bug, instrument it.",
   },
   {
     kicker: "May 2024 · Consistency",
@@ -197,6 +188,15 @@ const stories = [
     action:
       "I wrapped each number's purchase in its own transaction. My first idea was one transaction for the whole batch, but customers want the numbers that succeeded even if others fail, so each number is its own unit of work. Against two buyers racing for the same SIM card, a partial unique index on service and SIM card, covering only pending activations, makes the database reject the second one.",
     lesson: "Agree on what \"atomic\" means for the business before choosing the transaction boundary.",
+  },
+  {
+    kicker: "May 2024 · Performance",
+    title: "When compile-time checks made the database slow",
+    problem: "The admin list of activations, over millions of rows, timed out. Counting the rows alone took 14 seconds.",
+    action:
+      "I had written the Rust queries as fixed SQL so that SQLx could check them at compile time, and handled optional filters and sorting with conditions like ($1 IS NULL OR …) and long CASE expressions in ORDER BY. Going through EXPLAIN ANALYZE with the product owner showed PostgreSQL couldn't use indexes through them, nor through a phone number cast to text. We moved every query with dynamic filters or sorting to SQL built at runtime, sorted by the indexed id instead of the creation date, and I wrote a small composable query builder in Rust that keeps every value a bound parameter, then moved all list screens to it.",
+    lesson:
+      "Compile-time checking is a trade-off. The safety moved into integration tests that run each query against a real database.",
   },
   {
     kicker: "May 2024 · Data modelling",
