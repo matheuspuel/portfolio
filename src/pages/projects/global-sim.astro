@@ -18,6 +18,13 @@ const facts = [
   "English and Portuguese",
 ];
 
+const peak = [
+  { value: "5,000", label: "activations completed a day, out of about 12,500 requested" },
+  { value: "3,000", label: "numbers online at the same time" },
+  { value: "60", label: "devices full of SIM cards, from 4 suppliers" },
+  { value: "3,500", label: "registered users, with wholesale resellers as the most active buyers" },
+];
+
 const sides = [
   {
     title: "Buyers",
@@ -127,6 +134,81 @@ const engineering = [
   },
 ];
 
+const delivery = [
+  "Three admin tools asked for on 31 Jul 2025, to prioritise a device's SIM cards, lift bans and list unused numbers, all delivered by the next afternoon.",
+  "Refund requests with photo or video proof, asked for on 30 Jan 2026 and ready two days later.",
+  "Team accounts for customers' operators, asked for on 16 Oct 2024 and done on 18 Oct.",
+  "A bug that lost part of a customer's refunds, reported and fixed in the same afternoon.",
+];
+
+const stories = [
+  {
+    kicker: "Jan 2026 · Concurrency",
+    title: "Refunds that went missing under load",
+    problem:
+      "Once customers could cancel activations and get their refunds through the API, one of them cancelled a hundred at once and got back less than they had paid. Cancelling one at a time worked.",
+    action:
+      "The API only exposed a problem that predated me at the company: every balance change read the wallet, added the amount in code and wrote the result back. It had gone unnoticed while balance changes came mostly from people clicking in the dashboard, and a script firing a hundred cancellations at once made them overlap. The code ran inside a database transaction, but under PostgreSQL's default READ COMMITTED isolation, two concurrent transactions read the same balance and the last write wins. I replaced every balance update with a single atomic UPDATE that changes the balance in place, and gave debits a balance >= amount condition in the same statement, so the database itself refuses an overdraft.",
+    lesson: "Running inside a transaction doesn't make a read followed by a write safe.",
+  },
+  {
+    kicker: "Apr 2026 · Migration",
+    title: "Leaving Next.js, and what the move uncovered",
+    problem:
+      "Next.js suits public sites that need server rendering, but Global SIM is a dashboard behind a login, which gains little from it and still pays for its complexity. Its blurred boundary between server and client had caused real bugs, such as a summary card showing two different times because one part rendered on the server in UTC and another in the browser in local time. Its built-in caching also sometimes showed users stale data, and in development every change took long to recompile, which slowed down all the work. By 2026 the Next.js server was also using a lot of CPU in production.",
+    action:
+      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came, both told below: plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and a translation crash.",
+    lesson: "A migration changes behaviour you didn't know you depended on, so plan observability for the rollout.",
+  },
+  {
+    kicker: "May 2026 · Open source",
+    title: "A bug in Effect behind a pair of quotes",
+    problem:
+      "The public API answers in plain text, such as NO_NUMBERS, in the format other SMS activation services use, and customers' integrations compare that text exactly. I noticed it was answering \"NO_NUMBERS\", in quotes, which would break them.",
+    action:
+      "Each possible error was a schema with plain-text encoding and an HTTP status, grouped into a union. I removed parts of the code until only the smallest version that still reproduced it was left, and that pointed into Effect's HttpApi: when it combined union schemas, it rebuilt the union and dropped its annotations, so the response fell back to JSON, which wraps a string in quotes. The same bug could also lose declared status codes and OpenAPI titles. I shipped a workaround in the project, declaring the encoding and status on each member of the union, and reported it upstream with a pull request that keeps the union's annotations. Another developer then found a related bug, a status leaking between endpoints that share a schema, so I extended the fix to cover their test case, and the Effect team merged it.",
+    lesson:
+      "When a dependency misbehaves, a workaround keeps production safe, and an upstream fix with tests saves the next team the same hunt.",
+    link: { label: "Pull request on Effect", href: "https://github.com/Effect-TS/effect/pull/6246" },
+  },
+  {
+    kicker: "Jun 2026 · Observability",
+    title: "The blank screen nobody could reproduce",
+    problem:
+      "Some customers got a blank page when picking a service. The server logs showed nothing, and it never happened on our machines.",
+    action:
+      "I started sending browser traces and errors to Grafana Cloud. The next report came with the error: React failing to insert a DOM node, on Chrome for Windows. Chrome's translator rewrites text that React still controls, so translating the page crashed React even when a user chose to, and that was already true before the migration. The move to a single-page app made it happen on its own: the HTML now arrived without the page's language, so Chrome took the Portuguese page for English and translated it unasked. Turning off translation fixed it, since the app already ships its own English and Portuguese, and a new error screen means a crash never leaves a blank page again.",
+    lesson: "When you can't reproduce a bug, instrument it.",
+  },
+  {
+    kicker: "May 2024 · Consistency",
+    title: "Never selling the same number twice",
+    problem:
+      "Buying numbers ran without transactions, so a failure halfway through could debit a customer without creating the activation.",
+    action:
+      "I wrapped each number's purchase in its own transaction. My first idea was one transaction for the whole batch, but customers want the numbers that succeeded even if others fail, so each number is its own unit of work. Against two buyers racing for the same SIM card, a partial unique index on service and SIM card, covering only pending activations, makes the database reject the second one.",
+    lesson: "Agree on what \"atomic\" means for the business before choosing the transaction boundary.",
+  },
+  {
+    kicker: "May 2024 · Performance",
+    title: "When compile-time checks made the database slow",
+    problem: "The admin list of activations, over millions of rows, timed out. Counting the rows alone took 14 seconds.",
+    action:
+      "I had written the Rust queries as fixed SQL so that SQLx could check them at compile time, and handled optional filters and sorting with conditions like ($1 IS NULL OR …) and long CASE expressions in ORDER BY. Going through EXPLAIN ANALYZE with the product owner showed PostgreSQL couldn't use indexes through them, nor through a phone number cast to text. We moved every query with dynamic filters or sorting to SQL built at runtime, sorted by the indexed id instead of the creation date, and I wrote a small composable query builder in Rust that keeps every value a bound parameter, then moved all list screens to it.",
+    lesson:
+      "Compile-time checking is a trade-off. The safety moved into integration tests that run each query against a real database.",
+  },
+  {
+    kicker: "May 2024 · Data modelling",
+    title: "Counting what's for sale",
+    problem:
+      "The buy screen counted the free numbers for each of about 70 services with a separate query, and the count still swung between 300 ms and 8 seconds.",
+    action:
+      "I collapsed the loop into one grouped query. The swings came from the \"last seen online\" column: it was indexed and updated every few seconds for every SIM card. We moved that hot data out into a small table of online SIM cards and a per-service availability table refreshed in the background, which the dashboard now reads directly.",
+    lesson: "For a hot write path, a precomputed read model can beat any amount of query tuning.",
+  },
+];
+
 const mcpTools = [
   "List countries",
   "List services, with prices or free SIM count",
@@ -215,6 +297,19 @@ const description =
             earn a commission on what they buy. The whole product works in English and Portuguese, in light and dark modes.
           </p>
         </div>
+        <div class="peak">
+          <p class="card-tagline">At its peak, approximate</p>
+          <ul class="stats" aria-label="Global SIM at its peak">
+            {
+              peak.map((p) => (
+                <li>
+                  <strong>{p.value}</strong>
+                  <span>{p.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
         <ul class="feature-grid">
           {
             sides.map((s) => (
@@ -230,7 +325,7 @@ const description =
       <Section id="lifecycle" eyebrow="03" title="Life of an activation">
         <p class="section-intro muted">
           Renting a number looks like one click, but it has to be fast, fair to sellers, and never sell the same number
-          twice.
+          twice, with about 12,500 requests a day competing for 3,000 numbers at the busiest times.
         </p>
         <ol class="steps">
           {
@@ -328,7 +423,56 @@ const description =
         </ul>
       </Section>
 
-      <Section id="api" eyebrow="07" title="Payments and the public API">
+      <Section id="stories" eyebrow="07" title="Stories from the project">
+        <p class="section-intro muted">
+          A few problems from almost three years on Global SIM, how they were solved and what they taught me.
+        </p>
+        <div class="callout">
+          <h3>Most requests working within a day</h3>
+          <p>
+            Requests came straight from the product owner in the team chat, often several a day, and most were running in the
+            test environment the same day or the next.
+          </p>
+          <figure class="quote">
+            <blockquote>
+              <p>“Speed of delivery. Whenever we asked for something, you delivered it really fast.”</p>
+            </blockquote>
+            <figcaption>Felipe Machado, owner of IKNOW 360</figcaption>
+          </figure>
+          <ul>
+            {delivery.map((d) => <li>{d}</li>)}
+          </ul>
+        </div>
+        <ul class="stories">
+          {
+            stories.map((s) => (
+              <li class="feature story">
+                <p class="card-tagline">{s.kicker}</p>
+                <h3>{s.title}</h3>
+                <p>
+                  <strong>The problem.</strong> {s.problem}
+                </p>
+                <p>
+                  <strong>What I did.</strong> {s.action}
+                </p>
+                <p>
+                  <strong>What I learned.</strong> {s.lesson}
+                </p>
+                {
+                  s.link && (
+                    <a class="card-page-link" href={s.link.href} target="_blank" rel="noopener">
+                      {s.link.label}
+                      <Icon name="external" size={14} />
+                    </a>
+                  )
+                }
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section id="api" eyebrow="08" title="Payments and the public API">
         <div class="two-col">
           <div class="prose">
             <h3>Money in, money out</h3>
@@ -351,7 +495,7 @@ const description =
         </div>
       </Section>
 
-      <Section id="stack" eyebrow="08" title="Stack">
+      <Section id="stack" eyebrow="09" title="Stack">
         <div class="other-skills">
           {
             stackGroups.map((g) => (
