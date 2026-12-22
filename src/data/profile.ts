@@ -100,6 +100,10 @@ export interface SpokenLanguage {
 /** Where the build writes the résumé PDF generated from the /resume page. */
 export const RESUME_PATH = "/matheus-puel-resume.pdf";
 
+/** My merged pull requests to Effect; /effect-prs forwards here. */
+export const EFFECT_PRS_URL =
+  "https://github.com/Effect-TS/effect/pulls?q=is%3Apr+author%3Amatheuspuel+is%3Amerged";
+
 export const profile = {
   name: "Matheus Puel",
   fullName: "Matheus Michalski Puel",
@@ -378,7 +382,7 @@ export const profile = {
         { label: "state-machine", href: "https://github.com/matheuspuel/state-machine" },
         {
           label: "11 merged PRs to Effect",
-          href: "https://github.com/Effect-TS/effect/pulls?q=is%3Apr+author%3Amatheuspuel+is%3Amerged",
+          href: EFFECT_PRS_URL,
         },
       ],
     },

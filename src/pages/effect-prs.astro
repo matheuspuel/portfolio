@@ -1,0 +1,31 @@
+---
+/**
+ * Short link to my merged Effect pull requests, for LinkedIn's featured section.
+ * LinkedIn follows HTTP redirects and saves the address the final page declares, and GitHub's
+ * filtered list declares the bare repository (og:url). So this is a real page, with its own og:url,
+ * that forwards with a script. Don't turn it into an HTTP redirect or a meta refresh, which link
+ * crawlers may follow too.
+ */
+import Footer from "../components/Footer.astro";
+import Header from "../components/Header.astro";
+import { EFFECT_PRS_URL, profile } from "../data/profile";
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title={`Merged pull requests to Effect — ${profile.name}`}
+  description={`${profile.name}'s merged pull requests to Effect, the TypeScript library, on GitHub.`}
+>
+  <script is:inline define:vars={{ url: EFFECT_PRS_URL }}>
+    // replace, so the back button doesn't land here and forward again.
+    location.replace(url);
+  </script>
+  <Header />
+  <main id="main" class="container not-found">
+    <p class="eyebrow">Open source</p>
+    <h1>My merged pull requests to Effect</h1>
+    <p class="lead">Taking you to the list on GitHub.</p>
+    <a class="btn btn-primary" href={EFFECT_PRS_URL}>View on GitHub</a>
+  </main>
+  <Footer />
+</Base>

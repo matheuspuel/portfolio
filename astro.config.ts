@@ -12,7 +12,8 @@ export default defineConfig({
   trailingSlash: "ignore",
   integrations: [
     // /resume and /og/* are only the sources of the PDF and the Open Graph images; keep them out of the sitemap.
-    sitemap({ filter: (page) => !/^\/(resume|og)\//.test(new URL(page).pathname) }),
+    // /effect-prs only forwards to GitHub.
+    sitemap({ filter: (page) => !/^\/(resume|og|effect-prs)\//.test(new URL(page).pathname) }),
     resumePdf({ page: "/resume/", output: RESUME_PATH }),
     ogImages(),
   ],
