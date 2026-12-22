@@ -146,9 +146,9 @@ const stories = [
     kicker: "Jan 2026 · Concurrency",
     title: "Refunds that went missing under load",
     problem:
-      "An API customer who cancelled a hundred activations at once got back less than they had paid. Cancelling one at a time worked.",
+      "Once customers could cancel activations and get their refunds through the API, one of them cancelled a hundred at once and got back less than they had paid. Cancelling one at a time worked.",
     action:
-      "The refund read the wallet balance, added the amount in code and wrote the result back. That ran inside a database transaction, but under PostgreSQL's default READ COMMITTED isolation, two concurrent transactions read the same balance and the last write wins. I replaced it with a single atomic UPDATE that adds to the balance in place, and gave debits a balance >= amount condition in the same statement, so the database itself refuses an overdraft.",
+      "The API only exposed a problem that predated me at the company: every balance change read the wallet, added the amount in code and wrote the result back. It had gone unnoticed while balance changes came mostly from people clicking in the dashboard, and a script firing a hundred cancellations at once made them overlap. The code ran inside a database transaction, but under PostgreSQL's default READ COMMITTED isolation, two concurrent transactions read the same balance and the last write wins. I replaced every balance update with a single atomic UPDATE that changes the balance in place, and gave debits a balance >= amount condition in the same statement, so the database itself refuses an overdraft.",
     lesson: "Running inside a transaction doesn't make a read followed by a write safe.",
   },
   {
