@@ -157,7 +157,7 @@ const stories = [
     problem:
       "Some customers got a blank page when picking a service. The server logs showed nothing, and it never happened on our machines.",
     action:
-      "I started sending browser traces and errors to Grafana Cloud. The next report came with the error: React failing to insert a DOM node, on Chrome for Windows. Since the move to a single-page app, the HTML arrived without the page's language, so Chrome took the Portuguese page for English and machine-translated it, rewriting text that React still controlled. Turning off automatic translation fixed it, since the app already ships its own English and Portuguese, and a new error screen means a crash never leaves a blank page again.",
+      "I started sending browser traces and errors to Grafana Cloud. The next report came with the error: React failing to insert a DOM node, on Chrome for Windows. Chrome's translator rewrites text that React still controls, so translating the page crashed React even when a user chose to, and that was already true before the migration. The move to a single-page app made it happen on its own: the HTML now arrived without the page's language, so Chrome took the Portuguese page for English and translated it unasked. Turning off translation fixed it, since the app already ships its own English and Portuguese, and a new error screen means a crash never leaves a blank page again.",
     lesson: "When you can't reproduce a bug, instrument it.",
   },
   {
