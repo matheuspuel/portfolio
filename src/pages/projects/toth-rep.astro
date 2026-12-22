@@ -4,9 +4,11 @@ import Header from "../../components/Header.astro";
 import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
 import Base from "../../layouts/Base.astro";
 import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
+import { numberSections } from "../../data/sections";
 
 const project = profile.projects.find((p) => p.name === "Toth Rep")!;
 
@@ -147,6 +149,16 @@ const stackGroups = [
 const title = `Toth Rep — ${profile.name}`;
 const description =
   "Case study of Toth Rep, an offline-first React Native app for the sales representatives of Maroma Sorvetes, migrated from JavaScript to TypeScript and Expo.";
+
+const sections = numberSections({
+  screenshots: "Screenshots",
+  product: "The app",
+  sync: "How the sync works",
+  architecture: "Architecture",
+  engineering: "Engineering highlights",
+  history: "Three years as its maintainer",
+  stack: "Stack",
+});
 ---
 
 <Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
@@ -193,13 +205,14 @@ const description =
         <ul class="tags small project-stack" aria-label="Technologies">
           {project.stack.map((s) => <li>{s}</li>)}
         </ul>
+        <TableOfContents sections={Object.values(sections)} />
       </header>
 
-      <Section id="screenshots" eyebrow="01" title="Screenshots">
+      <Section {...sections.screenshots}>
         {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
       </Section>
 
-      <Section id="product" eyebrow="02" title="The app">
+      <Section {...sections.product}>
         <div class="prose">
           <p>
             Maroma's reps visit grocery stores, bakeries and snack bars that sell its ice cream from Maroma freezers. On
@@ -224,7 +237,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="sync" eyebrow="03" title="How the sync works">
+      <Section {...sections.sync}>
         <p class="section-intro muted">
           A full sync brings 32 kinds of records to the phone, from customers and price tables to bills and messages,
           without downloading everything every day.
@@ -246,7 +259,7 @@ const description =
         </ol>
       </Section>
 
-      <Section id="architecture" eyebrow="04" title="Architecture">
+      <Section {...sections.architecture}>
         <p class="section-intro muted">
           An offline-first React Native app whose source of truth on the road is a local SQLite database, talking to the
           ERP through its SOAP web services.
@@ -270,7 +283,7 @@ const description =
         </div>
       </Section>
 
-      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+      <Section {...sections.engineering}>
         <ul class="feature-grid">
           {
             engineering.map((e) => (
@@ -283,7 +296,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="history" eyebrow="06" title="Three years as its maintainer">
+      <Section {...sections.history}>
         <p class="section-intro muted">
           A legacy JavaScript app turned into a typed, up-to-date Expo app, without pausing the features the sales team
           relied on.
@@ -302,7 +315,7 @@ const description =
         </ol>
       </Section>
 
-      <Section id="stack" eyebrow="07" title="Stack">
+      <Section {...sections.stack}>
         <div class="other-skills">
           {
             stackGroups.map((g) => (

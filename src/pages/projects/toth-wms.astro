@@ -4,9 +4,11 @@ import Header from "../../components/Header.astro";
 import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
 import Base from "../../layouts/Base.astro";
 import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
+import { numberSections } from "../../data/sections";
 
 const project = profile.projects.find((p) => p.name === "Toth WMS")!;
 
@@ -146,6 +148,16 @@ const stackGroups = [
 const title = `Toth WMS — ${profile.name}`;
 const description =
   "Case study of Toth WMS, a warehouse management app for Android handheld scanners: receiving, storage, picking, checking, replenishment and truck loading, with many devices working on the same shipment.";
+
+const sections = numberSections({
+  screenshots: "Screenshots",
+  product: "The product",
+  flow: "From dock to dock",
+  architecture: "Architecture",
+  engineering: "Engineering highlights",
+  picking: "A closer look at picking",
+  stack: "Stack",
+});
 ---
 
 <Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
@@ -181,13 +193,14 @@ const description =
         <ul class="tags small project-stack" aria-label="Technologies">
           {project.stack.map((s) => <li>{s}</li>)}
         </ul>
+        <TableOfContents sections={Object.values(sections)} />
       </header>
 
-      <Section id="screenshots" eyebrow="01" title="Screenshots">
+      <Section {...sections.screenshots}>
         {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
       </Section>
 
-      <Section id="product" eyebrow="02" title="The product">
+      <Section {...sections.product}>
         <div class="prose">
           <p>
             Toth WMS is the warehouse side of Toth, the ERP made by SCL Engenharia de Software. In a warehouse every product, shelf address and pallet carries a barcode, and
@@ -217,7 +230,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="flow" eyebrow="03" title="From dock to dock">
+      <Section {...sections.flow}>
         <p class="section-intro muted">
           Each operation is a module of the app, and together they follow a product through the warehouse.
         </p>
@@ -238,7 +251,7 @@ const description =
         </ol>
       </Section>
 
-      <Section id="architecture" eyebrow="04" title="Architecture">
+      <Section {...sections.architecture}>
         <p class="section-intro muted">
           A React Native app written as one Effect program, talking to whichever ERP the warehouse runs on its own
           network.
@@ -266,7 +279,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="engineering" eyebrow="05" title="Engineering highlights">
+      <Section {...sections.engineering}>
         <ul class="feature-grid">
           {
             engineering.map((e) => (
@@ -279,7 +292,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="picking" eyebrow="06" title="A closer look at picking">
+      <Section {...sections.picking}>
         <div class="two-col">
           <div class="prose">
             <h3>Street by street</h3>
@@ -307,7 +320,7 @@ const description =
         </div>
       </Section>
 
-      <Section id="stack" eyebrow="07" title="Stack">
+      <Section {...sections.stack}>
         <div class="other-skills">
           {
             stackGroups.map((g) => (

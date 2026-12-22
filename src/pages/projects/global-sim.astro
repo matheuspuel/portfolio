@@ -4,9 +4,11 @@ import Header from "../../components/Header.astro";
 import Icon from "../../components/Icon.astro";
 import Screenshots from "../../components/Screenshots.astro";
 import Section from "../../components/Section.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
 import Base from "../../layouts/Base.astro";
 import { projectOgImage } from "../../data/og";
 import { profile } from "../../data/profile";
+import { numberSections } from "../../data/sections";
 
 const project = profile.projects.find((p) => p.name === "Global SIM")!;
 const job = profile.experience.find((e) => e.company === "IKNOW 360")!;
@@ -231,6 +233,18 @@ const stackGroups = [
 const title = `Global SIM — ${profile.name}`;
 const description =
   "Case study of Global SIM, a marketplace of virtual phone numbers for SMS verification: Effect-TS and Rust backend, PIX (Brazilian instant payments) and USDT, AI refund analysis and an MCP server.";
+
+const sections = numberSections({
+  screenshots: "Screenshots",
+  product: "The product",
+  lifecycle: "Life of an activation",
+  architecture: "Architecture",
+  ai: "AI in the product",
+  engineering: "Engineering highlights",
+  stories: "Stories from the project",
+  api: "Payments and the public API",
+  stack: "Stack",
+});
 ---
 
 <Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
@@ -277,13 +291,14 @@ const description =
         <ul class="tags small project-stack" aria-label="Technologies">
           {project.stack.map((s) => <li>{s}</li>)}
         </ul>
+        <TableOfContents sections={Object.values(sections)} />
       </header>
 
-      <Section id="screenshots" eyebrow="01" title="Screenshots">
+      <Section {...sections.screenshots}>
         {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
       </Section>
 
-      <Section id="product" eyebrow="02" title="The product">
+      <Section {...sections.product}>
         <div class="prose">
           <p>
             Many apps ask for a phone number before they let anyone in. Global SIM sells that number by the use: a buyer
@@ -322,7 +337,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="lifecycle" eyebrow="03" title="Life of an activation">
+      <Section {...sections.lifecycle}>
         <p class="section-intro muted">
           Renting a number looks like one click, but it has to be fast, fair to sellers, and never sell the same number
           twice, with about 12,500 requests a day competing for 3,000 numbers at the busiest times.
@@ -344,7 +359,7 @@ const description =
         </ol>
       </Section>
 
-      <Section id="architecture" eyebrow="04" title="Architecture">
+      <Section {...sections.architecture}>
         <p class="section-intro muted">
           A pnpm monorepo with the React client, the Effect server and a shared package of API definitions and domain types,
           next to a Rust worker. Everything ships as Docker images.
@@ -372,7 +387,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="ai" eyebrow="05" title="AI in the product">
+      <Section {...sections.ai}>
         <div class="ai-grid">
           <div class="feature">
             <p class="card-tagline">Refund requests</p>
@@ -410,7 +425,7 @@ const description =
         </div>
       </Section>
 
-      <Section id="engineering" eyebrow="06" title="Engineering highlights">
+      <Section {...sections.engineering}>
         <ul class="feature-grid">
           {
             engineering.map((e) => (
@@ -423,7 +438,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="stories" eyebrow="07" title="Stories from the project">
+      <Section {...sections.stories}>
         <p class="section-intro muted">
           A few problems from almost three years on Global SIM, how they were solved and what they taught me.
         </p>
@@ -472,7 +487,7 @@ const description =
         </ul>
       </Section>
 
-      <Section id="api" eyebrow="08" title="Payments and the public API">
+      <Section {...sections.api}>
         <div class="two-col">
           <div class="prose">
             <h3>Money in, money out</h3>
@@ -495,7 +510,7 @@ const description =
         </div>
       </Section>
 
-      <Section id="stack" eyebrow="09" title="Stack">
+      <Section {...sections.stack}>
         <div class="other-skills">
           {
             stackGroups.map((g) => (
