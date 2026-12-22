@@ -191,9 +191,9 @@ const stories = [
     kicker: "Apr 2026 · Migration",
     title: "Leaving Next.js, and what the move uncovered",
     problem:
-      "The blurred boundary between server and client in Next.js had caused real bugs, such as a summary card showing two different times because one part rendered on the server in UTC and another in the browser in local time. By 2026 the Next.js server was also using a lot of CPU in production.",
+      "Next.js suits public sites that need server rendering, but Global SIM is a dashboard behind a login, which gains little from it and still pays for its complexity. Its blurred boundary between server and client had caused real bugs, such as a summary card showing two different times because one part rendered on the server in UTC and another in the browser in local time. By 2026 the Next.js server was also using a lot of CPU in production.",
     action:
-      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came: a renamed environment variable, plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and the translation crash above.",
+      "I proposed the move to React + Vite and migrated every screen and API in under two weeks, mostly by replacing what depended on Next.js features. The rollout surfaced issues I fixed as they came: plain-text API responses that started arriving wrapped in quotes and broke integrations expecting the exact text, and the translation crash above.",
     lesson: "A migration changes behaviour you didn't know you depended on, so plan observability for the rollout.",
   },
 ];
