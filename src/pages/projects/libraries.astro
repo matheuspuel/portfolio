@@ -1,0 +1,475 @@
+---
+import CodeSample from "../../components/CodeSample.astro";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Section from "../../components/Section.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import Base from "../../layouts/Base.astro";
+import { projectOgImage } from "../../data/og";
+import { profile } from "../../data/profile";
+import { numberSections } from "../../data/sections";
+
+const project = profile.projects.find((p) => p.name === "TypeScript libraries")!;
+
+const facts = ["Dec 2025 – present", "Solo author", "Published on npm", "Built on Effect 4"];
+
+const links = (name: string) => [
+  { label: "Source code", href: `https://github.com/matheuspuel/${name}` },
+  { label: "npm", href: `https://www.npmjs.com/package/@matheuspuel/${name}` },
+];
+
+const stateMachineCode = `
+import { StateMachine } from "@matheuspuel/state-machine"
+
+const cart = StateMachine.Struct({
+  coupon: StateMachine.String(),
+  items: StateMachine.Array(
+    StateMachine.Struct({
+      name: StateMachine.String(),
+      quantity: StateMachine.Number(1),
+    }),
+  ),
+}).mapActions((actions) => ({
+  ...actions,
+  clear: () => actions.items.set([]),
+}))
+
+const { actions } = StateMachine.run(cart)
+
+actions.items.append({ name: "Coffee", quantity: 1 })
+actions.items.index(0)?.quantity.update((n) => n + 1)
+actions.items.get() // [{ name: "Coffee", quantity: 2 }]
+`;
+
+const formCode = `
+const signup = StateMachine.run(
+  Form.Struct({
+    email: Form.Field.TrimNonEmptyString,
+    age: Form.Field.of(0).filter(
+      (age) => age >= 18,
+      () => "too-young" as const,
+    ),
+  }),
+)
+
+signup.actions.email.set("  ada@example.com ")
+signup.actions.age.set(36)
+
+await Effect.runPromise(signup.actions.validate())
+// { email: "ada@example.com", age: 36 }
+`;
+
+const opticCode = `
+import { Optic } from "@matheuspuel/optic"
+
+type State = {
+  user: { name: string }
+  todos: { id: number; done: boolean }[]
+}
+
+const root = Optic.id<State>()
+const name = root._.user._.name
+const done = root._.todos.find((todo) => todo.id === 1)._.done
+
+name.get(state) // string
+name.update((name) => name.toUpperCase())(state) // State
+
+done.getOption(state) // Option<boolean>
+done.update(() => true)(state) // State
+done.get // type error: the todo may not exist
+`;
+
+const queryStateCode = `
+import { QueryState } from "@matheuspuel/query-state"
+
+let query = QueryState.initial<string[], "Offline">()
+
+query = query.start() // first load
+query = query.succeed({ data: ["Ada", "Alan"] })
+query = query.start() // refresh, the list stays
+query = query.fail({ error: "Offline" })
+
+query.data // ["Ada", "Alan"]
+query.error // "Offline"
+query.isLoading // false
+`;
+
+const trackCode = `
+const users = StateMachine.trackEffect(fetchUsers, {
+  runOnStart: true,
+  retry: Schedule.recurs(3),
+  repeat: Schedule.spaced("1 minute"),
+})
+`;
+
+const stateMachinePoints = [
+  "Struct, Array and Record combine small machines into bigger ones. Each part keeps its own actions, at the same path as its state.",
+  "mapActions adds actions or replaces them, and the types follow, so a machine shows the rest of the app only the changes it allows.",
+  "It runs without a UI framework, so state logic is tested as plain functions. React gets a hook and a context with selectors, from a separate entry point.",
+  "A form is also a machine. validate reports every invalid field at once, and returns the parsed data, not the raw input.",
+];
+
+const opticPoints = [
+  "The path is written as normal property access, with autocomplete at each step.",
+  "The type knows whether the value can be missing. After a find, get no longer exists and getOption takes its place.",
+  "Classes work too: an update goes through the constructor, so its validation always runs and the result is a real instance.",
+];
+
+const queryStatePoints = [
+  "Starting again keeps the last result and the last error. Failing keeps the last result.",
+  "Loading can carry progress, as a number for a progress bar or as the name of the current step.",
+  "trackEffect runs an Effect and records its start, result and time in the state.",
+];
+
+const combinations = [
+  { loading: false, success: false, failure: false, meaning: "Not started" },
+  { loading: true, success: false, failure: false, meaning: "Loading for the first time" },
+  { loading: false, success: true, failure: false, meaning: "Done" },
+  { loading: false, success: false, failure: true, meaning: "Failed" },
+  { loading: true, success: true, failure: false, meaning: "Refreshing, with the old data on screen" },
+  { loading: true, success: false, failure: true, meaning: "Retrying after a failure" },
+  { loading: false, success: true, failure: true, meaning: "Refresh failed, with the old data on screen" },
+  { loading: true, success: true, failure: true, meaning: "Retrying a failed refresh, with the old data on screen" },
+];
+
+const architecture = [
+  { layer: "Your app", nodes: [{ name: "React or React Native", detail: "useStateMachine, or a context with useActions and useSelector" }] },
+  {
+    layer: "Composition",
+    nodes: [{ name: "state-machine", detail: "State, actions, forms and tracked requests, as machines that nest inside each other" }],
+  },
+  {
+    layer: "Building blocks",
+    nodes: [
+      { name: "optic", detail: "Lets a machine zoom into one part of its state" },
+      { name: "query-state", detail: "The state of each tracked request" },
+    ],
+  },
+  { layer: "Foundation", nodes: [{ name: "Effect", detail: "Typed errors, schemas, schedules, Option and Result" }] },
+];
+
+const engineering = [
+  {
+    title: "Actions that never go stale",
+    text: "The actions of a list item look the item up when they're called, not when they're created. A handler that React keeps from an earlier render still works on the current data, and an update does nothing if the item is gone. The first release with lists got this wrong, and the next one fixed it.",
+  },
+  {
+    title: "Types do the work",
+    text: "Composing machines infers the state, the actions and the possible form errors from the parts, with nothing to declare twice. When the state type comes first, Struct.type checks the machines against it.",
+  },
+  {
+    title: "Schemas for form fields",
+    text: "A field can parse its input with an Effect Schema, a function or a predicate, each step adding its own typed error. Fields also work backwards, so existing data can fill the form for editing.",
+  },
+  {
+    title: "Published from CI",
+    text: "Pushing a version tag builds, type-checks, lints and tests the package on GitHub Actions, then publishes it to npm with provenance, a signed record of the commit and workflow it was built from.",
+  },
+];
+
+const usedIn = [
+  {
+    title: "Teams Generator",
+    text: "The whole state of the app is one machine: groups, players, custom sports, parameters and preferences. The player, group and sport forms use Form.",
+    href: "/projects/teams-generator/",
+  },
+  {
+    title: "Global SIM",
+    text: "The dashboard uses state-machine for its forms and screens, such as sign-in, recharges and device settings, and query-state for request state.",
+    href: "/projects/global-sim/",
+  },
+];
+
+const history = [
+  { date: "Mar 2023", text: "Teams Generator drops Redux for a small store and an optics builder of my own, the first form of these ideas." },
+  { date: "Dec 2025", text: "First releases of optic and state-machine on npm." },
+  { date: "Jan 2026", text: "Forms become state machines, and query-state gets its first release." },
+  { date: "Jul 2026", text: "Array and Record machines, mapActions as a method, and publishing with provenance. Teams Generator moves its whole state to state-machine." },
+  { date: "Oct 2026", text: "All three move to Effect 4." },
+];
+
+const title = `TypeScript libraries — ${profile.name}`;
+const description =
+  "Three open source TypeScript libraries for application state, built on Effect: state-machine for composable state and forms, optic for nested updates and query-state for async requests.";
+
+const sections = numberSections({
+  why: "Why I built them",
+  "state-machine": "state-machine",
+  optic: "optic",
+  "query-state": "query-state",
+  architecture: "How they fit together",
+  engineering: "Engineering highlights",
+  usage: "Where they run",
+  history: "History",
+});
+---
+
+<Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class="card-logo project-logo" aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline}</p>
+            <h1>{project.name}</h1>
+          </div>
+        </div>
+        <p class="lead">
+          Three small libraries for the state of an application: one to compose it, one to update it and one to follow its
+          requests. I wrote them for my own apps and published them on npm.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="cta">
+          {
+            project.links.map((l) => (
+              <a class="btn" href={l.href} target="_blank" rel="noopener">
+                <Icon name="github" size={18} />
+                {l.label}
+              </a>
+            ))
+          }
+        </div>
+        <ul class="tags small project-stack" aria-label="Technologies">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+        <TableOfContents sections={Object.values(sections)} />
+      </header>
+
+      <Section {...sections.why}>
+        <div class="prose">
+          <p>
+            State code tends to grow in two directions: one big store that every screen depends on, or many small pieces
+            that each solve forms, lists and loading again.
+          </p>
+          <p>
+            These libraries take the second path and make the pieces fit together. A text field, a list, a form and a
+            request are all the same kind of thing, a state with its actions, so they nest inside each other and the
+            types of the whole come from the types of the parts.
+          </p>
+        </div>
+      </Section>
+
+      <Section {...sections["state-machine"]}>
+        <div class="library">
+          <div class="prose">
+            <p>Describe the state as a tree of small machines, and get typed actions for every branch.</p>
+            <ul class="highlights">
+              {stateMachinePoints.map((p) => <li>{p}</li>)}
+            </ul>
+            <ul class="card-links" aria-label="state-machine links">
+              {
+                links("state-machine").map((l) => (
+                  <li>
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label}
+                      <Icon name="external" size={14} />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="library-samples">
+            <CodeSample code={stateMachineCode} />
+            <CodeSample code={formCode} />
+          </div>
+        </div>
+      </Section>
+
+      <Section {...sections.optic}>
+        <div class="library">
+          <div class="prose">
+            <p>Point at a value deep inside immutable data, then read it or change it without copying each level by hand.</p>
+            <ul class="highlights">
+              {opticPoints.map((p) => <li>{p}</li>)}
+            </ul>
+            <ul class="card-links" aria-label="optic links">
+              {
+                links("optic").map((l) => (
+                  <li>
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label}
+                      <Icon name="external" size={14} />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="library-samples">
+            <CodeSample code={opticCode} />
+          </div>
+        </div>
+      </Section>
+
+      <Section {...sections["query-state"]}>
+        <div class="library">
+          <div class="prose">
+            <p>
+              Loading, success and failure aren't exclusive: a screen can show old data while a refresh fails. query-state
+              keeps the three side by side.
+            </p>
+            <ul class="highlights">
+              {queryStatePoints.map((p) => <li>{p}</li>)}
+            </ul>
+            <ul class="card-links" aria-label="query-state links">
+              {
+                links("query-state").map((l) => (
+                  <li>
+                    <a href={l.href} target="_blank" rel="noopener">
+                      {l.label}
+                      <Icon name="external" size={14} />
+                    </a>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+          <div class="library-samples">
+            <CodeSample code={queryStateCode} />
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <caption>Every combination means something</caption>
+            <thead>
+              <tr>
+                <th scope="col">loading</th>
+                <th scope="col">success</th>
+                <th scope="col">failure</th>
+                <th scope="col">What the user sees</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                combinations.map((c) => (
+                  <tr>
+                    <td>{c.loading ? "yes" : "–"}</td>
+                    <td>{c.success ? "yes" : "–"}</td>
+                    <td>{c.failure ? "yes" : "–"}</td>
+                    <td>{c.meaning}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </Section>
+
+      <Section {...sections.architecture}>
+        <p class="section-intro muted">
+          optic and query-state work on their own. state-machine is built on both, and turns a request into one more
+          machine that can sit anywhere in the tree.
+        </p>
+        <div class="arch" role="list" aria-label="Library layers">
+          {
+            architecture.map((row) => (
+              <div class="arch-row" role="listitem">
+                <h3 class="arch-layer">{row.layer}</h3>
+                <ul class="arch-nodes">
+                  {row.nodes.map((n) => (
+                    <li class="arch-node">
+                      <strong>{n.name}</strong>
+                      <span>{n.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+        <div class="library request-sample">
+          <div class="prose">
+            <h3>A request that looks after itself</h3>
+            <p>
+              This machine loads the users when it starts, retries a failure up to three times and refreshes every minute.
+              Its state always says what to show.
+            </p>
+          </div>
+          <CodeSample code={trackCode} />
+        </div>
+      </Section>
+
+      <Section {...sections.engineering}>
+        <ul class="feature-grid">
+          {
+            engineering.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section {...sections.usage}>
+        <p class="section-intro muted">Each library exists because an app needed it, and the apps decide what comes next.</p>
+        <ul class="stories">
+          {
+            usedIn.map((u) => (
+              <li class="feature">
+                <h3>{u.title}</h3>
+                <p>{u.text}</p>
+                <p class="card-links">
+                  <a class="card-page-link" href={u.href}>
+                    Read the {u.title} case study
+                    <Icon name="arrow" size={14} />
+                  </a>
+                </p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section {...sections.history}>
+        <ol class="steps">
+          {
+            history.map((h) => (
+              <li class="step">
+                <span class="step-num history-date">{h.date}</span>
+                <div>
+                  <p>{h.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Want to talk about state management, or about one of the libraries?</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/projects/effect-contributions/">See my Effect contributions</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .request-sample {
+    margin-top: 2.5rem;
+  }
+</style>

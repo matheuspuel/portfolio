@@ -46,6 +46,8 @@ export interface Project {
    * ("/projects/foo/"): that is the URL the static build serves, so links skip a redirect.
    */
   page?: string;
+  /** Text of the card's link to `page`; defaults to "Read the full case study". */
+  pageLabel?: string;
   /** App screenshots under public/, shown as a scrollable strip on the card. */
   screenshots?: { src: string; alt: string; width: number; height: number }[];
   /** Index of the screenshot the project's card shows (default 0). */
@@ -86,8 +88,11 @@ export interface Education {
 export interface ResumeOverrides {
   /** Summary paragraph; defaults to `tagline`. */
   summary?: string;
-  /** Project names to include, one line each, in order; defaults to all projects. */
-  projects?: string[];
+  /**
+   * Projects to include, one line each, in order; defaults to all projects. A name on its own, or
+   * several projects sharing a line under a title of their own, with all their links.
+   */
+  projects?: (string | { title: string; tagline: string; projects: string[] })[];
   /** Skill groups, each meant to fit on one line; defaults to the preferred stack plus `otherSkills`. */
   skills?: SkillGroup[];
 }
@@ -126,7 +131,14 @@ export const profile = {
     summary:
       "I build type-safe, full stack products with TypeScript, Effect and React Native, from offline-first mobile apps to observable backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
     // The work projects are already in the Experience bullets; the site's case studies hold the detail.
-    projects: ["Teams Generator", "Open source"],
+    projects: [
+      "Teams Generator",
+      {
+        title: "Open source",
+        tagline: "Libraries & contributions",
+        projects: ["TypeScript libraries", "Effect contributions"],
+      },
+    ],
     // The site's preferred stack spread over these groups, keeping only the most relevant items.
     skills: [
       {
@@ -365,22 +377,35 @@ export const profile = {
       ],
     },
     {
-      name: "Open source",
-      logo: { icon: "github" },
-      tagline: "Libraries & contributions",
+      name: "TypeScript libraries",
+      logo: { src: "/projects/libraries.svg", width: 160, height: 160 },
+      tagline: "Open source · npm",
       description:
-        "Small TypeScript libraries for state management — query-state, optic and state-machine — plus 11 merged pull requests to Effect itself (Schema, HttpApi, AI, MCP server and more).",
-      resumeLine: "",
-      stack: ["TypeScript", "Effect"],
+        "Three small libraries for application state, built on Effect: state-machine composes typed state and forms, optic updates nested data, and query-state tracks async requests. They run in Teams Generator and Global SIM.",
+      stack: ["TypeScript", "Effect", "React", "Vitest"],
       links: [
-        { label: "query-state", href: "https://github.com/matheuspuel/query-state" },
-        { label: "optic", href: "https://github.com/matheuspuel/optic" },
         { label: "state-machine", href: "https://github.com/matheuspuel/state-machine" },
+        { label: "optic", href: "https://github.com/matheuspuel/optic" },
+        { label: "query-state", href: "https://github.com/matheuspuel/query-state" },
+      ],
+      page: "/projects/libraries/",
+      pageLabel: "Read about the libraries",
+    },
+    {
+      name: "Effect contributions",
+      logo: { src: "/projects/effect-contributions.svg", width: 160, height: 160 },
+      tagline: "Open source · Since 2023",
+      description:
+        "11 merged pull requests to Effect, the TypeScript library I build on: fixes and features in Schema, HttpApi, the AI and MCP modules, pattern matching and more, several of them for problems I ran into myself.",
+      stack: ["TypeScript", "Effect", "Schema", "HttpApi", "MCP"],
+      links: [
         {
           label: "11 merged PRs to Effect",
           href: "https://github.com/Effect-TS/effect/pulls?q=is%3Apr+author%3Amatheuspuel+is%3Amerged",
         },
       ],
+      page: "/projects/effect-contributions/",
+      pageLabel: "Read about the contributions",
     },
   ] satisfies Project[] as Project[],
 

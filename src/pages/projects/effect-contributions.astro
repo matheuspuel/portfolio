@@ -1,0 +1,339 @@
+---
+import CodeSample from "../../components/CodeSample.astro";
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Section from "../../components/Section.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import Base from "../../layouts/Base.astro";
+import { projectOgImage } from "../../data/og";
+import { profile } from "../../data/profile";
+import { numberSections } from "../../data/sections";
+
+const project = profile.projects.find((p) => p.name === "Effect contributions")!;
+
+const facts = ["Oct 2023 – present", "Fixes, features and bug reports", "Shipped in Effect 2, 3 and 4"];
+
+const pull = (n: number) => `https://github.com/Effect-TS/effect/pull/${n}`;
+const issue = (n: number) => `https://github.com/Effect-TS/effect/issues/${n}`;
+const commit = (sha: string) => `https://github.com/Effect-TS/effect/commit/${sha}`;
+
+const numbers = [
+  { value: "11", label: "pull requests merged into the main Effect repository" },
+  { value: "3", label: "merged into Effect Schema while it had its own repository" },
+  { value: "1", label: "merged into docgen, Effect's documentation generator" },
+  { value: "5", label: "issues opened, from bug reproductions to feature proposals" },
+];
+
+const stories = [
+  {
+    kicker: "Nov 2026 · AI",
+    title: "Agents that answer with data",
+    problem:
+      "In Effect's AI module, an agent loops: the model calls tools, reads the results and continues until it has an answer. That worked for text. When the answer had to be a typed object, the first tool call failed the request, because the model hadn't written the object yet. The step never reached the chat history, so the loop couldn't move on.",
+    change:
+      "I proposed an allowEmpty option for generateObject. With it, the value is an Option that stays empty while the model is still calling tools, and existing code keeps its types and behaviour. It fits agents like the refund reviewer in Global SIM, which looks things up before it decides.",
+    shipped: "Shipped in effect 4.1.4",
+    links: [
+      { label: "Pull request", href: pull(10527) },
+      { label: "Issue", href: issue(10526) },
+    ],
+  },
+  {
+    kicker: "Nov 2026 · MCP server",
+    title: "Tools that accept dates",
+    problem:
+      "MCP clients send tool parameters as JSON, but Effect's MCP server decoded them as if they weren't. A tool with a Schema.Date parameter failed on every call, since JSON has no dates.",
+    change:
+      "Parameters are now decoded with the schema's JSON codec, so an ISO string becomes a Date before it reaches the tool. The merged change covers tool calls from language models as well as MCP clients.",
+    shipped: "Shipped in effect 4.1.3",
+    links: [
+      { label: "Pull request", href: pull(10332) },
+      { label: "Issue", href: issue(10331) },
+    ],
+  },
+  {
+    kicker: "May – Oct 2026 · HttpApi",
+    title: "Annotations lost on the way to the response",
+    problem:
+      "HttpApi rebuilt union schemas and dropped their annotations. A title never reached the OpenAPI docs, and a status or a plain-text encoding never reached the response. A status set on one endpoint could also leak into others that shared the schema.",
+    change:
+      "The fix keeps an annotated union whole, and splits it only when a member needs its own response, in which case the members inherit the annotations. I found the bug at Global SIM, where plain-text answers came back in quotes, and its case study tells that side.",
+    shipped: "Shipped in @effect/platform 0.97.3",
+    links: [
+      { label: "Pull request", href: pull(6246) },
+      { label: "Issue", href: issue(6245) },
+      { label: "Global SIM story", href: "/projects/global-sim/#stories" },
+    ],
+  },
+  {
+    kicker: "Nov 2023 · Type safety",
+    title: "A typo the compiler let through",
+    problem:
+      "Effect handles errors and variants by tag, with one function for each. A handler for a tag that didn't exist, from a typo or a renamed error, compiled without complaint and never ran.",
+    change:
+      "I changed the types of catchTags and of the Match functions that take handlers by tag, so an unknown tag is a compile error, with type tests for each. The same check is still in the Match module of Effect 4.",
+    shipped: "Shipped in effect 2.0",
+    links: [{ label: "Pull request", href: pull(1681) }],
+  },
+  {
+    kicker: "Nov 2023 · React Native",
+    title: "An error that crashed the app",
+    problem:
+      "On React Native, reading an error's stack calls its toString. Effect's errors read the stack inside toString, so printing one looped forever and crashed the app.",
+    change:
+      "toString now returns the name and message, as standard JavaScript errors do, and the stack trace moved to the function Node.js uses to inspect values.",
+    shipped: "Shipped in effect 2.0",
+    links: [{ label: "Pull request", href: pull(1687) }],
+  },
+];
+
+const tagsCode = `
+type HttpError =
+  | { _tag: "NotFound"; id: number }
+  | { _tag: "Timeout" }
+
+const describe = Match.typeTags<HttpError>()({
+  NotFound: (error) => \`No item \${error.id}\`,
+  Timeout: () => "Try again later",
+  TimeOut: () => "Never", // type error
+})
+`;
+
+const log = [
+  {
+    year: "2026",
+    items: [
+      { title: "Add allowEmpty to generateObject", href: pull(10527), meta: "Nov 2026 · AI · effect 4.1.4", text: "Typed objects from agents that call tools first." },
+      { title: "Decode MCP tool parameters with their JSON codec", href: pull(10332), meta: "Nov 2026 · AI and MCP · effect 4.1.3", text: "Dates and other non-JSON types work as tool parameters." },
+      { title: "Keep annotations on Union and Literal schemas", href: pull(6246), meta: "Oct 2026 · HttpApi · @effect/platform 0.97.3", text: "Titles, statuses and encodings reach the response and the OpenAPI docs." },
+    ],
+  },
+  {
+    year: "2024",
+    items: [
+      { title: "Show the error message when a ParseError is thrown", href: pull(1906), meta: "Jan 2024 · Schema · @effect/schema 0.60.0", text: "The stack trace says what was wrong with the data, where it used to show an empty message." },
+      { title: "Report the original value in transformation errors", href: pull(1892), meta: "Jan 2024 · Schema · @effect/schema 0.60.0", text: "Errors showed a value that was already half transformed." },
+      { title: "Add eitherFromUnion", href: pull(1794), meta: "Jan 2024 · Schema · @effect/schema 0.59.1", text: "Decodes a response that can be a result or an expected error into an Either. Effect 3 still has it, as EitherFromUnion." },
+      { title: "Pass the index to ReadonlyArray functions", href: pull(1850), meta: "Jan 2024 · Collections · effect 2.0.2", text: "Predicates of functions such as takeWhile and span also receive the position of each item." },
+      { title: "Let serviceFunctions accept any Effect", href: pull(1797), meta: "Jan 2024 · Services · effect 2.0.0", text: "Function accessors for one part of a larger service, not only for a whole one." },
+      { title: "Add Config.literal", href: pull(1795), meta: "Jan 2024 · Config · effect 2.0.0", text: "A setting that only accepts a fixed list of values, such as http or https." },
+    ],
+  },
+  {
+    year: "2023",
+    items: [
+      { title: "Add transformLiteral and transformLiterals", href: commit("3b507a2215d44a23e388864a7620d054c5db2389"), meta: "Dec 2023 · Schema", text: "Maps fixed values to other fixed values in both directions, such as the codes of an old API to readable names. Still in Effect 3." },
+      { title: "Fix errors crashing on React Native", href: pull(1687), meta: "Nov 2023 · Errors · effect 2.0", text: "Printing an error no longer loops forever." },
+      { title: "Forbid unknown tags in handlers", href: pull(1681), meta: "Nov 2023 · Match and catchTags · effect 2.0", text: "A typo in a tag is a type error." },
+      { title: "Fix docgen on Windows", href: "https://github.com/Effect-TS/docgen/pull/54", meta: "Nov 2023 · Tooling", text: "It found no modules there, because of backslashes in the paths." },
+      { title: "Forbid unknown properties in Schema.rename", href: commit("87aa3544bdeb956d1f62baefd4029724ce796b96"), meta: "Nov 2023 · Schema", text: "Also lets it be called with the schema first." },
+      { title: "Fix encoding of unions with transformed tags", href: commit("b8dd902dc9f0ae3b930b8bf57b50499238f5115f"), meta: "Oct 2023 · Schema", text: "The encoder picked the member by the tag from before the transformation. My first contribution." },
+    ],
+  },
+];
+
+const reports = [
+  {
+    title: "Two APIs mixing their errors",
+    text: "With two APIs on one router, an error from the second was encoded with the first one's schema. I reported it with a minimal reproduction, and another contributor fixed it the next month.",
+    links: [
+      { label: "Issue", href: issue(6243) },
+      { label: "Their fix", href: pull(6244) },
+    ],
+  },
+  {
+    title: "An idea that landed in another shape",
+    text: "I proposed findFirstMap, to find an item and transform it in one step. It was closed, and Effect's maintainers gave the existing findFirst and findLast the same ability instead, in time for version 2.0.",
+    links: [
+      { label: "My proposal", href: pull(1851) },
+      { label: "What was merged", href: pull(1854) },
+    ],
+  },
+];
+
+const title = `Effect contributions — ${profile.name}`;
+const description =
+  "My contributions to Effect, the TypeScript library: 11 merged pull requests to Schema, HttpApi, the AI and MCP modules, pattern matching and more, with the problem behind each one.";
+
+const sections = numberSections({
+  overview: "At a glance",
+  stories: "The problems behind them",
+  log: "Every merged contribution",
+  reports: "Reports and ideas",
+});
+---
+
+<Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class="card-logo project-logo" aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline}</p>
+            <h1>{project.name}</h1>
+          </div>
+        </div>
+        <p class="lead">
+          Effect is the TypeScript library I build most of my work on, for typed errors, dependency injection, schemas and
+          concurrency. When something in it is broken or missing, I report it and try to fix it for everyone.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="cta">
+          {
+            project.links.map((l) => (
+              <a class="btn btn-primary" href={l.href} target="_blank" rel="noopener">
+                <Icon name="github" size={18} />
+                {l.label}
+              </a>
+            ))
+          }
+          <a class="btn" href="https://effect.website" target="_blank" rel="noopener">
+            About Effect
+            <Icon name="external" size={16} />
+          </a>
+        </div>
+        <ul class="tags small project-stack" aria-label="Areas">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+        <TableOfContents sections={Object.values(sections)} />
+      </header>
+
+      <Section {...sections.overview}>
+        <div class="prose">
+          <p>
+            I've used Effect in production since 2023, before its 2.0 release, in mobile apps, dashboards and servers.
+            Several of these changes started as a bug or a gap I ran into there.
+          </p>
+        </div>
+        <div class="peak">
+          <ul class="stats" aria-label="Contributions in numbers">
+            {
+              numbers.map((n) => (
+                <li>
+                  <strong>{n.value}</strong>
+                  <span>{n.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </Section>
+
+      <Section {...sections.stories}>
+        <ul class="stories">
+          {
+            stories.map((s) => (
+              <li class="feature story">
+                <p class="card-tagline">{s.kicker}</p>
+                <h3>{s.title}</h3>
+                <p>
+                  <strong>The problem.</strong> {s.problem}
+                </p>
+                <p>
+                  <strong>The change.</strong> {s.change}
+                </p>
+                {s.title === "A typo the compiler let through" && <CodeSample code={tagsCode} />}
+                <p class="log-meta">{s.shipped}</p>
+                <ul class="card-links" aria-label={`${s.title} links`}>
+                  {s.links.map((l) => (
+                    <li>
+                      {l.href.startsWith("/") ? (
+                        <a href={l.href}>
+                          {l.label}
+                          <Icon name="arrow" size={14} />
+                        </a>
+                      ) : (
+                        <a href={l.href} target="_blank" rel="noopener">
+                          {l.label}
+                          <Icon name="external" size={14} />
+                        </a>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section {...sections.log}>
+        <p class="section-intro muted">
+          Dates are when each change was merged. The Schema changes from 2023 link to the commit, as their
+          repository has since moved into the main one.
+        </p>
+        {
+          log.map((y) => (
+            <>
+              <h3 class="log-year">{y.year}</h3>
+              <ul class="log">
+                {y.items.map((c) => (
+                  <li>
+                    <p class="log-meta">{c.meta}</p>
+                    <div>
+                      <a href={c.href} target="_blank" rel="noopener">
+                        {c.title}
+                      </a>
+                    </div>
+                    <p>{c.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))
+        }
+      </Section>
+
+      <Section {...sections.reports}>
+        <p class="section-intro muted">Not everything useful is a merged pull request.</p>
+        <ul class="stories">
+          {
+            reports.map((r) => (
+              <li class="feature">
+                <h3>{r.title}</h3>
+                <p>{r.text}</p>
+                <ul class="card-links" aria-label={`${r.title} links`}>
+                  {r.links.map((l) => (
+                    <li>
+                      <a href={l.href} target="_blank" rel="noopener">
+                        {l.label}
+                        <Icon name="external" size={14} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Working with Effect, or thinking about it? I'm happy to talk.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/projects/libraries/">See my TypeScript libraries</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>
