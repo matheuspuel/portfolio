@@ -18,6 +18,13 @@ const facts = [
   "English and Portuguese",
 ];
 
+const peak = [
+  { value: "5,000", label: "activations completed a day, out of about 12,500 requested" },
+  { value: "3,000", label: "numbers online at the same time" },
+  { value: "60", label: "devices full of SIM cards, from 4 suppliers" },
+  { value: "3,500", label: "registered users, most of them wholesale resellers" },
+];
+
 const sides = [
   {
     title: "Buyers",
@@ -272,6 +279,19 @@ const description =
             earn a commission on what they buy. The whole product works in English and Portuguese, in light and dark modes.
           </p>
         </div>
+        <div class="peak">
+          <p class="card-tagline">At its peak, approximate</p>
+          <ul class="stats" aria-label="Global SIM at its peak">
+            {
+              peak.map((p) => (
+                <li>
+                  <strong>{p.value}</strong>
+                  <span>{p.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
         <ul class="feature-grid">
           {
             sides.map((s) => (
@@ -287,7 +307,7 @@ const description =
       <Section id="lifecycle" eyebrow="03" title="Life of an activation">
         <p class="section-intro muted">
           Renting a number looks like one click, but it has to be fast, fair to sellers, and never sell the same number
-          twice.
+          twice, with about 12,500 requests a day competing for 3,000 numbers at the busiest times.
         </p>
         <ol class="steps">
           {

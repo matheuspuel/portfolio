@@ -161,7 +161,7 @@ export const profile = {
       role: "Full Stack Software Engineer",
       start: "Feb 2024",
       highlights: [
-        "Building Global SIM, a marketplace of virtual phone numbers for SMS verification: buyers rent numbers by service and country, sellers earn from their SIM cards, and both pay or withdraw through PIX (Brazil's instant payments) and USDT. Migrated its React + Tailwind dashboard from Next.js to React + Vite.",
+        "Building Global SIM, a marketplace of virtual phone numbers for SMS verification: buyers rent numbers by service and country, sellers earn from their SIM cards, and both pay or withdraw through PIX (Brazil's instant payments) and USDT. At its peak it completed about 5,000 activations a day from 3,000 numbers online at once. Migrated its React + Tailwind dashboard from Next.js to React + Vite.",
         "Designed the Effect-TS backend with Prisma and PostgreSQL around one typed API contract shared with the front end, alongside Rust workers over NATS — traced end to end with OpenTelemetry, from the browser down to each SQL query, and shipped as Docker images.",
         "Made SIM card allocation safe under concurrent requests with a single SQL query and a partial unique index, and recorded every balance change in a typed ledger, so commissions and refunds always add up.",
         "Built AI analysis of refund requests, and an OAuth-secured MCP server that lets customers buy numbers and admins run operations straight from AI chats.",
@@ -169,7 +169,7 @@ export const profile = {
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
       resumeHighlights: [
-        "Building Global SIM, a virtual number marketplace for SMS verification, paid via PIX and USDT.",
+        "Building Global SIM, a marketplace of numbers for SMS verification: 5K activations a day at peak.",
         "Designed its Effect-TS backend around one typed API contract shared with the React app.",
         "Added Rust workers over NATS, and OpenTelemetry traces from the browser to each SQL query.",
         "Made SIM allocation safe under concurrency with one SQL query and a partial unique index.",
