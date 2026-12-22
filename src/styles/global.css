@@ -1322,3 +1322,22 @@ ol {
   list-style: disc;
   color: var(--muted);
 }
+.quote {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.4rem 0;
+}
+.quote blockquote {
+  margin: 0;
+}
+.quote blockquote p {
+  margin: 0;
+  font-size: 1.15rem;
+  line-height: 1.45;
+  font-weight: 500;
+  color: var(--fg);
+}
+.quote figcaption {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
