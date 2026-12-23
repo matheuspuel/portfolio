@@ -526,6 +526,10 @@ ol {
 .stack-grid li {
   display: flex;
 }
+/* An odd last card takes the whole row instead of leaving a gap. */
+.stack-grid li:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
 .stack-item {
   display: flex;
   gap: 0.9rem;
@@ -1373,4 +1377,14 @@ ol {
 .quote figcaption {
   font-size: 0.88rem;
   color: var(--muted);
+}
+
+/* How I work with AI (homepage) */
+.ai-workflow {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin: 0 0 1rem;
+}
+.ai-workflow + .callout {
+  max-width: none;
+  margin-bottom: 0;
 }

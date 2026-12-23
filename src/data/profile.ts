@@ -61,7 +61,8 @@ export type StackIconName =
   | "react"
   | "vite"
   | "tailwind"
-  | "expo";
+  | "expo"
+  | "claude-code";
 
 export interface StackItem {
   name: string;
@@ -138,6 +139,10 @@ export const profile = {
         items: ["React", "React Native", "Expo", "Vite", "Tailwind CSS", "Next.js", "TanStack Query"],
       },
       {
+        name: "AI",
+        items: ["Claude Code", "MCP", "Effect AI", "OpenAI"],
+      },
+      {
         name: "Testing & ops",
         items: ["Vitest", "Playwright", "Testing Library", "OpenTelemetry", "Docker", "Cloudflare", "Alchemy"],
       },
@@ -146,7 +151,7 @@ export const profile = {
 
   about: [
     "I'm a full stack software engineer who has been shipping production TypeScript since 2020 — React Native apps used every day in warehouses, sales teams and public transport fleets, and large backends built with Effect, Postgres and Rust microservices.",
-    "I care about correctness and maintainability. I lean on functional programming, strong types and Domain-Driven Design to keep complex systems understandable, and I contribute to the Effect ecosystem. I like working close to domain experts and releasing small, frequent increments.",
+    "I care about correctness and maintainability. I lean on functional programming, strong types and Domain-Driven Design to keep complex systems understandable, and I contribute to the Effect ecosystem. I develop with Claude Code, and I review all the code myself. I like working close to domain experts and releasing small, frequent increments.",
     "Outside work I build my own products: Teams Generator, a React Native app written with Effect, has 50K+ downloads on Google Play and the App Store.",
   ],
 
@@ -447,7 +452,42 @@ export const profile = {
       icon: "expo",
       why: "Set of modules and tools that take the pain out of mobile releases.",
     },
+    {
+      name: "Claude Code",
+      url: "https://claude.com/product/claude-code",
+      icon: "claude-code",
+      why: "Plans and writes code with me, and I review all of it.",
+    },
   ] satisfies StackItem[] as StackItem[],
+
+  // How I develop with AI, in the order a task goes.
+  aiWorkflow: {
+    intro:
+      "I started with GitHub Copilot, and today I develop with Claude Code, both at work on Global SIM and on my own projects. The AI writes code with me, but the decisions and the final check are mine.",
+    steps: [
+      {
+        title: "Agree on a plan",
+        text: "Depending on the task, I ask for a plan before any code. I always read it, and we iterate on it until it's what I want.",
+      },
+      {
+        title: "Let it propose, then shape it",
+        text: "For some things, like data modeling, I let the AI come up with a solution first. I keep what I like and ask for changes where I have a better idea.",
+      },
+      {
+        title: "Review the code",
+        text: "I always review the code it writes before it gets merged.",
+      },
+      {
+        title: "Check the preview",
+        text: "I always open the generated preview and see the change working for myself.",
+      },
+    ],
+    example: {
+      title: "This site is an example",
+      text: "I build it with Claude Code. Each pull request is type-checked and deployed to its own preview, which I check before merging. The code and its history are public.",
+      link: { label: "See the commits", href: "https://github.com/matheuspuel/portfolio/commits/main" },
+    },
+  },
 
   // Everything else I have used in production, shown under "Also worked with".
   otherSkills: [

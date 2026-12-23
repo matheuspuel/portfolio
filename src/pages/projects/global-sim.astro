@@ -131,6 +131,10 @@ const engineering = [
     text: "The database has 56 versioned SQLx migrations. After each one, the Prisma schema is pulled from the database and regenerated, so the Rust and TypeScript sides never disagree about a column.",
   },
   {
+    title: "Developed with Claude Code",
+    text: "Today I develop Global SIM with Claude Code. Depending on the task I ask for a plan first, and I read it and iterate on it before any code. I always review the code and check the preview myself.",
+  },
+  {
     title: "Checked on every change",
     text: "Type-checking, oxlint and Prettier, Vitest unit tests, and integration tests for the repositories, payment gateways and API handlers. Each integration test gets a fresh PostgreSQL database built from the migrations and dropped afterwards, so tests run in parallel without sharing state. All user-facing text goes through typesafe-i18n, with about 700 entries each in English and Portuguese.",
   },
