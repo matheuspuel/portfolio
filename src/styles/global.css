@@ -1335,6 +1335,51 @@ ol {
   color: var(--muted);
 }
 
+/* Code samples: Shiki writes both palettes as variables on each token; the theme picks one. */
+.code-sample {
+  min-width: 0;
+}
+.code-sample pre {
+  margin: 0;
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  line-height: 1.6;
+}
+.code-sample code {
+  font-family: inherit;
+}
+.code-sample pre,
+.code-sample span {
+  color: var(--shiki-light);
+}
+.code-sample pre {
+  background: var(--bg-elev);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .code-sample :is(pre, span) {
+    color: var(--shiki-dark);
+  }
+}
+:root[data-theme="dark"] .code-sample :is(pre, span) {
+  color: var(--shiki-dark);
+}
+
+/* Explanations beside their code samples */
+.code-rows {
+  display: grid;
+  gap: 2.5rem;
+}
+.code-rows .two-col {
+  align-items: start;
+}
+.code-rows .prose h3 {
+  margin-top: 0;
+}
+
 /* Callout inside a case study section */
 .callout {
   display: grid;

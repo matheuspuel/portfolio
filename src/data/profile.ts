@@ -393,7 +393,7 @@ export const profile = {
       logo: { src: "/favicon.svg", width: 160, height: 160, fill: true },
       tagline: "This site",
       description:
-        "The site you're reading, built with Claude Code and reviewed by me in a preview for every pull request. Static Astro pages, a résumé generated on each build, and infrastructure written in TypeScript.",
+        "The site you're reading, with its infrastructure as code: Alchemy deploys it to Cloudflare from TypeScript, and each pull request gets its own copy of the site. Built with Claude Code, with a résumé generated on each build.",
       stack: ["Astro", "TypeScript", "Effect", "Alchemy", "Cloudflare", "Claude Code"],
       links: [{ label: "Source code", href: "https://github.com/matheuspuel/portfolio" }],
       page: "/projects/portfolio/",

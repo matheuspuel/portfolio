@@ -1,0 +1,13 @@
+---
+/** A TypeScript snippet, highlighted at build time in both palettes; global.css picks one with the theme. */
+import { Code } from "astro:components";
+
+interface Props {
+  code: string;
+}
+const { code } = Astro.props;
+---
+
+<div class="code-sample">
+  <Code code={code.trim()} lang="ts" themes={{ light: "github-light", dark: "github-dark" }} defaultColor={false} />
+</div>

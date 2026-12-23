@@ -1,4 +1,5 @@
 ---
+import CodeSample from "../../components/CodeSample.astro";
 import Footer from "../../components/Footer.astro";
 import Header from "../../components/Header.astro";
 import Icon from "../../components/Icon.astro";
@@ -14,7 +15,7 @@ const project = profile.projects.find((p) => p.name === "matheus.puel.dev")!;
 const repo = "https://github.com/matheuspuel/portfolio";
 const commit = (hash: string) => `${repo}/commit/${hash}`;
 
-const facts = ["December 2026 – present", "Built with Claude Code", "Public source code"];
+const facts = ["December 2026 – present", "Infrastructure as code", "Built with Claude Code", "Public source code"];
 
 // Measured on main at the end of December 22, 2026 (UTC−3), five days after the first commit.
 const stats = [
@@ -22,6 +23,76 @@ const stats = [
   { value: "27", label: "pull requests merged, each with its own preview" },
   { value: "124", label: "commits co-authored by Claude" },
   { value: "80 s", label: "median time to check, build and deploy a change" },
+];
+
+// Shortened from alchemy.run.ts and stacks/github.ts: keep them in step when those change.
+const websiteCode = `
+export const Website = Cloudflare.Website.Astro(
+  "Website",
+  Effect.gen(function* () {
+    const { stage } = yield* Stack;
+    const isProd = stage === "prod";
+    return {
+      // "portfolio", or "portfolio-pr-42"
+      name: workerName(stage),
+      // ...
+      ...(isProd
+        ? {
+            domain: {
+              name: "matheus.puel.dev",
+              redirects: ["puel.dev"],
+            },
+          }
+        : {}),
+    };
+  }),
+);
+`;
+
+const tokenCode = `
+const ciToken =
+  yield* Cloudflare.ApiToken.AccountApiToken(
+    "CIToken",
+    {
+      name: "portfolio-github-actions",
+      accountId,
+      policies: [
+        // ...
+      ],
+    },
+  );
+
+yield* GitHub.Secret("cf-api-token", {
+  owner,
+  repository,
+  name: "CLOUDFLARE_API_TOKEN",
+  value: ciToken.value,
+});
+`;
+
+const declared = [
+  "Worker and its static files",
+  "Custom domain",
+  "Redirect from puel.dev",
+  "Preview per pull request",
+  "Comment with the preview link",
+  "Deploy token",
+  "GitHub Actions secrets and variable",
+];
+
+const infrastructure = [
+  {
+    title: "A copy of the site per pull request",
+    text: "Each pull request is a stage of the same stack, with its own Worker and URL on Cloudflare. Closing it destroys everything the stage created, and the cleanup job refuses to run on production.",
+  },
+  {
+    title: "Shared state, also on Cloudflare",
+    text: "Alchemy records what it has deployed in a state store in my Cloudflare account. My computer and GitHub Actions read the same state, so both know what's already there and what has to change.",
+  },
+  {
+    title: "Runs without a Cloudflare account",
+    text: "One command runs the full stack locally with its state on disk, so trying a change needs no account and touches nothing in the cloud. The switch is refused in CI, where every deploy has to use the shared state.",
+  },
 ];
 
 const lifecycle = [
@@ -125,24 +196,12 @@ const engineering = [
     text: "The homepage, the résumé and the structured data for search engines all read the same typed file. The résumé is a page of the site with a print layout, and each build prints it to PDF, so the download is never older than the site.",
   },
   {
-    title: "Infrastructure in the same language",
-    text: "The whole deployment is a TypeScript file of fewer than 100 lines, written with Alchemy and Effect: the site, its domain, the redirect from puel.dev and the comment with the preview link. The same code deploys production and every preview, and only the stage name changes.",
-  },
-  {
-    title: "Credentials as code, with narrow access",
-    text: "A separate stack creates the Cloudflare token that GitHub Actions uses and saves it as a repository secret. Its zone permissions, such as DNS, cover only puel.dev. Running the stack again rotates the token.",
-  },
-  {
     title: "Previews that stay out of search results",
     text: "Each preview is a separate Worker with a predictable address. Its pages ask search engines not to index them, and their canonical links point to production.",
   },
   {
     title: "Very little JavaScript",
     text: "The pages are static HTML with about 4 KB of inline script, for the theme, the mobile menu and the screenshot carousel, and no framework in the browser. Without scripts, the menu shows its links and the screenshots open as plain images.",
-  },
-  {
-    title: "Runs without a Cloudflare account",
-    text: "One command runs the full stack locally with its state on disk, so trying a change needs no account and touches nothing in the cloud. The switch is refused in CI, where every deploy has to use the shared state.",
   },
 ];
 
@@ -163,11 +222,12 @@ const stackGroups = [
 
 const title = `How this site is built — ${profile.name}`;
 const description =
-  "Case study of matheus.puel.dev: a static Astro site with a generated résumé and its infrastructure in TypeScript, built with Claude Code and reviewed in a preview for every pull request.";
+  "Case study of matheus.puel.dev: a static Astro site with its infrastructure as code, using Alchemy and Cloudflare, a preview for every pull request and a generated résumé, built with Claude Code.";
 
 const sections = numberSections({
   screenshots: "Screenshots",
   site: "The site",
+  infrastructure: "Infrastructure as code",
   lifecycle: "From a request to production",
   stories: "What changed in review",
   architecture: "Architecture",
@@ -201,8 +261,9 @@ const sections = numberSections({
           </div>
         </div>
         <p class="lead">
-          The site you're reading, its résumé and its cloud infrastructure, in one TypeScript repository. I built it with
-          Claude Code, and since the code is public, it's also the easiest place to see how I work with AI.
+          The site you're reading and the Cloudflare infrastructure it runs on, both written in TypeScript in one
+          repository, with Alchemy deploying them together. I built it with Claude Code, and since the code is public, it's
+          also the easiest place to see how I work with AI.
         </p>
         <ul class="facts" aria-label="Project facts">
           {facts.map((f) => <li>{f}</li>)}
@@ -251,6 +312,58 @@ const sections = numberSections({
             }
           </ul>
         </div>
+      </Section>
+
+      <Section {...sections.infrastructure}>
+        <p class="section-intro muted">
+          What the site needs on Cloudflare is declared with Alchemy, in the same language and repository as the site itself.
+          A change to the infrastructure is a change to the code, type-checked and reviewed like any other.
+        </p>
+        <div class="code-rows">
+          <div class="two-col">
+            <div class="prose">
+              <h3>One definition for production and previews</h3>
+              <p>
+                This is the site's Worker on Cloudflare. The stage decides the rest: production gets the custom domain and the
+                redirect from puel.dev, and a pull request gets a Worker of its own.
+              </p>
+              <p>
+                The full stack, with the comment that posts the preview link, is{" "}
+                <a href={`${repo}/blob/main/alchemy.run.ts`} target="_blank" rel="noopener">one file of fewer than 100 lines</a>.
+              </p>
+            </div>
+            <CodeSample code={websiteCode} />
+          </div>
+          <div class="two-col">
+            <div class="prose">
+              <h3>From Cloudflare to GitHub, without copying a token</h3>
+              <p>
+                <a href={`${repo}/blob/main/stacks/github.ts`} target="_blank" rel="noopener">A second stack</a> creates the
+                Cloudflare token that GitHub Actions deploys with and saves it as a repository secret. Two providers, one
+                program: the output of one resource is the input of the next.
+              </p>
+              <p>
+                The token can only do what a deploy needs, and its permissions over domains, such as DNS, cover only puel.dev.
+                Running the stack again rotates it.
+              </p>
+            </div>
+            <CodeSample code={tokenCode} />
+          </div>
+        </div>
+        <ul class="feature-grid">
+          {
+            infrastructure.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+        <h3 class="integrations-label">Declared in code</h3>
+        <ul class="tags">
+          {declared.map((d) => <li>{d}</li>)}
+        </ul>
       </Section>
 
       <Section {...sections.lifecycle}>
