@@ -211,17 +211,6 @@ const stories = [
   },
 ];
 
-const mcpTools = [
-  "List countries",
-  "List services, with prices or free SIM count",
-  "Count available numbers by area code",
-  "Purchase an activation",
-  "List and get activations",
-  "Start and check a recharge",
-  "Create a refund request",
-  "Read and update system parameters (admins)",
-];
-
 const stackGroups = [
   { name: "Front end", items: ["React 19", "Vite", "React Router", "TanStack Query", "TanStack Table", "Radix UI", "Tailwind CSS", "typesafe-i18n"] },
   { name: "Backend", items: ["TypeScript", "Effect", "Node.js", "Prisma", "PostgreSQL", "NATS"] },
@@ -409,9 +398,6 @@ const sections = numberSections({
               metadata is guarded against requests to private or local addresses. With MCP Apps, buying a number and paying
               with PIX open as interactive forms inside the chat, built from the same React components as the dashboard.
             </p>
-            <ul class="tags small">
-              {mcpTools.map((t) => <li>{t}</li>)}
-            </ul>
           </div>
           <div class="feature">
             <p class="card-tagline">Under development</p>
