@@ -465,7 +465,7 @@ export const profile = {
       name: "Claude Code",
       url: "https://claude.com/product/claude-code",
       icon: "claude-code",
-      why: "Handles complex tasks, many in parallel in the cloud, and does a lot even on the basic subscription.",
+      why: "Handles complex tasks, many in parallel in the cloud.",
     },
   ] satisfies StackItem[] as StackItem[],
 
@@ -505,7 +505,7 @@ export const profile = {
       name: "Backend & data",
       items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod", "Functional Programming", "Domain-Driven Design", "End-to-End Type Safety"],
     },
-    { name: "Frontend & mobile", items: ["Tailwind CSS", "Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux", "Local-first", "Offline-first"] },
+    { name: "Frontend & mobile", items: ["Tailwind CSS", "Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux", "Offline-first", "Local-first"] },
     {
       name: "Testing & ops",
       items: [
@@ -517,7 +517,7 @@ export const profile = {
         "Property-Based Testing",
         "End-to-End Testing",
         "OpenTelemetry",
-        "Distributed Tracing",
+        "Observability",
         "Docker",
         "GitHub Actions",
         "CI/CD",
