@@ -465,14 +465,14 @@ export const profile = {
       name: "Claude Code",
       url: "https://claude.com/product/claude-code",
       icon: "claude-code",
-      why: "Takes a task from plan to pull request in the cloud, so I can work on many in parallel.",
+      why: "Handles complex tasks, many in parallel in the cloud, and does a lot even on the basic subscription.",
     },
   ] satisfies StackItem[] as StackItem[],
 
   // How I develop with AI, in the order a task goes.
   aiWorkflow: {
     intro:
-      "I started with GitHub Copilot, and today I develop with Claude Code, both at work on Global SIM and on my own projects. The AI writes code with me, but the decisions and the final check are mine.",
+      "I started with GitHub Copilot, but it didn't work well for me on complex tasks. Today I develop with Claude Code, both at work on Global SIM and on my own projects. The AI writes code with me, but the decisions and the final check are mine.",
     steps: [
       {
         title: "Many tasks in parallel",
