@@ -1359,6 +1359,21 @@ ol {
   list-style: disc;
   color: var(--muted);
 }
+/* How I work with AI (homepage) */
+.ai-workflow {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  margin: 0 0 1rem;
+}
+.ai-workflow + .callout {
+  max-width: none;
+  margin-bottom: 0;
+}
+.callout ul.card-links {
+  display: flex;
+  gap: 0.4rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
 .quote {
   display: grid;
   gap: 0.35rem;
@@ -1377,20 +1392,4 @@ ol {
 .quote figcaption {
   font-size: 0.88rem;
   color: var(--muted);
-}
-
-/* How I work with AI (homepage) */
-.ai-workflow {
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
-  margin: 0 0 1rem;
-}
-.ai-workflow + .callout {
-  max-width: none;
-  margin-bottom: 0;
-}
-.callout ul.card-links {
-  display: flex;
-  gap: 0.4rem 1.25rem;
-  padding: 0;
-  list-style: none;
 }
