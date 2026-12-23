@@ -378,7 +378,7 @@ export const profile = {
     },
     {
       name: "TypeScript libraries",
-      logo: { src: "/projects/libraries.svg", width: 160, height: 160 },
+      logo: { src: "/projects/libraries.svg", width: 780, height: 250 },
       tagline: "Open source · npm",
       description:
         "Three small libraries for application state, built on Effect: state-machine composes typed state and forms, optic updates nested data, and query-state tracks async requests. They run in Teams Generator and Global SIM.",
