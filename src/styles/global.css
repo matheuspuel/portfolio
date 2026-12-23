@@ -788,6 +788,8 @@ ol {
   padding: 0;
   width: 3rem;
   overflow: hidden;
+  /* No white behind the image: it would show through a logo's rounded corners. */
+  background: transparent;
 }
 .card-logo-fill img {
   width: 100%;
@@ -1076,6 +1078,15 @@ ol {
 }
 .project-logo img {
   height: 3rem;
+}
+.project-logo.card-logo-fill {
+  width: 4.25rem;
+  padding: 0;
+  /* As round as the site's own logo, so its corners meet the border. */
+  border-radius: 1rem;
+}
+.project-logo.card-logo-fill img {
+  height: 100%;
 }
 .project-hero h1 {
   font-size: clamp(2.25rem, 6vw, 3.75rem);
