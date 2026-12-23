@@ -1368,6 +1368,12 @@ ol {
   color: var(--shiki-dark);
 }
 
+/* Note under a list of tags */
+.tags-note {
+  max-width: 46rem;
+  margin: 1.25rem 0 0;
+}
+
 /* Explanations beside their code samples */
 .code-rows {
   display: grid;

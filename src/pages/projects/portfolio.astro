@@ -77,8 +77,8 @@ const declared = [
   "Redirect from puel.dev",
   "Preview per pull request",
   "Comment with the preview link",
-  "Deploy token",
-  "GitHub Actions secrets and variable",
+  "Permissions of the deploy token",
+  "GitHub Actions setup",
 ];
 
 const infrastructure = [
@@ -361,10 +361,14 @@ const sections = numberSections({
             ))
           }
         </ul>
-        <h3 class="integrations-label">Declared in code</h3>
+        <h3 class="integrations-label">Managed with Alchemy</h3>
         <ul class="tags">
           {declared.map((d) => <li>{d}</li>)}
         </ul>
+        <p class="tags-note muted">
+          No secret is written in the code. It only says which token to create and what it may do: Cloudflare generates the
+          value during the deploy, and Alchemy passes it on to GitHub's encrypted secrets.
+        </p>
       </Section>
 
       <Section {...sections.lifecycle}>
