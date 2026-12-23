@@ -22,7 +22,8 @@ const stats = [
   { value: "1 hour", label: "from the first commit to production, on its own domain" },
   { value: "27", label: "pull requests merged, each with its own preview" },
   { value: "124", label: "commits co-authored by Claude" },
-  { value: "80 s", label: "median time to check, build and deploy a change" },
+  // Successful pull request deploys (125), from the push that triggers the run to the end of its deploy job, queue included.
+  { value: "72 s", label: "median time from a change to a deployed preview: run checks, build and deploy" },
 ];
 
 // Shortened from alchemy.run.ts and stacks/github.ts: keep them in step when those change.
