@@ -167,6 +167,16 @@ const stories = [
     lesson: "A migration changes behaviour you didn't know you depended on, so plan observability for the rollout.",
   },
   {
+    kicker: "Feb 2024 – Apr 2026 · Adoption",
+    title: "Bringing in Effect without a rewrite",
+    problem:
+      "When I joined, the dashboard ran on plain promises, with Zod checking the data in about 25 files. It was already in use and new requests came in almost every day, so Effect had to come in without stopping that work.",
+    action:
+      "I brought Effect in from the edges, starting in my first days on the project. First, Effect's Schema started checking the messages exchanged with the Rust worker over NATS, and replaced Zod in the first API route. Then came the code around them: a NATS client whose errors are typed, the API handlers, a few at a time, and the payment gateways as services with test versions. Old and new code ran side by side for two years. In November 2025 I moved the endpoint definitions to Effect's HttpApi, and that paid off when we left Next.js five months later: 78 of the 83 definition files were already in that form, so they moved to the new server largely as they were. The last three files using Zod went away in the same change.",
+    lesson:
+      "Start a gradual migration where data enters the system. Each piece is useful on its own, and it makes the next migration cheaper.",
+  },
+  {
     kicker: "May 2026 · Open source",
     title: "A bug in Effect behind a pair of quotes",
     problem:

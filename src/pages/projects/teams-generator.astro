@@ -1,4 +1,5 @@
 ---
+import CodeSample from "../../components/CodeSample.astro";
 import Footer from "../../components/Footer.astro";
 import Header from "../../components/Header.astro";
 import Icon from "../../components/Icon.astro";
@@ -119,6 +120,74 @@ const engineering = [
   },
 ];
 
+/**
+ * src/slices/core/hydration.ts at 69244a2 and 9dd0792, shortened, with the app's own aliases
+ * ($, $f and Eff) written out as pipe, flow and Effect.
+ */
+const beforeEffect = `
+// May 2023, fp-ts
+export const saveState = pipe(
+  RT.fromReaderIO(execute(getRootState)),
+  RT.chainFirstReaderIOKW(
+    flow(get(root.groups.$), GroupsRepository.set),
+  ),
+  // …the parameters and the sort order, the same way
+)
+`;
+
+const afterEffect = `
+// June 2023, Effect
+export const saveState = pipe(
+  execute(getRootState),
+  Effect.tap(
+    flow(get(root.groups.$), GroupsRepository.set),
+  ),
+  // …the parameters and the sort order, the same way
+  Effect.catchAll(() => Effect.unit()),
+)
+`;
+
+const repo = "https://github.com/matheuspuel/teams-generator";
+
+const migration = [
+  {
+    date: "May 2023",
+    title: "Data types first",
+    text: "Most files imported fp-ts through one module of my own, so I pointed that module at Effect's versions of Option, Either, arrays and ordering, and fixed the code that used them. This happened on a branch, while three small releases went out from the main one.",
+    hash: "9de930a",
+  },
+  {
+    date: "Jun 2023",
+    title: "Then every operation",
+    text: "One commit across 43 source files replaced the six types with Effect, and the object of dependencies I passed around by hand became typed services. Version 1.0.6 shipped with it ten days later.",
+    hash: "9dd0792",
+  },
+  {
+    date: "Sep 2023",
+    title: "The state",
+    text: "State changes, written with fp-ts's State type until then, became effects like everything else.",
+    hash: "356bb7b",
+  },
+  {
+    date: "Dec 2023",
+    title: "No more fp-ts",
+    text: "The last imports were replaced and the package was removed.",
+    hash: "95dbd31",
+  },
+  {
+    date: "Mar 2024",
+    title: "No more module in the middle",
+    text: "The module that made the swap possible had done its job, so the whole app now imports Effect directly.",
+    hash: "d996fb5",
+  },
+  {
+    date: "Jul 2026",
+    title: "Simpler components",
+    text: "Buttons, inputs and other basic components stopped depending on Effect and take plain callbacks. Most effects now run from the screens.",
+    hash: "cddc034",
+  },
+];
+
 const history = [
   { date: "Sep 2022", text: "First commit: a simple team randomizer." },
   { date: "Nov 2022", text: "Balancing by position and rating, and the first release on Google Play." },
@@ -146,6 +215,7 @@ const sections = numberSections({
   algorithm: "How the teams are balanced",
   architecture: "Architecture",
   engineering: "Engineering highlights",
+  migration: "Moving from fp-ts to Effect",
   history: "Four years of releases",
   stack: "Stack",
 });
@@ -189,7 +259,7 @@ const sections = numberSections({
               </a>
             ))
           }
-          <a class="btn" href="https://github.com/matheuspuel/teams-generator" target="_blank" rel="noopener">
+          <a class="btn" href={repo} target="_blank" rel="noopener">
             <Icon name="github" size={18} />
             Source code
           </a>
@@ -285,6 +355,60 @@ const sections = numberSections({
             ))
           }
         </ul>
+      </Section>
+
+      <Section {...sections.migration}>
+        <p class="section-intro muted">
+          The app started on fp-ts. I moved it to Effect in steps, most of them in 2023, and kept releasing along the way.
+        </p>
+        <div class="code-rows">
+          <div class="two-col">
+            <div class="prose">
+              <h3>The error the old types didn't show</h3>
+              <p>
+                With fp-ts, each kind of operation has its own type, depending on whether it's asynchronous, can fail or
+                needs dependencies. The app used six of them (<code>IO</code>, <code>ReaderIO</code>, <code>Task</code>,{" "}
+                <code>ReaderTask</code>, <code>TaskEither</code> and <code>ReaderTaskEither</code>) and kept converting
+                between them.
+              </p>
+              <p>
+                Underneath they are all plain functions, so TypeScript also accepted one that can fail where one that
+                can't was expected. Saving the app's data did exactly that: if a write failed, the error was dropped, and
+                no type said so.
+              </p>
+              <p>
+                Effect has one type, and the possible error is part of it. The code that saves in the background only
+                accepts effects that can't fail, so ignoring a failed save became a decision written in the code.
+              </p>
+            </div>
+            <div class="code-rows">
+              <CodeSample code={beforeEffect} />
+              <CodeSample code={afterEffect} />
+            </div>
+          </div>
+        </div>
+        <ol class="steps">
+          {
+            migration.map((m) => (
+              <li class="step">
+                <span class="step-num history-date">{m.date}</span>
+                <div>
+                  <h3>{m.title}</h3>
+                  <p>
+                    {m.text}{" "}
+                    <a href={`${repo}/commit/${m.hash}`} target="_blank" rel="noopener" aria-label={`Commit: ${m.title}`}>
+                      See the commit
+                    </a>
+                  </p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="tags-note muted">
+          What I learned: migrate in steps that can each be released, and start with the types that hold data, since
+          everything else depends on them.
+        </p>
       </Section>
 
       <Section {...sections.history}>

@@ -1399,6 +1399,9 @@ ol {
 .code-rows .prose h3 {
   margin-top: 0;
 }
+.code-rows + .steps {
+  margin-top: 3rem;
+}
 
 /* Callout inside a case study section */
 .callout {
