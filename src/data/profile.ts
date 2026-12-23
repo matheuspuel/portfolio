@@ -487,12 +487,8 @@ export const profile = {
         text: "For some things, like data modeling, I let the AI come up with a solution first. I keep what I like and ask for changes where I have a better idea.",
       },
       {
-        title: "Review the code",
-        text: "I always review the code it writes before it gets merged.",
-      },
-      {
-        title: "Check the preview",
-        text: "I always open the generated preview and see the change working for myself.",
+        title: "Review the code and the preview",
+        text: "Before anything gets merged, I always review the code it writes, and open the generated preview to see the change working for myself.",
       },
     ],
     example: {
