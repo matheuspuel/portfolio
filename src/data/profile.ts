@@ -482,6 +482,10 @@ export const profile = {
       "I started with GitHub Copilot, and today I develop with Claude Code, both at work on Global SIM and on my own projects. The AI writes code with me, but the decisions and the final check are mine.",
     steps: [
       {
+        title: "Many tasks in parallel",
+        text: "Claude Code runs in the cloud, so I work on many tasks or features at the same time, each in its own session and on its own branch.",
+      },
+      {
         title: "Agree on a plan",
         text: "Depending on the task, I ask for a plan before any code. I always read it, and we iterate on it until it's what I want.",
       },

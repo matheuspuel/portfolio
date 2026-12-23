@@ -1409,6 +1409,10 @@ ol {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
   margin: 0 0 1rem;
 }
+/* With an odd number of cards, the first takes a whole row, so none is left alone at the end. */
+.ai-workflow li:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
+}
 .ai-workflow + .callout {
   max-width: none;
   margin-bottom: 0;
