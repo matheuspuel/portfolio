@@ -131,6 +131,10 @@ const engineering = [
     text: "The database has 56 versioned SQLx migrations. After each one, the Prisma schema is pulled from the database and regenerated, so the Rust and TypeScript sides never disagree about a column.",
   },
   {
+    title: "Developed with Claude Code",
+    text: "Today I develop Global SIM with Claude Code. Depending on the complexity of the task I ask for a plan first, and I read it and iterate on it before any code. I always review the code and check the preview myself.",
+  },
+  {
     title: "Checked on every change",
     text: "Type-checking, oxlint and Prettier, Vitest unit tests, and integration tests for the repositories, payment gateways and API handlers. Each integration test gets a fresh PostgreSQL database built from the migrations and dropped afterwards, so tests run in parallel without sharing state. All user-facing text goes through typesafe-i18n, with about 700 entries each in English and Portuguese.",
   },
@@ -241,7 +245,7 @@ const sections = numberSections({
   <main id="main">
     <article>
       <header class="container project-hero">
-        <a href="/#projects" class="back-link">
+        <a href="/projects/" class="back-link">
           <span class="back-arrow"><Icon name="arrow" size={16} /></span>
           All projects
         </a>
@@ -434,7 +438,7 @@ const sections = numberSections({
           <h3>Most requests working within a day</h3>
           <p>
             Requests came straight from the product owner in the team chat, often several a day, and most were running in the
-            test environment the same day or the next.
+            test environment the same day or the next. I already worked at this speed before I started developing with AI.
           </p>
           <figure class="quote">
             <blockquote>
@@ -520,7 +524,7 @@ const sections = numberSections({
             <Icon name="mail" size={18} />
             Get in touch
           </a>
-          <a class="btn" href="/#projects">See other projects</a>
+          <a class="btn" href="/projects/">See other projects</a>
         </div>
       </section>
     </article>
