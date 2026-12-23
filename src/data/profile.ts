@@ -60,7 +60,6 @@ export type StackIconName =
   | "bun"
   | "react"
   | "vite"
-  | "tailwind"
   | "expo"
   | "claude-code";
 
@@ -451,12 +450,6 @@ export const profile = {
       why: "Instant dev server and hot reload, with lean production builds.",
     },
     {
-      name: "Tailwind CSS",
-      url: "https://tailwindcss.com",
-      icon: "tailwind",
-      why: "Consistent design tokens and styling right in the markup.",
-    },
-    {
       name: "React Native",
       url: "https://reactnative.dev",
       icon: "react",
@@ -516,7 +509,7 @@ export const profile = {
       name: "Backend & data",
       items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod"],
     },
-    { name: "Frontend & mobile", items: ["Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux"] },
+    { name: "Frontend & mobile", items: ["Tailwind CSS", "Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux"] },
     { name: "Testing & ops", items: ["Vitest", "Jest", "Testing Library", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
     {
       name: "Practices",
