@@ -503,13 +503,28 @@ export const profile = {
   otherSkills: [
     {
       name: "Backend & data",
-      items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod"],
+      items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod", "Functional Programming", "Domain-Driven Design", "End-to-End Type Safety"],
     },
     { name: "Frontend & mobile", items: ["Tailwind CSS", "Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux", "Local-first", "Offline-first"] },
-    { name: "Testing & ops", items: ["Vitest", "Jest", "Testing Library", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
     {
-      name: "Practices",
-      items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Agile"],
+      name: "Testing & ops",
+      items: [
+        "Vitest",
+        "Jest",
+        "Testing Library",
+        "Playwright",
+        "Test-Driven Development",
+        "Property-Based Testing",
+        "End-to-End Testing",
+        "OpenTelemetry",
+        "Distributed Tracing",
+        "Docker",
+        "GitHub Actions",
+        "CI/CD",
+        "Infrastructure as Code",
+        "AI-Assisted Development",
+        "Agile",
+      ],
     },
   ] satisfies SkillGroup[] as SkillGroup[],
 
