@@ -487,7 +487,7 @@ export const profile = {
       },
       {
         title: "Agree on a plan",
-        text: "Depending on the task, I ask for a plan before any code. I always read it, and we iterate on it until it's what I want.",
+        text: "Depending on the complexity of the task, I ask for a plan before any code. I always read it, and we iterate on it until it's what I want.",
       },
       {
         title: "Let it propose, then shape it",
