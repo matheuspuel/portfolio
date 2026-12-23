@@ -1,0 +1,388 @@
+---
+import Footer from "../../components/Footer.astro";
+import Header from "../../components/Header.astro";
+import Icon from "../../components/Icon.astro";
+import Screenshots from "../../components/Screenshots.astro";
+import Section from "../../components/Section.astro";
+import TableOfContents from "../../components/TableOfContents.astro";
+import Base from "../../layouts/Base.astro";
+import { projectOgImage } from "../../data/og";
+import { profile } from "../../data/profile";
+import { numberSections } from "../../data/sections";
+
+const project = profile.projects.find((p) => p.name === "matheus.puel.dev")!;
+const repo = "https://github.com/matheuspuel/portfolio";
+const commit = (hash: string) => `${repo}/commit/${hash}`;
+
+const facts = ["December 2026 – present", "Built with Claude Code", "Public source code"];
+
+// Measured on main at the end of December 22, 2026 (UTC−3), five days after the first commit.
+const stats = [
+  { value: "1 hour", label: "from the first commit to production, on its own domain" },
+  { value: "27", label: "pull requests merged, each with its own preview" },
+  { value: "124 of 125", label: "commits co-authored by Claude, merges aside" },
+  { value: "80 s", label: "median time to check, build and deploy a change" },
+];
+
+const lifecycle = [
+  {
+    title: "I describe the change",
+    text: "Each task is its own Claude Code session on its own branch, so several can run at once. Three of the case studies on this site opened as pull requests in the same minute.",
+  },
+  {
+    title: "We agree on a plan, when it needs one",
+    text: "Depending on the task, I ask for a plan before any code, read it and iterate on it. Rewording a sentence doesn't need one.",
+  },
+  {
+    title: "Claude writes it, GitHub Actions deploys it",
+    text: "Each push to a pull request is type-checked, built and deployed to a preview with its own URL, which a comment on the pull request links to. If the types, the build, the résumé or a share image fails, there's no deploy.",
+  },
+  {
+    title: "I review the code and the preview",
+    text: "I read the code and open the preview. What I'd do differently goes back to Claude as another request, and the same preview updates with the next push.",
+  },
+  {
+    title: "I merge",
+    text: "Merging to main deploys production, and closing the pull request destroys its preview.",
+  },
+];
+
+const stories = [
+  {
+    kicker: "Link previews",
+    title: "Share images that only worked in theory",
+    problem:
+      "Each case study got its own image for link previews, but the previews' pages pointed to the image in production, where it doesn't exist before the merge. The homepage had another problem: WhatsApp crops link images to a square, which cut the name off its wide banner.",
+    action:
+      "Pages now point to the images of the site being built, so a preview can be shared and checked like the real thing. All the images are square: the project's logo for a case study, a card with my name for the homepage.",
+    commits: [
+      { label: "Previews show their images", hash: "abf80f9" },
+      { label: "Square homepage image", hash: "33217a6" },
+    ],
+  },
+  {
+    kicker: "Navigation",
+    title: "A back link that took the scenic route",
+    problem:
+      "Smooth scrolling was on for the whole site, so “All projects” on a case study opened the homepage at the top and then scrolled about 4,600 pixels down for a second and a half.",
+    action:
+      "The first idea, a CSS-only rule based on focus, made every link jump, because Chromium clears the focus before it scrolls. A small inline script now turns smooth scrolling off only while a page opens at a section.",
+    commits: [{ label: "Jump straight to a section", hash: "898fa9d" }],
+  },
+  {
+    kicker: "Résumé",
+    title: "A résumé that grew to three pages",
+    problem:
+      "The résumé is generated from the same data as the site, so it grew with every project I added. It reached three pages, mostly repeating the Experience section.",
+    action:
+      "It went back to one page. The résumé has shorter lines of its own, leaves out what the Experience section already says, and links to the case studies for the details.",
+    commits: [{ label: "Cut the résumé to one page", hash: "c537997" }],
+  },
+  {
+    kicker: "Content",
+    title: "A chat with the wrong people",
+    problem:
+      "The first text about Toth Rep, a field sales app I built, said that sales reps use it to chat with their customers. They chat with headquarters. The page built and looked fine, and no automated check could tell it was wrong.",
+    action: "I corrected it in the description and in the screenshot captions. Knowing whether a text is true is part of the review.",
+    commits: [{ label: "Fix the Toth Rep chat", hash: "1f9ce53" }],
+  },
+];
+
+const architecture = [
+  {
+    layer: "Content",
+    nodes: [
+      { name: "profile.ts", detail: "One typed file with everything on the homepage and the résumé" },
+      { name: "Case studies", detail: "One Astro page per project, sharing the sections, screenshots and table of contents" },
+    ],
+  },
+  {
+    layer: "Build",
+    nodes: [
+      { name: "Astro", detail: "Renders every page to static HTML" },
+      { name: "Headless Chromium", detail: "Prints the résumé to PDF and takes the share images, through two Astro build hooks" },
+    ],
+  },
+  {
+    layer: "Infrastructure",
+    nodes: [
+      { name: "Alchemy", detail: "The Worker, domain, redirect and preview comment, declared in TypeScript with Effect" },
+      { name: "Cloudflare Workers", detail: "Serves the static files, one Worker for production and one per open pull request" },
+    ],
+  },
+  {
+    layer: "Delivery",
+    nodes: [
+      { name: "GitHub Actions", detail: "Type-check, build and deploy on every pull request and on main, then clean up closed previews" },
+      { name: "Admin stack", detail: "Creates the credentials GitHub Actions deploys with; run by hand from my computer" },
+    ],
+  },
+];
+
+const engineering = [
+  {
+    title: "One source for the site and the résumé",
+    text: "The homepage, the résumé and the structured data for search engines all read the same typed file. The résumé is a page of the site with a print layout, and each build prints it to PDF, so the download is never older than the site.",
+  },
+  {
+    title: "Infrastructure in the same language",
+    text: "The whole deployment is a TypeScript file of fewer than 100 lines, written with Alchemy and Effect: the site, its domain, the redirect from puel.dev and the comment with the preview link. The same code deploys production and every preview, and only the stage name changes.",
+  },
+  {
+    title: "Credentials as code, with narrow access",
+    text: "A separate stack creates the Cloudflare token that GitHub Actions uses and saves it as a repository secret. Its zone permissions, such as DNS, cover only puel.dev. Running the stack again rotates the token.",
+  },
+  {
+    title: "Previews that stay out of search results",
+    text: "Each preview is a separate Worker with a predictable address. Its pages ask search engines not to index them, and their canonical links point to production.",
+  },
+  {
+    title: "Very little JavaScript",
+    text: "The pages are static HTML with about 4 KB of inline script, for the theme, the mobile menu and the screenshot carousel, and no framework in the browser. Without scripts, the menu shows its links and the screenshots open as plain images.",
+  },
+  {
+    title: "Runs without a Cloudflare account",
+    text: "One command runs the full stack locally with its state on disk, so trying a change needs no account and touches nothing in the cloud. The switch is refused in CI, where every deploy has to use the shared state.",
+  },
+];
+
+const history = [
+  { date: "Dec 18", text: "First commit at 22:35. An hour later the site was in production, with previews, infrastructure as code and automatic deploys." },
+  { date: "Dec 19", text: "Real content, the tech stack section, a dark theme toggle, the generated résumé, the screenshot carousel and the mobile menu." },
+  { date: "Dec 20", text: "Four more projects, and the first version of all seven case studies." },
+  { date: "Dec 21", text: "A day of review: corrections to the case studies, share images, new project cards and the one-page résumé." },
+  { date: "Dec 22", text: "Stories and peak numbers for Global SIM, and a table of contents on every case study." },
+];
+
+const stackGroups = [
+  { name: "Site", items: ["Astro", "TypeScript", "CSS", "Inter"] },
+  { name: "Build", items: ["Bun", "Playwright", "Chromium"] },
+  { name: "Infrastructure", items: ["Alchemy", "Effect", "Cloudflare Workers", "GitHub Actions"] },
+  { name: "AI", items: ["Claude Code"] },
+];
+
+const title = `How this site is built — ${profile.name}`;
+const description =
+  "Case study of matheus.puel.dev: a static Astro site with a generated résumé and its infrastructure in TypeScript, built with Claude Code and reviewed in a preview for every pull request.";
+
+const sections = numberSections({
+  screenshots: "Screenshots",
+  site: "The site",
+  lifecycle: "From a request to production",
+  stories: "What changed in review",
+  architecture: "Architecture",
+  engineering: "Engineering highlights",
+  history: "The first five days",
+  stack: "Stack",
+});
+---
+
+<Base title={title} description={description} image={projectOgImage(project.name)} ogType="article">
+  <Header />
+  <main id="main">
+    <article>
+      <header class="container project-hero">
+        <a href="/#projects" class="back-link">
+          <span class="back-arrow"><Icon name="arrow" size={16} /></span>
+          All projects
+        </a>
+        <div class="card-head project-head">
+          {
+            "src" in project.logo && (
+              <div class="card-logo project-logo card-logo-fill" aria-hidden="true">
+                <img src={project.logo.src} width={project.logo.width} height={project.logo.height} alt="" />
+              </div>
+            )
+          }
+          <div>
+            <p class="card-tagline">{project.tagline} · Case study</p>
+            {/* The name has no spaces, so let it break after the first dot on phones. */}
+            <h1>matheus.<wbr />puel.dev</h1>
+          </div>
+        </div>
+        <p class="lead">
+          The site you're reading, its résumé and its cloud infrastructure, in one TypeScript repository. I built it with
+          Claude Code, and since the code is public, it's also the easiest place to see how I work with AI.
+        </p>
+        <ul class="facts" aria-label="Project facts">
+          {facts.map((f) => <li>{f}</li>)}
+        </ul>
+        <div class="cta">
+          <a class="btn btn-primary" href={repo} target="_blank" rel="noopener">
+            <Icon name="github" size={18} />
+            Source code
+          </a>
+          <a class="btn" href={`${repo}/pulls?q=is%3Apr+is%3Amerged`} target="_blank" rel="noopener">
+            Merged pull requests
+            <Icon name="external" size={16} />
+          </a>
+        </div>
+        <ul class="tags small project-stack" aria-label="Technologies">
+          {project.stack.map((s) => <li>{s}</li>)}
+        </ul>
+        <TableOfContents sections={Object.values(sections)} />
+      </header>
+
+      <Section {...sections.screenshots}>
+        {project.screenshots && <Screenshots name={project.name} shots={project.screenshots} layout="grid" />}
+      </Section>
+
+      <Section {...sections.site}>
+        <div class="prose">
+          <p>
+            The homepage gives the short version of my work, and a case study for each project gives the long one. A one-page
+            résumé comes out of the same content, ready to download.
+          </p>
+          <p>
+            It's a small site, but it's developed like a product: changes go through pull requests, where they get type-checked
+            and can be tried in a preview before they reach production.
+          </p>
+        </div>
+        <div class="peak">
+          <p class="card-tagline">In its first five days</p>
+          <ul class="stats" aria-label="The site's first five days">
+            {
+              stats.map((s) => (
+                <li>
+                  <strong>{s.value}</strong>
+                  <span>{s.label}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </Section>
+
+      <Section {...sections.lifecycle}>
+        <p class="section-intro muted">
+          Claude Code writes the code with me. What gets built, and whether it's good enough to merge, is my decision.
+        </p>
+        <ol class="steps">
+          {
+            lifecycle.map((s, i) => (
+              <li class="step">
+                <span class="step-num" aria-hidden="true">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section {...sections.stories}>
+        <p class="section-intro muted">
+          The first version is often not the one that stays. Four examples, with the commits that changed them.
+        </p>
+        <ul class="stories">
+          {
+            stories.map((s) => (
+              <li class="feature story">
+                <p class="card-tagline">{s.kicker}</p>
+                <h3>{s.title}</h3>
+                <p>
+                  <strong>The problem.</strong> {s.problem}
+                </p>
+                <p>
+                  <strong>What changed.</strong> {s.action}
+                </p>
+                <ul class="card-links" aria-label="Commits">
+                  {s.commits.map((c) => (
+                    <li>
+                      <a href={commit(c.hash)} target="_blank" rel="noopener">
+                        {c.label}
+                        <Icon name="external" size={14} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section {...sections.architecture}>
+        <p class="section-intro muted">
+          There's no server code and no database: a build turns typed content into files, and Cloudflare serves them.
+        </p>
+        <div class="arch" role="list" aria-label="Site layers">
+          {
+            architecture.map((row) => (
+              <div class="arch-row" role="listitem">
+                <h3 class="arch-layer">{row.layer}</h3>
+                <ul class="arch-nodes">
+                  {row.nodes.map((n) => (
+                    <li class="arch-node">
+                      <strong>{n.name}</strong>
+                      <span>{n.detail}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <Section {...sections.engineering}>
+        <ul class="feature-grid">
+          {
+            engineering.map((e) => (
+              <li class="feature">
+                <h3>{e.title}</h3>
+                <p>{e.text}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </Section>
+
+      <Section {...sections.history}>
+        <ol class="steps">
+          {
+            history.map((h) => (
+              <li class="step">
+                <span class="step-num history-date">{h.date}</span>
+                <div>
+                  <p>{h.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </Section>
+
+      <Section {...sections.stack}>
+        <div class="other-skills">
+          {
+            stackGroups.map((g) => (
+              <div>
+                <h4>{g.name}</h4>
+                <ul class="tags small">
+                  {g.items.map((i) => <li>{i}</li>)}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </Section>
+
+      <section class="section container project-end">
+        <p class="lead">Want to talk about how I work with AI, or about building something together?</p>
+        <div class="cta">
+          <a class="btn btn-primary" href={`mailto:${profile.email}`}>
+            <Icon name="mail" size={18} />
+            Get in touch
+          </a>
+          <a class="btn" href="/#projects">See other projects</a>
+        </div>
+      </section>
+    </article>
+  </main>
+  <Footer />
+</Base>

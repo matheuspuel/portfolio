@@ -21,11 +21,19 @@ const { intro, steps, example } = profile.aiWorkflow;
   <div class="callout">
     <h3>{example.title}</h3>
     <p>{example.text}</p>
-    <p>
-      <a href={example.link.href} target="_blank" rel="noopener">
-        {example.link.label}{" "}
-        <Icon name="external" size={14} />
-      </a>
-    </p>
+    <ul class="card-links">
+      <li>
+        <a href={example.page.href} class="card-page-link">
+          {example.page.label}
+          <Icon name="arrow" size={14} />
+        </a>
+      </li>
+      <li>
+        <a href={example.link.href} target="_blank" rel="noopener">
+          {example.link.label}
+          <Icon name="external" size={14} />
+        </a>
+      </li>
+    </ul>
   </div>
 </Section>

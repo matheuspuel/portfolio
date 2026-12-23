@@ -388,6 +388,22 @@ export const profile = {
         },
       ],
     },
+    {
+      name: "matheus.puel.dev",
+      logo: { src: "/favicon.svg", width: 160, height: 160, fill: true },
+      tagline: "This site",
+      description:
+        "The site you're reading, built with Claude Code and reviewed by me in a preview for every pull request. Static Astro pages, a résumé generated on each build, and infrastructure written in TypeScript.",
+      stack: ["Astro", "TypeScript", "Alchemy", "Effect", "Cloudflare", "Claude Code"],
+      links: [{ label: "Source code", href: "https://github.com/matheuspuel/portfolio" }],
+      page: "/projects/portfolio/",
+      screenshots: [
+        { src: "/projects/portfolio/home-light.webp", alt: "Homepage in light mode", width: 1600, height: 1000 },
+        { src: "/projects/portfolio/home-dark.webp", alt: "Homepage in dark mode", width: 1600, height: 1000 },
+        { src: "/projects/portfolio/case-study.webp", alt: "Architecture section of the Global SIM case study", width: 1600, height: 1000 },
+        { src: "/projects/portfolio/resume.webp", alt: "Résumé PDF generated on each build", width: 1600, height: 1000 },
+      ],
+    },
   ] satisfies Project[] as Project[],
 
   // What I reach for first on a new project, with the reason for each.
@@ -485,6 +501,7 @@ export const profile = {
     example: {
       title: "This site is an example",
       text: "I build it with Claude Code. Each pull request is type-checked and deployed to its own preview, which I check before merging. The code and its history are public.",
+      page: { label: "Read how this site is built", href: "/projects/portfolio/" },
       link: { label: "See the commits", href: "https://github.com/matheuspuel/portfolio/commits/main" },
     },
   },

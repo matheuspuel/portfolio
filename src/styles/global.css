@@ -1388,3 +1388,9 @@ ol {
   max-width: none;
   margin-bottom: 0;
 }
+.callout ul.card-links {
+  display: flex;
+  gap: 0.4rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
