@@ -465,7 +465,7 @@ export const profile = {
       name: "Claude Code",
       url: "https://claude.com/product/claude-code",
       icon: "claude-code",
-      why: "Plans and writes code with me, and I review all of it.",
+      why: "Takes a task from plan to pull request in the cloud, so I can work on many in parallel.",
     },
   ] satisfies StackItem[] as StackItem[],
 
