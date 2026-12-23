@@ -52,6 +52,8 @@ export interface Project {
   screenshots?: { src: string; alt: string; width: number; height: number }[];
   /** Index of the screenshot the project's card shows (default 0). */
   cover?: number;
+  /** Leave the card out of the homepage; /projects/ always lists every project. */
+  hideOnHomepage?: boolean;
 }
 
 export type StackIconName =
@@ -62,8 +64,8 @@ export type StackIconName =
   | "bun"
   | "react"
   | "vite"
-  | "tailwind"
-  | "expo";
+  | "expo"
+  | "claude-code";
 
 export interface StackItem {
   name: string;
@@ -153,12 +155,16 @@ export const profile = {
         name: "Testing & ops",
         items: ["Vitest", "Playwright", "Testing Library", "OpenTelemetry", "Docker", "Cloudflare", "Alchemy"],
       },
+      {
+        name: "AI",
+        items: ["Claude Code", "MCP", "Effect AI", "OpenAI"],
+      },
     ],
   } satisfies ResumeOverrides as ResumeOverrides,
 
   about: [
     "I'm a full stack software engineer who has been shipping production TypeScript since 2020 — React Native apps used every day in warehouses, sales teams and public transport fleets, and large backends built with Effect, Postgres and Rust microservices.",
-    "I care about correctness and maintainability. I lean on functional programming, strong types and Domain-Driven Design to keep complex systems understandable, and I contribute to the Effect ecosystem. I like working close to domain experts and releasing small, frequent increments.",
+    "I care about correctness and maintainability. I lean on functional programming, strong types and Domain-Driven Design to keep complex systems understandable, and I contribute to the Effect ecosystem. I develop with Claude Code, and I review all the code myself. I like working close to domain experts and releasing small, frequent increments.",
     "Outside work I build my own products: Teams Generator, a React Native app written with Effect, has 50K+ downloads on Google Play and the App Store.",
   ],
 
@@ -177,7 +183,7 @@ export const profile = {
         "Designed the Effect-TS backend with Prisma and PostgreSQL around one typed API contract shared with the front end, alongside Rust workers over NATS — traced end to end with OpenTelemetry, from the browser down to each SQL query, and shipped as Docker images.",
         "Made SIM card allocation safe under concurrent requests with a single SQL query and a partial unique index, and recorded every balance change in a typed ledger, so commissions and refunds always add up.",
         "Built AI analysis of refund requests, and an OAuth-secured MCP server that lets customers buy numbers and admins run operations straight from AI chats.",
-        "Worked straight from the product owner's requests and usually had them running the same day or the next. Asked which of my changes made the biggest difference, the product owner named that speed of delivery.",
+        "Worked straight from the product owner's requests and usually had them running the same day or the next, even before I started developing with AI. The product owner said he was very satisfied with that speed, which let the business move fast and react quickly to changes, metrics and feedback.",
         "Built the app and admin dashboard of Automa Monitriip, which reports interstate bus trips to ANTT, Brazil's transport regulator: drivers board passengers by scanning electronic tickets, with or without signal, while a persistent queue syncs every action in order. The dashboard shares logic and UI through React Native Web.",
         "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
       ],
@@ -237,6 +243,7 @@ export const profile = {
         { src: "/projects/global-sim/sign-up.webp", alt: "Sign-up form", width: 1600, height: 1000 },
         { src: "/projects/global-sim/dashboard-light.webp", alt: "Customer dashboard in light mode", width: 1600, height: 1000 },
         { src: "/projects/global-sim/dashboard-dark.webp", alt: "Customer dashboard in dark mode", width: 1600, height: 1000 },
+        { src: "/projects/global-sim/ai-chat.webp", alt: "AI chat in the customer dashboard, still under development", width: 1600, height: 1000 },
         { src: "/projects/global-sim/request-number.webp", alt: "Requesting a new virtual number, with pending activations", width: 1600, height: 1000 },
         { src: "/projects/global-sim/activations.webp", alt: "Activation history with daily digest and filters", width: 1600, height: 1000 },
         { src: "/projects/global-sim/device.webp", alt: "Seller device view with SIM card ports, sales and status", width: 1600, height: 1000 },
@@ -271,6 +278,27 @@ export const profile = {
       ],
     },
     {
+      name: "Broker Partner",
+      logo: { src: "/projects/broker-partner.webp", width: 160, height: 160 },
+      tagline: "SCL Engenharia de Software",
+      description:
+        "Real estate app for an agency's partner realtors on Android and iOS: shared listings, a sales funnel and sales authorizations signed online, backed by a Node.js + Effect API.",
+      stack: ["React Native", "Expo", "Effect", "Node.js", "PostgreSQL", "Drizzle ORM", "Typesense"],
+      links: [],
+      page: "/projects/broker-partner/",
+      cover: 4,
+      screenshots: [
+        { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/dashboard.webp", alt: "Dashboard with the sales funnel by stage, latest sales and listings by city", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/opportunities.webp", alt: "Opportunities in one funnel stage, with client contact and rating", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/real-estates.webp", alt: "Property listings with photos, details, prices and the listing realtor", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/real-estate.webp", alt: "Property details with photo gallery and private notes", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/edit-real-estate.webp", alt: "Property editor with rooms, areas and distance to the sea", width: 600, height: 1298 },
+        { src: "/projects/broker-partner/profile.webp", alt: "Realtor profile with a shareable public page", width: 600, height: 1298 },
+      ],
+    },
+    {
       name: "Teams Generator",
       logo: { src: "/projects/teams-generator.webp", width: 160, height: 160 },
       tagline: "50K+ downloads",
@@ -295,27 +323,6 @@ export const profile = {
       ],
     },
     {
-      name: "Broker Partner",
-      logo: { src: "/projects/broker-partner.webp", width: 160, height: 160 },
-      tagline: "SCL Engenharia de Software",
-      description:
-        "Real estate app for an agency's partner realtors on Android and iOS: shared listings, a sales funnel and sales authorizations signed online, backed by a Node.js + Effect API.",
-      stack: ["React Native", "Expo", "Effect", "Node.js", "PostgreSQL", "Drizzle ORM", "Typesense"],
-      links: [],
-      page: "/projects/broker-partner/",
-      cover: 4,
-      screenshots: [
-        { src: "/projects/broker-partner/login.webp", alt: "Sign-in with a phone number", width: 600, height: 1298 },
-        { src: "/projects/broker-partner/verification.webp", alt: "Entering the verification code received by SMS", width: 600, height: 1298 },
-        { src: "/projects/broker-partner/dashboard.webp", alt: "Dashboard with the sales funnel by stage, latest sales and listings by city", width: 600, height: 1298 },
-        { src: "/projects/broker-partner/opportunities.webp", alt: "Opportunities in one funnel stage, with client contact and rating", width: 600, height: 1298 },
-        { src: "/projects/broker-partner/real-estates.webp", alt: "Property listings with photos, details, prices and the listing realtor", width: 600, height: 1298 },
-        { src: "/projects/broker-partner/real-estate.webp", alt: "Property details with photo gallery and private notes", width: 600, height: 1298 },
-        { src: "/projects/broker-partner/edit-real-estate.webp", alt: "Property editor with rooms, areas and distance to the sea", width: 600, height: 1298 },
-        { src: "/projects/broker-partner/profile.webp", alt: "Realtor profile with a shareable public page", width: 600, height: 1298 },
-      ],
-    },
-    {
       name: "Toth WMS",
       logo: { src: "/projects/toth-wms.webp", width: 160, height: 160, fill: true },
       tagline: "SCL Engenharia de Software",
@@ -324,6 +331,7 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Effect", "Effect Schema", "SOAP"],
       links: [],
       page: "/projects/toth-wms/",
+      hideOnHomepage: true,
       cover: 2,
       screenshots: [
         { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
@@ -347,6 +355,7 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
       links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
       page: "/projects/toth-rep/",
+      hideOnHomepage: true,
       screenshots: [
         { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
         { src: "/projects/toth-rep/menu.webp", alt: "Navigation menu", width: 600, height: 1290 },
@@ -367,6 +376,7 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "fp-ts", "io-ts"],
       links: [],
       page: "/projects/toth-erp-mobile/",
+      hideOnHomepage: true,
       cover: 2,
       screenshots: [
         { src: "/projects/toth-erp-mobile/terminal-registration.webp", alt: "Registering the terminal by scanning a QR code", width: 600, height: 1298 },
@@ -374,6 +384,22 @@ export const profile = {
         { src: "/projects/toth-erp-mobile/production.webp", alt: "Recording production by scanning barcodes, with the history of scans and errors", width: 600, height: 1298 },
         { src: "/projects/toth-erp-mobile/transfer.webp", alt: "Transferring finished goods to shipping by barcode", width: 600, height: 1298 },
         { src: "/projects/toth-erp-mobile/settings.webp", alt: "Settings for the barcode reader: camera, external, built-in or typed", width: 600, height: 1298 },
+      ],
+    },
+    {
+      name: "matheus.puel.dev",
+      logo: { src: "/favicon.svg", width: 160, height: 160, fill: true },
+      tagline: "This site",
+      description:
+        "The site you're reading, with its infrastructure as code: Alchemy deploys it to Cloudflare from TypeScript, and each pull request gets its own copy of the site. Built with Claude Code, with a résumé generated on each build.",
+      stack: ["Astro", "TypeScript", "Effect", "Alchemy", "Cloudflare", "Bun", "Claude Code"],
+      links: [{ label: "Source code", href: "https://github.com/matheuspuel/portfolio" }],
+      page: "/projects/portfolio/",
+      screenshots: [
+        { src: "/projects/portfolio/home-light.webp", alt: "Homepage in light mode", width: 1600, height: 1000 },
+        { src: "/projects/portfolio/home-dark.webp", alt: "Homepage in dark mode", width: 1600, height: 1000 },
+        { src: "/projects/portfolio/case-study.webp", alt: "Architecture section of the Global SIM case study", width: 1600, height: 1000 },
+        { src: "/projects/portfolio/resume.webp", alt: "Résumé PDF generated on each build", width: 1600, height: 1000 },
       ],
     },
     {
@@ -454,12 +480,6 @@ export const profile = {
       why: "Instant dev server and hot reload, with lean production builds.",
     },
     {
-      name: "Tailwind CSS",
-      url: "https://tailwindcss.com",
-      icon: "tailwind",
-      why: "Consistent design tokens and styling right in the markup.",
-    },
-    {
       name: "React Native",
       url: "https://reactnative.dev",
       icon: "react",
@@ -471,19 +491,70 @@ export const profile = {
       icon: "expo",
       why: "Set of modules and tools that take the pain out of mobile releases.",
     },
+    {
+      name: "Claude Code",
+      url: "https://claude.com/product/claude-code",
+      icon: "claude-code",
+      why: "Handles complex tasks, many in parallel in the cloud.",
+    },
   ] satisfies StackItem[] as StackItem[],
+
+  // How I develop with AI, in the order a task goes.
+  aiWorkflow: {
+    intro:
+      "I started with GitHub Copilot, but it didn't work well for me on complex tasks. Today I develop with Claude Code, both at work on Global SIM and on my own projects. The AI writes code with me, but the decisions and the final check are mine.",
+    steps: [
+      {
+        title: "Many tasks in parallel",
+        text: "Claude Code runs in the cloud, so I work on many tasks or features at the same time, each in its own session and on its own branch.",
+      },
+      {
+        title: "Agree on a plan",
+        text: "Depending on the complexity of the task, I ask for a plan before any code. I always read it, and we iterate on it until it's what I want.",
+      },
+      {
+        title: "Let it propose, then shape it",
+        text: "For some things, like data modeling, I let the AI come up with a solution first. I keep what I like and ask for changes where I have a better idea.",
+      },
+      {
+        title: "Review the code and the preview",
+        text: "Before anything gets merged, I always review the code it writes, and open the generated preview to see the change working for myself.",
+      },
+    ],
+    example: {
+      title: "This site is an example",
+      text: "I build it with Claude Code. Each pull request is type-checked and deployed to its own preview, which I check before merging. The code and its history are public.",
+      page: { label: "Read how this site is built", href: "/projects/portfolio/" },
+      link: { label: "See the commits", href: "https://github.com/matheuspuel/portfolio/commits/main" },
+    },
+  },
 
   // Everything else I have used in production, shown under "Also worked with".
   otherSkills: [
     {
       name: "Backend & data",
-      items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod"],
+      items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "SQLite", "MongoDB", "Zod", "MCP", "Functional Programming", "Domain-Driven Design", "End-to-End Type Safety"],
     },
-    { name: "Frontend & mobile", items: ["Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux"] },
-    { name: "Testing & ops", items: ["Vitest", "Jest", "Testing Library", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
+    { name: "Frontend & mobile", items: ["Tailwind CSS", "Next.js", "Astro", "React Native Web", "TanStack Query", "TanStack AI", "Zustand", "Redux", "Offline-first", "Local-first"] },
     {
-      name: "Practices",
-      items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first", "Agile"],
+      name: "Testing & ops",
+      items: [
+        "Vitest",
+        "Jest",
+        "Testing Library",
+        "Playwright",
+        "Test-Driven Development",
+        "Property-Based Testing",
+        "End-to-End Testing",
+        "OpenTelemetry",
+        "Observability",
+        "Docker",
+        "GitHub Actions",
+        "CI/CD",
+        "Infrastructure as Code",
+        "AI-Assisted Development",
+        "Agile",
+      ],
     },
   ] satisfies SkillGroup[] as SkillGroup[],
 

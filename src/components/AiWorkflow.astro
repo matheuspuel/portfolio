@@ -1,0 +1,39 @@
+---
+import { profile } from "../data/profile";
+import Icon from "./Icon.astro";
+import Section from "./Section.astro";
+
+const { intro, steps, example } = profile.aiWorkflow;
+---
+
+<Section id="ai" eyebrow="03" title="How I work with AI">
+  <p class="section-intro muted">{intro}</p>
+  <ul class="feature-grid ai-workflow">
+    {
+      steps.map((s) => (
+        <li class="feature">
+          <h3>{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <div class="callout">
+    <h3>{example.title}</h3>
+    <p>{example.text}</p>
+    <ul class="card-links">
+      <li>
+        <a href={example.page.href} class="card-page-link">
+          {example.page.label}
+          <Icon name="arrow" size={14} />
+        </a>
+      </li>
+      <li>
+        <a href={example.link.href} target="_blank" rel="noopener">
+          {example.link.label}
+          <Icon name="external" size={14} />
+        </a>
+      </li>
+    </ul>
+  </div>
+</Section>

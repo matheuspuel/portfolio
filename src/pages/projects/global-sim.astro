@@ -131,6 +131,10 @@ const engineering = [
     text: "The database has 56 versioned SQLx migrations. After each one, the Prisma schema is pulled from the database and regenerated, so the Rust and TypeScript sides never disagree about a column.",
   },
   {
+    title: "Developed with Claude Code",
+    text: "Today I develop Global SIM with Claude Code. Depending on the complexity of the task I ask for a plan first, and I read it and iterate on it before any code. I always review the code and check the preview myself.",
+  },
+  {
     title: "Checked on every change",
     text: "Type-checking, oxlint and Prettier, Vitest unit tests, and integration tests for the repositories, payment gateways and API handlers. Each integration test gets a fresh PostgreSQL database built from the migrations and dropped afterwards, so tests run in parallel without sharing state. All user-facing text goes through typesafe-i18n, with about 700 entries each in English and Portuguese.",
   },
@@ -211,17 +215,6 @@ const stories = [
   },
 ];
 
-const mcpTools = [
-  "List countries",
-  "List services, with prices or free SIM count",
-  "Count available numbers by area code",
-  "Purchase an activation",
-  "List and get activations",
-  "Start and check a recharge",
-  "Create a refund request",
-  "Read and update system parameters (admins)",
-];
-
 const stackGroups = [
   { name: "Front end", items: ["React 19", "Vite", "React Router", "TanStack Query", "TanStack Table", "Radix UI", "Tailwind CSS", "typesafe-i18n"] },
   { name: "Backend", items: ["TypeScript", "Effect", "Node.js", "Prisma", "PostgreSQL", "NATS"] },
@@ -252,7 +245,7 @@ const sections = numberSections({
   <main id="main">
     <article>
       <header class="container project-hero">
-        <a href="/#projects" class="back-link">
+        <a href="/projects/" class="back-link">
           <span class="back-arrow"><Icon name="arrow" size={16} /></span>
           All projects
         </a>
@@ -409,17 +402,16 @@ const sections = numberSections({
               metadata is guarded against requests to private or local addresses. With MCP Apps, buying a number and paying
               with PIX open as interactive forms inside the chat, built from the same React components as the dashboard.
             </p>
-            <ul class="tags small">
-              {mcpTools.map((t) => <li>{t}</li>)}
-            </ul>
           </div>
           <div class="feature">
-            <p class="card-tagline">In progress</p>
+            <p class="card-tagline">Under development</p>
             <h3>An assistant in the dashboard</h3>
             <p>
-              A chat widget in the dashboard streams answers over the AG-UI protocol, with Effect's AG-UI server on the backend
-              and TanStack AI in React. It is in its early stages, and the plan is to give it the same tools as the MCP
-              server.
+              A chat button in the corner of the dashboard opens an assistant that streams its answers as they are written,
+              over the AG-UI protocol, with Effect's AG-UI server on the backend and TanStack AI in React. It is still under
+              development: it answers general questions, but has no tools yet, so it can't look up a customer's numbers or
+              balance. The plan is to give it the same tools as the MCP server, so customers can buy numbers and follow their
+              activations by just asking.
             </p>
           </div>
         </div>
@@ -446,7 +438,7 @@ const sections = numberSections({
           <h3>Most requests working within a day</h3>
           <p>
             Requests came straight from the product owner in the team chat, often several a day, and most were running in the
-            test environment the same day or the next.
+            test environment the same day or the next. I already worked at this speed before I started developing with AI.
           </p>
           <figure class="quote">
             <blockquote>
@@ -532,7 +524,7 @@ const sections = numberSections({
             <Icon name="mail" size={18} />
             Get in touch
           </a>
-          <a class="btn" href="/#projects">See other projects</a>
+          <a class="btn" href="/projects/">See other projects</a>
         </div>
       </section>
     </article>
