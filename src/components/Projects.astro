@@ -9,12 +9,21 @@ interface Props {
   standalone?: boolean;
 }
 const { standalone = false } = Astro.props;
+const projects = standalone ? profile.projects : profile.projects.filter((p) => !p.hideOnHomepage);
 ---
 
-<Section id="projects" eyebrow={standalone ? undefined : "06"} title="Selected projects" level={standalone ? 1 : 2}>
+<Section id="projects" eyebrow={standalone ? undefined : "06"} title={standalone ? "All projects" : "Selected projects"} level={standalone ? 1 : 2}>
+  {
+    standalone && (
+      <p class="section-intro muted">
+        Mobile apps, web apps and back ends I built at work, plus my own products and open source. Most have a case study
+        with screenshots, the architecture and the engineering decisions behind them.
+      </p>
+    )
+  }
   <ul class="projects">
     {
-      profile.projects.map((p) => (
+      projects.map((p) => (
         <li class="card">
           <div class="card-head">
             <div class:list={["card-logo", { "card-logo-fill": "src" in p.logo && p.logo.fill }]} aria-hidden="true">
@@ -72,4 +81,14 @@ const { standalone = false } = Astro.props;
       ))
     }
   </ul>
+  {
+    !standalone && (
+      <p class="all-projects">
+        <a class="btn" href="/projects/">
+          See all {profile.projects.length} projects
+          <Icon name="arrow" size={18} />
+        </a>
+      </p>
+    )
+  }
 </Section>

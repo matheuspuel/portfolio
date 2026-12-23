@@ -50,6 +50,8 @@ export interface Project {
   screenshots?: { src: string; alt: string; width: number; height: number }[];
   /** Index of the screenshot the project's card shows (default 0). */
   cover?: number;
+  /** Leave the card out of the homepage; /projects/ always lists every project. */
+  hideOnHomepage?: boolean;
 }
 
 export type StackIconName =
@@ -317,6 +319,7 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Effect", "Effect Schema", "SOAP"],
       links: [],
       page: "/projects/toth-wms/",
+      hideOnHomepage: true,
       cover: 2,
       screenshots: [
         { src: "/projects/toth-wms/login.webp", alt: "Sign-in screen", width: 600, height: 1299 },
@@ -340,6 +343,7 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "SQLite", "fp-ts", "fast-check"],
       links: [{ label: "Google Play", href: "https://play.google.com/store/apps/details?id=com.tothsmart_maroma" }],
       page: "/projects/toth-rep/",
+      hideOnHomepage: true,
       screenshots: [
         { src: "/projects/toth-rep/home.webp", alt: "Home with the latest messages from headquarters and sales targets per product line", width: 600, height: 1290 },
         { src: "/projects/toth-rep/menu.webp", alt: "Navigation menu", width: 600, height: 1290 },
@@ -360,6 +364,7 @@ export const profile = {
       stack: ["React Native", "Expo", "TypeScript", "Redux Toolkit", "RTK Query", "fp-ts", "io-ts"],
       links: [],
       page: "/projects/toth-erp-mobile/",
+      hideOnHomepage: true,
       cover: 2,
       screenshots: [
         { src: "/projects/toth-erp-mobile/terminal-registration.webp", alt: "Registering the terminal by scanning a QR code", width: 600, height: 1298 },
