@@ -138,12 +138,12 @@ export const profile = {
         items: ["React", "React Native", "Expo", "Vite", "Tailwind CSS", "Next.js", "TanStack Query"],
       },
       {
-        name: "AI",
-        items: ["Claude Code", "MCP", "Effect AI", "OpenAI"],
-      },
-      {
         name: "Testing & ops",
         items: ["Vitest", "Playwright", "Testing Library", "OpenTelemetry", "Docker", "Cloudflare", "Alchemy"],
+      },
+      {
+        name: "AI",
+        items: ["Claude Code", "MCP", "Effect AI", "OpenAI"],
       },
     ],
   } satisfies ResumeOverrides as ResumeOverrides,
@@ -505,11 +505,11 @@ export const profile = {
       name: "Backend & data",
       items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod"],
     },
-    { name: "Frontend & mobile", items: ["Tailwind CSS", "Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux"] },
+    { name: "Frontend & mobile", items: ["Tailwind CSS", "Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux", "Local-first", "Offline-first"] },
     { name: "Testing & ops", items: ["Vitest", "Jest", "Testing Library", "Playwright", "OpenTelemetry", "Docker", "GitHub Actions"] },
     {
       name: "Practices",
-      items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Local-first", "Agile"],
+      items: ["Functional Programming", "Domain-Driven Design", "Test-Driven Development", "Agile"],
     },
   ] satisfies SkillGroup[] as SkillGroup[],
 
