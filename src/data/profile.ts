@@ -503,9 +503,9 @@ export const profile = {
   otherSkills: [
     {
       name: "Backend & data",
-      items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "MongoDB", "Zod", "Functional Programming", "Domain-Driven Design", "End-to-End Type Safety"],
+      items: ["Rust", "SQL", "Node.js", "Express", "Prisma", "Drizzle ORM", "PostgreSQL", "MySQL", "SQLite", "MongoDB", "Zod", "MCP", "Functional Programming", "Domain-Driven Design", "End-to-End Type Safety"],
     },
-    { name: "Frontend & mobile", items: ["Tailwind CSS", "Next.js", "React Native Web", "TanStack Query", "Zustand", "Redux", "Offline-first", "Local-first"] },
+    { name: "Frontend & mobile", items: ["Tailwind CSS", "Next.js", "Astro", "React Native Web", "TanStack Query", "TanStack AI", "Zustand", "Redux", "Offline-first", "Local-first"] },
     {
       name: "Testing & ops",
       items: [
