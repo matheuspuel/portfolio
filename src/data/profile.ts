@@ -126,7 +126,7 @@ export const profile = {
   resume: {
     // Leads with the Effect contributions: they're the least common credential here.
     summary:
-      "I build type-safe, full stack products with TypeScript, Effect and React Native, from offline-first mobile apps to observable backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more).",
+      "I build type-safe, full stack products with TypeScript, Effect and React Native, from offline-first mobile apps to observable backends. Contributor to Effect itself, with 11 merged pull requests (Schema, HttpApi, AI, MCP server and more). I take high ownership: I developed three work apps alone.",
     // The work projects are already in the Experience bullets; the site's case studies hold the detail.
     projects: ["Teams Generator", "Open source"],
     // The site's preferred stack spread over these groups, keeping only the most relevant items.
@@ -153,6 +153,7 @@ export const profile = {
   about: [
     "I'm a full stack software engineer who has been shipping production TypeScript since 2020 — React Native apps used every day in warehouses, sales teams and public transport fleets, and large backends built with Effect, Postgres and Rust microservices.",
     "I care about correctness and maintainability. I lean on functional programming, strong types and Domain-Driven Design to keep complex systems understandable, and I contribute to the Effect ecosystem. I develop with Claude Code, and I review all the code myself. I like working close to domain experts and releasing small, frequent increments.",
+    "I take high ownership of what I build. I developed three of my work apps alone, one of them for three years, and at IKNOW 360 I work straight from the product owner's requests and usually have them running the same day or the next.",
     "Outside work I build my own products: Teams Generator, a React Native app written with Effect, has 50K+ downloads on Google Play and the App Store.",
   ],
 
