@@ -61,8 +61,8 @@ const projects = standalone ? profile.projects : profile.projects.filter((p) => 
             <ul class="card-links" aria-label={`${p.name} links`}>
               {p.page && (
                 <li>
-                  <a href={p.page} class="card-page-link" aria-label={`Read the ${p.name} case study`}>
-                    Read the full case study
+                  <a href={p.page} class="card-page-link" aria-label={p.pageLabel ?? `Read the ${p.name} case study`}>
+                    {p.pageLabel ?? "Read the full case study"}
                     <Icon name="arrow" size={14} />
                   </a>
                 </li>

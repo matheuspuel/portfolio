@@ -45,7 +45,7 @@ résumé links to.
 
 Link preview images are rendered on each build too, all square because WhatsApp crops previews to a
 square: the homepage's `/og.png` (1200×1200, from `src/pages/og/site.astro`, preview at
-http://localhost:4321/og/site/) and each case study's logo as a 512×512 `/og/<slug>.png` (from
+http://localhost:4321/og/site/) and each project page's logo as a 512×512 `/og/<slug>.png` (from
 `src/pages/og/[slug].astro`, preview at http://localhost:4321/og/global-sim/).
 
 The build needs Chromium once per machine: `bunx playwright install chromium`, or point
