@@ -174,7 +174,7 @@ export const profile = {
         "Built AI analysis of refund requests, and an OAuth-secured MCP server that lets customers buy numbers and admins run operations straight from AI chats.",
         "Worked straight from the product owner's requests and usually had them running the same day or the next, even before I started developing with AI. The product owner said he was very satisfied with that speed, which let the business move fast and react quickly to changes, metrics and feedback.",
         "Built the app and admin dashboard of Automa Monitriip, which reports interstate bus trips to ANTT, Brazil's transport regulator: drivers board passengers by scanning electronic tickets, with or without signal, while a persistent queue syncs every action in order. The dashboard shares logic and UI through React Native Web.",
-        "Covered critical paths with Vitest and Testing Library unit tests and Playwright end-to-end tests, including the offline sync mechanism.",
+        "Covered critical paths, including the offline sync mechanism, with Vitest and Testing Library unit tests. Also wrote Playwright end-to-end tests.",
       ],
       resumeHighlights: [
         "Building Global SIM, a marketplace of numbers for SMS verification: 5K activations a day at peak.",
@@ -184,7 +184,7 @@ export const profile = {
         "Kept every balance change in a typed ledger, so commissions and refunds always add up.",
         "Launched AI refund analysis and an OAuth-secured MCP server for buying numbers in AI chats.",
         "Developed Automa Monitriip, reporting bus trips to ANTT, with offline scans synced in order.",
-        "Covered critical paths, offline sync included, with Vitest, Testing Library and Playwright.",
+        "Unit-tested critical paths, offline sync included, with Vitest; added Playwright E2E tests.",
       ],
       projects: ["Global SIM", "Automa Monitriip"],
       stack: ["TypeScript", "Effect", "Rust", "React", "Vite", "Next.js", "React Native", "Expo", "Prisma", "PostgreSQL", "NATS", "OpenTelemetry", "Docker", "Testing Library"],
