@@ -174,7 +174,7 @@ export const profile = {
         "Built AI analysis of refund requests, and an OAuth-secured MCP server that lets customers buy numbers and admins run operations straight from AI chats.",
         "Worked straight from the product owner's requests and usually had them running the same day or the next, even before I started developing with AI. The product owner said he was very satisfied with that speed, which let the business move fast and react quickly to changes, metrics and feedback.",
         "Built the app and admin dashboard of Automa Monitriip, which reports interstate bus trips to ANTT, Brazil's transport regulator: drivers board passengers by scanning electronic tickets, with or without signal, while a persistent queue syncs every action in order. The dashboard shares logic and UI through React Native Web.",
-        "Covered critical paths, including the offline sync mechanism, with Vitest and Testing Library unit tests. Separately, wrote Playwright end-to-end tests.",
+        "Covered critical paths, including the offline sync mechanism, with Vitest and Testing Library unit tests. Also wrote Playwright end-to-end tests.",
       ],
       resumeHighlights: [
         "Building Global SIM, a marketplace of numbers for SMS verification: 5K activations a day at peak.",
