@@ -9,13 +9,20 @@ import { profile, SITE_URL } from "../data/profile";
 
 const site = new URL(SITE_URL);
 const summary = profile.resume.summary ?? profile.tagline;
-const projects = profile.resume.projects
-  ? profile.resume.projects.map((name) => {
-      const p = profile.projects.find((x) => x.name === name);
-      if (!p) throw new Error(`profile.resume.projects: unknown project "${name}"`);
-      return p;
-    })
-  : profile.projects;
+const findProject = (name: string) => {
+  const p = profile.projects.find((x) => x.name === name);
+  if (!p) throw new Error(`profile.resume.projects: unknown project "${name}"`);
+  return p;
+};
+// One line per entry: a project, or a group of projects listed by their links alone.
+const projects = (profile.resume.projects ?? profile.projects.map((p) => p.name)).map((entry) => {
+  if (typeof entry !== "string") {
+    const { title, tagline } = entry;
+    return { name: title, tagline, line: "", links: entry.projects.flatMap((name) => findProject(name).links) };
+  }
+  const { name, tagline, resumeLine, description, links } = findProject(entry);
+  return { name, tagline, line: resumeLine ?? description, links };
+});
 const skills = profile.resume.skills ?? [
   { name: "Core", items: profile.preferredStack.map((s) => s.name) },
   ...profile.otherSkills,
@@ -93,10 +100,10 @@ const contacts = [
             {projects.map((p) => (
               <p class="project">
                 <strong>{p.name}</strong>
-                {p.tagline && <span class="muted"> · {p.tagline}</span>} — {p.resumeLine ?? p.description}
+                {p.tagline && <span class="muted"> · {p.tagline}</span>} — {p.line}
                 {p.links.length > 0 && (
                   <span class="links">
-                    {(p.resumeLine ?? p.description) && " "}
+                    {p.line && " "}
                     {p.links.map((l, i) => (
                       <>
                         {i > 0 && " · "}
